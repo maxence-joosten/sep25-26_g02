@@ -1,12 +1,12 @@
-# System Engineering Project - GROEP
+# System Engineering Project - GROEP 02
 
 | Naam            | GitHub gebruikersnaam                   |
 | :-------------- | :-------------------------------------- |
-| Matthias SCHOUBBEN | [GH_USER1](https://github.com/GH_USER1) |
-| Mauro MARATTA | [MaSeraphina](https://github.com/MaSeraphina) |
-| Maxence JOOSTEN | [GH_USER3](https://github.com/GH_USER3) |
-| Kobe TOLLENAERE | [GH_USER4](https://github.com/GH_USER4) |
-| Kobe LAMMENS | [GH_USER5](https://github.com/GH_USER5) |
+| Matthias Schoubben | [GH_USER1](https://github.com/GH_USER1) |
+| Mauro Maratta | [MaSeraphina](https://github.com/MaSeraphina) |
+| Maxence Joosten | [GH_USER3](https://github.com/GH_USER3) |
+| Kobe Tollenaere | [GH_USER4](https://github.com/GH_USER4) |
+| Kobe Lammens | [GH_USER5](https://github.com/GH_USER5) |
 
 Dit is de repository voor het projectvak System Engineering Project.
 
