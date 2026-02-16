@@ -35,8 +35,6 @@ Voor algemene richtlijnen over een goede configuratie van Git op je eigen laptop
 
 ## Algemene richtlijnen
 
-## Algemene richtlijnen
-
 Eerst en vooral is een goede, **overzichtelijke directorystructuur** belangrijk. Mergeconflicten komen vooral voor wanneer verschillende personen tegelijk hetzelfde bestand bewerken. Als je goede afspraken maakt over wie welke bestanden bewerkt, vermijd je al veel problemen.
 
 **Goede commit-boodschappen** zijn ook des te belangrijker om aan je teamleden te communiceren wat je precies gedaan hebt ( https://chris.beams.io/posts/git-commit/ ). Aan boodschappen als "wijzigingen", "fix", "herwerken", "brol", "plz work", enz. heeft niemand iets: noch de begeleiders, noch je teamleden, noch je toekomstige zelf. Je kan afspraken maken over prefixen die aangeven aan welke taak je gewerkt hebt, bv. de hostnaam van de server waaraan je gewerkt hebt: "[bravo]", of algemene aanduidingen als "[doc]", "[fix]", enz. Het nummer van de Git issue kan ook informatief zijn, bv. "[bravo #13]", "[doc #36]", "[fix #42]", enz. Het laatste voorbeeld zal ook Issue #42 sluiten (zorg dus dat je zeker bent dat de issue wel degelijk opgelost is!).
