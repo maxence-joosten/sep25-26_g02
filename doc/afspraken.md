@@ -14,7 +14,7 @@
 3. Communicatie
    - Alle communicatie verloopt via Discord.
    - Belangrijke beslissingen worden altijd bevestigd in het daarvoor voorziene kanaal.
-   - We reageren binnen de 24 uur op berichten (tenzij anders afgesproken).
+   - Documentatie wordt in het Engels geschreven, net als commentaar in code en scriptjes.
 
 4. Code & Bestandenbeheer
    - Communiceer op voorhand welke bestanden je wilt aanpassen om merge conflicts te vermijden.
