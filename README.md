@@ -1,12 +1,12 @@
 # System Engineering Project - GROEP 02
 
-| Naam            | GitHub gebruikersnaam                   |
-| :-------------- | :-------------------------------------- |
+| Naam               | GitHub gebruikersnaam                                   |
+| :----------------- | :------------------------------------------------------ |
 | Matthias Schoubben | [matthiaschoubben](https://github.com/matthiaschoubben) |
-| Mauro Maratta | [MaSeraphina](https://github.com/MaSeraphina) |
-| Maxence Joosten | [maxence-joosten](https://github.com/maxence-joosten) |
-| Kobe Tollenaere | [KobeTol11](https://github.com/KobeTol11) |
-| Tuur Lammens | [trgr-boi](https://github.com/trgr-boi) |
+| Mauro Maratta      | [MaSeraphina](https://github.com/MaSeraphina)           |
+| Maxence Joosten    | [maxence-joosten](https://github.com/maxence-joosten)   |
+| Kobe Tollenaere    | [KobeTol11](https://github.com/KobeTol11)               |
+| Tuur Lammens       | [trgr-boi](https://github.com/trgr-boi)                 |
 
 Dit is de repository voor het projectvak System Engineering Project.
 
