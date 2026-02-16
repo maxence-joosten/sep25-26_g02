@@ -6,7 +6,7 @@
 | Mauro Maratta | [MaSeraphina](https://github.com/MaSeraphina) |
 | Maxence Joosten | [GH_USER3](https://github.com/GH_USER3) |
 | Kobe Tollenaere | [GH_USER4](https://github.com/GH_USER4) |
-| Tuur Lammens | [GH_USER5](https://github.com/GH_USER5) |
+| Tuur Lammens | [trgr-boi](https://github.com/trgr-boi) |
 
 Dit is de repository voor het projectvak System Engineering Project.
 
