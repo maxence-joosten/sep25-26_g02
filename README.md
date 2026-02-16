@@ -2,7 +2,7 @@
 
 | Naam            | GitHub gebruikersnaam                   |
 | :-------------- | :-------------------------------------- |
-| Matthias Schoubben | [GH_USER1](https://github.com/GH_USER1) |
+| Matthias Schoubben | [matthiaschoubben](https://github.com/matthiaschoubben) |
 | Mauro Maratta | [MaSeraphina](https://github.com/MaSeraphina) |
 | Maxence Joosten | [GH_USER3](https://github.com/GH_USER3) |
 | Kobe Tollenaere | [GH_USER4](https://github.com/GH_USER4) |
