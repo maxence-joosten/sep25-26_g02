@@ -1,0 +1,33 @@
+# Algemene afspraken
+
+1. Samenwerking
+   - We werken elke week minstens 1 uur extra samen voor de voorbereiding van opvolgingsgesprekken.
+   - Aanwezigheid tijdens afgesproken meetings is verplicht. Indien je niet kan, verwittig je minstens 24 uur op voorhand.
+   - Iedereen neemt actief deel aan discussies en beslissingen.
+
+2. Planning & Organisatie
+   - Het Kanban-bord wordt regelmatig geüpdatet.
+   - Tijdregistratie wordt correct en tijdig ingevuld.
+   - Elke zondag om 23u59 moet zowel het Kanban-bord als de tijdregistratie volledig up-to-date zijn.
+   - Taken worden eerlijk verdeeld volgens workload en vaardigheden.
+
+3. Communicatie
+   - Alle communicatie verloopt via Discord.
+   - Belangrijke beslissingen worden altijd bevestigd in het daarvoor voorziene kanaal.
+   - We reageren binnen de 24 uur op berichten (tenzij anders afgesproken).
+
+4. Code & Bestandenbeheer
+   - Communiceer op voorhand welke bestanden je wilt aanpassen om merge conflicts te vermijden.
+   - Pull voordat je bestanden begint aan te passen.
+   - Werk met duidelijke commit messages.
+   - Push regelmatig je werk naar de repository.
+   - Test je code vóór je deze pusht naar de main branch.
+
+5. Deadlines
+   - Interne deadlines liggen minstens 2 dagen vóór de officiële deadline.
+   - Taken die niet op tijd afgewerkt geraken, worden zo snel mogelijk gemeld aan de groep.
+
+6. Conflict & Problemen
+   - Problemen worden eerst onderling besproken. Fysieke confrontaties worden vervangen door een volwassen gesprek (ook al klinkt de parking soms verleidelijk).
+   - Indien nodig wordt een neutrale derde (docent/tutor) betrokken.
+   - Feedback wordt constructief en respectvol gegeven.
