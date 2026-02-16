@@ -5,7 +5,7 @@
 | Matthias Schoubben | [matthiaschoubben](https://github.com/matthiaschoubben) |
 | Mauro Maratta | [MaSeraphina](https://github.com/MaSeraphina) |
 | Maxence Joosten | [maxence-joosten](https://github.com/maxence-joosten) |
-| Kobe Tollenaere | [GH_USER4](https://github.com/GH_USER4) |
+| Kobe Tollenaere | [KobeTol11](https://github.com/KobeTol11) |
 | Tuur Lammens | [trgr-boi](https://github.com/trgr-boi) |
 
 Dit is de repository voor het projectvak System Engineering Project.
