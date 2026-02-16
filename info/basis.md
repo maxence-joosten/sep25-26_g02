@@ -73,32 +73,32 @@ Windows Servers bestaan enkel uit **CLI** gebaseerde VMs, een GUI is hier immers
 - De Domain Controller is ook de DNS-server van het domain. Zorg ervoor dat deze alle DNS-queries binnen het domain kan beantwoorden. Voorzie dus de nodige A-records, PTR-records en CNAME-records voor de verschillende servers en clients. Queries voor andere domainen moet de DC doorsturen naar een forwarder naar keuze.
 - Automatiseer dit alles zoveel mogelijk. Gebruik hiervoor scripts met VboxManage om de VM's aan te maken in Virtualbox, en PowerShell scripts om de VM's nadien te configureren.
 
-### Linux servers
+## Linux servers
 
 - Gebruik voor alle Linux VM's de laatste versie van AlmaLinux. Installeer geen GUI. Alle servers mogen **enkel over een CLI** beschikken.
 - Schakel SELinux niet uit.
 - Linux VMs zijn benaderbaar via SSH. Zorg ervoor dat je **nooit** met het root account kan inloggen en dat je **enkel** door middel van SSH keys kan inloggen (dus niet door een gebruikersnaam en wachtwoord in te geven).
 
-#### Databank
+### Databank
 
 - Installeer een databank naar keuze (bv. MariaDB, PostgreSQL, ...). Deze zal gebruikt worden voor de CMS (zie verder).
 - Enkel poorten nodig voor de databank en SSH mogen open staan in de firewall.
 - Configureer de databank zodat deze enkel connecties aanvaardt van (het IP-adres van) de webserver. M.a.w. enkel de webserver kan connecteren op de databankpoort. Databank clients op andere devices worden sowieso geweigerd.
 
-#### Webserver
+### Webserver
 
 - Installeer een webserver naar keuze (bv. Nginx, Apache, ...)
 - Installeer op deze server een CMS (content management system) naar keuze (bv. Drupal, Wordpress, ...). De CMS moet gebruik maken van de databank op de databankserver.
 - Zorg ervoor dat je kan inloggen en een post kan aanmaken.
 
-#### Reverse proxy
+### Reverse proxy
 
 - Plaats in de DMZ een reverse proxy naar keuze (Nginx, Apache, ...).
 - HTTP**S** gaan we niet instellen op de webserver. In dit netwerk wordt dit de taak van de reverse proxy. De webserver is dus niet rechtstreeks van buitenaf bereikbaar, maar enkel via de reverse proxy. Maak gebruik van self-signed certificates voor HTTPS zodat je vanop elk werkstation naar deze webserver surfen zowel met of zonder het "www" voorvoegsel ( https://www.l01-thematrix.internal/ en https://l01-thematrix.internal/ ). Bekijk onderstaande figuur: er is dus enkel een HTTPS-verbinding tussen client en reverse proxy. Tussen de reverse proxy en de webserver is er enkel een HTTP-verbinding. ![](./img/https-http-reverse-proxy.png)
 - Zorg ervoor dat de reverse proxy HTTP/**2** over TLS gebruikt.
 - Zorg ervoor dat, als de webserver gescand wordt met nmap, deze geen informatie geeft over de versie van de server.
 
-#### TFTP-server
+### TFTP-server
 
 - Installeer een TFTP-server naar keuze.
 - Netwerktoestellen worden via deze TFTP-server geconfigureerd (zie boven).
