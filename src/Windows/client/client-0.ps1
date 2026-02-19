@@ -8,7 +8,6 @@ $MEMORY = 2048
 $CPUS = 2
 $SF_PATH = Read-Host "Enter path to shared folder (e.g. C:\Users\<User>\Documents\SEP\shared_folder): "
 $ISO = Read-Host "Enter path to Windows 10 ISO (e.g. C:\Users\<User>\Downloads\Win2022.iso): "
-$DOMAIN = "g02-syndus.internal"
 $KEY = "GN9V4-2PF2V-8THYJ-V2JTF-844B3"
 
 # Create VM
