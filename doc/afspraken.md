@@ -18,8 +18,15 @@
 
 4. Code & Bestandenbeheer
    - Communiceer op voorhand welke bestanden je wilt aanpassen om merge conflicts te vermijden.
-   - Pull voordat je bestanden begint aan te passen.
+   - `Pull --rebase` voordat je bestanden begint aan te passen.
    - Werk met duidelijke commit messages.
+     - example: `fix(dns): cool feature`
+     - start commit message met wat je gedaan hebt;
+       - `added:` - added new features/files
+       - `fix:` - fixed something that is broken
+       - `modified:` - modified something that was already implemented
+       - `removed:` - removed file/feature
+       - `chore:` - small fixes, like removing ',' from docs,...
    - Push regelmatig je werk naar de repository.
    - Test je code vóór je deze pusht naar de main branch.
 
