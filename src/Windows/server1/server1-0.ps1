@@ -1,0 +1,51 @@
+# .../src/Windows/server1/server1-0.ps1
+# Script to make server1 VM
+
+# Variables ( in order of use )
+$NAME = "server1"
+$OS = "Windows2022_64"
+$MEMORY = 2048
+$CPUS = 2
+$SF_PATH = Read-Host "Enter path to shared folder (e.g. C:\Users\<User>\Documents\SEP\shared_folder): "
+$ISO = Read-Host "Enter path to Windows Server 2022 ISO (e.g. C:\Users\<User>\Downloads\Win2022.iso): "
+$DOMAIN = "g02-syndus.internal"
+$KEY = "VDYBN-27WPP-V4HQT-9VMD4-VMK7H"
+
+# Create VM
+Write-Output "Creating VM"
+VBoxManage createvm --name $NAME --ostype $OS --register
+
+# Hard disk and Storage controller
+Write-Output "Adding storage controller and hard disk"
+VBoxManage createhd --filename /VirtualBox/$NAME/$NAME.vdi --size 32768
+VBoxManage storagectl $NAME --name "SATA Controller" --add sata --controller IntelAHCI
+VBoxManage storageattach $NAME --storagectl "SATA Controller" --port 0 --device 0 --type hdd --medium /VirtualBox/$NAME/$NAME.vdi
+
+# RAM / CPU / IOAPIC / Clipboard
+Write-Output "Configuring VM settings"
+VBoxManage modifyvm $NAME --memory $MEMORY --cpus $CPUS --ioapic on --clipboard-mode bidirectional
+
+# Network Interfaces (TBD)
+
+# Shared folder ( with scripts )
+Write-Output "Adding shared folder"
+VBoxManage sharedfolder add $NAME --name "shared_folder" --hostpath $SF_PATH --automount
+
+# Unattended installation
+Write-Output "Starting unattended installation"
+VBoxManage unattended install $NAME `
+    --iso=$ISO `
+    --user="Administrator" `
+    --password="Admin_123" `
+    --full-user-name="Administrator" `
+    --install-additions `
+    --time-zone="W. Europe Standard Time" `
+    --locale=en_US `
+    --country=BE `
+    --hostname=$NAME.$DOMAIN `
+    --image-index=1 `
+    --key=$KEY `
+    --start-vm=headless 
+
+Write-Output "Server1 VM created"
+
