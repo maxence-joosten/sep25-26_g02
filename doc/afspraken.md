@@ -18,6 +18,7 @@
 
 4. Code & Bestandenbeheer
    - Communiceer op voorhand welke bestanden je wilt aanpassen om merge conflicts te vermijden.
+   - Bestandsnamen/directory-namen niet meet hoofdletter starten. Enkel all-caps bv. `README.md`.
    - `Pull --rebase` voordat je bestanden begint aan te passen.
    - Werk met duidelijke commit messages.
      - example: `fix(dns): cool feature`
