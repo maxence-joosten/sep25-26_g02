@@ -8,10 +8,10 @@
 
 ## Algemeen
 
-- Groep: <!-- Groepsnummer -->
+- Groep: 02 <!-- Groepsnummer -->
 - Periode: <!-- Van. --> tot <!-- Tot. -->
 - Datum voortgangsgesprek: <!-- Datum. -->
-- JIRA: <!-- Link naar JIRA bord. -->
+- JIRA: https://tin-hogent.atlassian.net/jira/software/c/projects/SEP2526G2/boards/582 <!-- Link naar JIRA bord. -->
 
 | Student  | Afw. | Opmerking |
 | :------- | :--: | :-------- |
@@ -28,31 +28,31 @@
 - ...
 - ...
 
-### Student 1 <!-- vervang door je eigen naam -->
+### Student 1 - Matthias Schoubben
 
 <!-- Voeg hier een overzicht toe van gerealiseerde taken inclusief links naar relevante commits/documenten. -->
 
 - ...
 
-### Student 2 <!-- vervang door je eigen naam -->
+### Student 2 - Mauro Maratta
 
 <!-- Voeg hier een overzicht toe van gerealiseerde taken inclusief links naar relevante commits/documenten. -->
 
 - ...
 
-### Student 3 <!-- vervang door je eigen naam -->
+### Student 3 - Maxence Joosten
 
 <!-- Voeg hier een overzicht toe van gerealiseerde taken inclusief links naar relevante commits/documenten. -->
 
 - ...
 
-### Student 4 <!-- vervang door je eigen naam -->
+### Student 4 - Kobe Tollenaere
 
 <!-- Voeg hier een overzicht toe van gerealiseerde taken inclusief links naar relevante commits/documenten. -->
 
 - ...
 
-### Student 5 <!-- vervang door je eigen naam -->
+### Student 5 - Tuur Lammens
 
 <!-- Voeg hier een overzicht toe van gerealiseerde taken inclusief links naar relevante commits/documenten. -->
 
@@ -67,31 +67,31 @@
 - ...
 - ...
 
-### Student 1
+### Student 1 - Matthias Schoubben
 
 <!-- Voeg hier de individuele doelstellingen toe voor volgende periode. -->
 
 - ...
 
-### Student 2
+### Student 2 - Mauro Maratta
 
 <!-- Voeg hier de individuele doelstellingen toe voor volgende periode. -->
 
 - ...
 
-### Student 3
+### Student 3 - Maxence Joosten
 
 <!-- Voeg hier de individuele doelstellingen toe voor volgende periode. -->
 
 - ...
 
-### Student 4
+### Student 4 - Kobe Tollenaere
 
 <!-- Voeg hier de individuele doelstellingen toe voor volgende periode. -->
 
 - ...
 
-### Student 5
+### Student 5 - Tuur Lammens
 
 <!-- Voeg hier de individuele doelstellingen toe voor volgende periode. -->
 
@@ -117,12 +117,12 @@
 
 #### Groep
 
-#### Student 1
+#### Student 1 - Matthias Schoubben
 
-#### Student 2
+#### Student 2 - Mauro Maratta
 
-#### Student 3
+#### Student 3 - Maxence Joosten
 
-#### Student 4
+#### Student 4 - Kobe Tollenaere
 
-#### Student 5
+#### Student 5 - Tuur Lammens
