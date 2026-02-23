@@ -23,10 +23,6 @@ readonly PROVISIONING_FILES="${PROVISIONING_SCRIPTS}/files/${HOSTNAME}"
 
 export PROVISIONING_SCRIPTS PROVISIONING_FILES
 
-# The user to create. Password will be the same as the username, so it's best
-# to change it
-user="admin"
-
 #------------------------------------------------------------------------------
 # "Imports"
 #------------------------------------------------------------------------------
@@ -39,14 +35,6 @@ source ${PROVISIONING_SCRIPTS}/util.sh
 #------------------------------------------------------------------------------
 
 log "Starting server specific provisioning tasks on ${HOSTNAME}"
-
-# Add a user and add them to the 'wheel' group
-if ! getent passwd "${user}" &> /dev/null; then
-  log "Adding user '${user}'"
-  useradd "${user}"
-  echo "${user}:${user}" | chpasswd
-  usermod -aG wheel "${user}"
-fi
 
 log "Updating dnf"
 sudo dnf install -y epel-release
