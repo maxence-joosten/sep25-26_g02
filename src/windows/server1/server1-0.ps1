@@ -25,7 +25,11 @@ VBoxManage storageattach $NAME --storagectl "SATA Controller" --port 0 --device 
 Write-Output "Configuring VM settings"
 VBoxManage modifyvm $NAME --memory $MEMORY --cpus $CPUS --ioapic on --clipboard-mode bidirectional
 
-# Network Interfaces ( TBD )
+# Network Interfaces
+# NAT for local testing
+VBoxManage modifyvm $NAME --nic1 nat
+# Bridged for testing on servers
+#VBoxManage modifyvm $NAME --nic1 bridged --bridgeadapter1 "<name_of_adapter>"
 
 # Shared folder ( with scripts )
 Write-Output "Adding shared folder"
@@ -45,7 +49,7 @@ VBoxManage unattended install $NAME `
     --hostname=$NAME.$DOMAIN `
     --image-index=1 `
     --key=$KEY `
-    --start-vm=headless 
+    --start-vm=headless
 
 Write-Output "Server1 VM created"
-
+Write-Output "Restart the VM after it has booted"
