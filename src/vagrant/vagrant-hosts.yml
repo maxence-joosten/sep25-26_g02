@@ -34,8 +34,6 @@
 #
 # [1] http://docs.vagrantup.com/v2/synced-folders/basic_usage.html
 #
-# TODO: add ip's
-
 ---
 - name: web
   box: bento/almalinux-10
