@@ -37,11 +37,22 @@ source ${PROVISIONING_SCRIPTS}/util.sh
 
 log "Starting server specific provisioning tasks on ${HOSTNAME}"
 
-# TODO: insert code here, e.g. install Apache, add users (see the provided
-# functions in utils.sh), etc.
+# Installing packages
 
-# Install packages. Add more if you want!
+log "Installing required packages..."
 sudo dnf install -y epel-release
 sudo dnf update -y
 sudo dnf install -y \
-        bash-completion
+        bash-completion \
+        httpd \
+        php \
+        php-mysqlnd \
+        php-gd \
+        php-xml \
+        php-mbstring \
+        php-json \
+        tar \
+        wget
+
+log "Enabling Apache (httpd) service..."
+sudo systemctl enable --now httpd
