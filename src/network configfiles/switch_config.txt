@@ -1,0 +1,44 @@
+enable
+configure terminal
+
+hostname main_switch
+
+vlan 1
+name Network_Management
+
+vlan 11
+name DMZ
+
+vlan 22
+name users_network
+
+vlan 33
+name intern_servers
+
+
+interface range FastEthernet0/1 - 6
+switchport access Vlan 1
+
+interface range FastEthernet0/7 - 12
+switchport access Vlan 11
+
+interface range FastEthernet0/13 - 18
+switchport access Vlan 33
+
+interface range FastEthernet0/19 - 24
+switchport access Vlan 22
+
+interface GigabitEthernet0/1
+ switchport mode trunk
+
+interface FastEthernet0/1
+ switchport mode access
+
+interface range FastEthernet0/7 - 8
+ switchport mode access
+
+interface FastEthernet0/13
+ switchport mode access
+
+end
+write memory
