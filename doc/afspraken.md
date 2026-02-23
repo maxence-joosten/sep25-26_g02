@@ -19,17 +19,26 @@
 4. Code & Bestandenbeheer
    - Communiceer op voorhand welke bestanden je wilt aanpassen om merge conflicts te vermijden.
    - Bestandsnamen/directory-namen niet meet hoofdletter starten. Enkel all-caps bv. `README.md`.
-   - `Pull --rebase` voordat je bestanden begint aan te passen.
-   - Werk met duidelijke commit messages.
-     - example: `fix(dns): cool feature`
+   - `git pull --rebase` voordat je bestanden begint aan te passen.
+   - Push regelmatig je werk naar de repository.
+   - Test je code vóór je deze pusht naar de main branch.
+
+   - Work with clear commit messages
+     - when adding a message, describe what changed.
      - start commit message met wat je gedaan hebt;
        - `added:` - added new features/files
-       - `fix:` - fixed something that is broken
        - `modified:` - modified something that was already implemented
        - `removed:` - removed file/feature
        - `chore:` - small fixes, like removing ',' from docs,...
-   - Push regelmatig je werk naar de repository.
-   - Test je code vóór je deze pusht naar de main branch.
+     - examples:
+       - "I added the reverse proxy config file to `/src/vagrant/provision/files/` for the rp server and changed my provisioning script"
+         - `added(rp): added reverse proxy configuration`
+       - "I changed the database from mysql to mariadb in the provisioning for the db server"
+         - `modified(db): changed db from mysql to mariadb`
+       - "I removed the documentation of a feature that does not exist anymore in the active directory."
+         - `removed(ad): removed documentation of <feature>`
+       - "I changed some small parts in the docs, like changing header value, changing table header labels. Over multiple docs."
+         - `chore(docs): Cleaned up some docs; changing header values, changing table header labels`
 
 5. Deadlines
    - Interne deadlines liggen minstens 2 dagen vóór de officiële deadline.
