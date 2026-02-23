@@ -25,7 +25,7 @@ VBoxManage storageattach $NAME --storagectl "SATA Controller" --port 0 --device 
 Write-Output "Configuring VM settings"
 VBoxManage modifyvm $NAME --memory $MEMORY --cpus $CPUS --ioapic on --clipboard-mode bidirectional
 
-# Network Interfaces (TBD)
+# Network Interfaces ( TBD )
 
 # Shared folder ( with scripts )
 Write-Output "Adding shared folder"
