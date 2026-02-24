@@ -13,13 +13,13 @@
 - Datum voortgangsgesprek: 23 feb. 2026
 - JIRA: https://tin-hogent.atlassian.net/jira/software/c/projects/SEP2526G2/boards/582 <!-- Link naar JIRA bord. -->
 
-| Student                       | Afw. | Opmerking |
-| :---------------------------- | :--: | :-------- |
-| Student1 - Matthias Schoubben |      |           |
-| Student2 - Mauro Maratta      |      |           |
-| Student3 - Maxence Joosten    |      |           |
-| Student4 - Kobe Tollenaere    |      |           |
-| Student5 - Tuur Lammens       |      |           |
+| Student                       | Afw.  | Opmerking |
+| :---------------------------- | :---: | :-------- |
+| Student1 - Matthias Schoubben |       |           |
+| Student2 - Mauro Maratta      |       |           |
+| Student3 - Maxence Joosten    |       |           |
+| Student4 - Kobe Tollenaere    |       |           |
+| Student5 - Tuur Lammens       |       |           |
 
 ## What did you accomplish this period?
 
@@ -65,9 +65,9 @@
 - Complete readme with Github username `a5f37f9`
 - Edited rules on afspraken.md `5196363`
 
-## Wat plan je volgende periode te doen?
+## What do you plan to do during the following perdiod?
 
-### Algemeen
+### General
 
 <!-- Voeg hier de doelstellingen toe voor volgende periode. -->
 
@@ -78,7 +78,10 @@
 
 <!-- Voeg hier de individuele doelstellingen toe voor volgende periode. -->
 
-- ...
+- Work further on the windows portion of the project
+  - Design and implement AD
+  - Configure DNS
+  - Configure Client
 
 ### Student 2 - Mauro Maratta
 
@@ -104,15 +107,15 @@
 
 - ...
 
-## Retrospectieve
+## Retrospective
 
-### Wat doen jullie goed?
+### What do you do well?
 
 <!-- Voeg hier zaken toe die jullie goed doen naar het proces toe. -->
 
 - Communicatie verloopt vlot
 
-### Waar hebben jullie nog problemen mee?
+### What problems do you still struggle with?
 
 <!-- Voeg hier zaken toe die volgens jullie beter kunnen naar het proces toe. -->
 
@@ -121,7 +124,7 @@
 
 ### Feedback
 
-#### Groep
+#### Group
 
 Goed bezig, dit rapport wel op voorhand rapporteren
 JIRA heeft geen backlog in kanbanview, komt wel nu
