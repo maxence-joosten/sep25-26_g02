@@ -37,18 +37,18 @@
 ---
 - name: web
   box: bento/almalinux-10
-  ip: 192.168.102.130
+  ip: 192.168.102.194
 
 - name: db
   box: bento/almalinux-10
-  ip: 192.168.102.131
+  ip: 192.168.102.195
 
 - name: tftp
   box: bento/almalinux-10
-  ip: 192.168.102.147
+  ip: 192.168.102.219
   netmask: 255.255.255.248
 
 - name: reverse-proxy
   box: bento/almalinux-10
-  ip: 192.168.102.148
+  ip: 192.168.102.210
   netmask: 255.255.255.248
