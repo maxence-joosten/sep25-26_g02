@@ -8,7 +8,7 @@ no ip domain-lookup
 
 interface g0/0
  description Uplink naar ISP
- ip address 192.168.102.2 255.255.255.252
+ ip address 192.168.100.253 255.255.255.252
  ip nat outside
  no shutdown
 
@@ -23,31 +23,31 @@ interface g0/1
 ! VLAN 33 - Servers
 interface g0/1.33
  encapsulation dot1Q 33
- ip address 192.168.102.129 255.255.255.240
+ ip address 192.168.102.193 255.255.255.240
 
 ! VLAN 1 - Management
 interface g0/1.1
  encapsulation dot1Q 1 native
- ip address 192.168.102.145 255.255.255.248
+ ip address 192.168.102.217 255.255.255.248
 
 ! VLAN 11 - DMZ
 interface g0/1.11
  encapsulation dot1Q 11
- ip address 192.168.102.153 255.255.255.248
+ ip address 192.168.102.209 255.255.255.248
 
 ! VLAN 22 - Employees
 interface g0/1.22
  encapsulation dot1Q 22
- ip address 192.168.102.193 255.255.255.192
+ ip address 192.168.102.129 255.255.255.192
 
 ! DHCP voor VLAN 22
 
-ip dhcp excluded-address 192.168.102.193
+ip dhcp excluded-address 192.168.102.129 192.168.102.140
 
-ip dhcp pool EMPLOYEES
- network 192.168.102.192 255.255.255.192
- default-router 192.168.102.193
- dns-server 192.168.102.129
+ip dhcp pool EMPLOYEES  
+ network 192.168.102.129 255.255.255.192
+ default-router 192.168.102.129
+ dns-server 192.168.102.196
 
 ! NAT
 
@@ -56,12 +56,12 @@ ip nat inside source list 1 interface g0/0 overload
 
 ! Default route
 
-ip route 0.0.0.0 0.0.0.0 192.168.102.1
+ip route 0.0.0.0 0.0.0.0 192.168.100.254
 
-! Beveiliging VLAN 1 (alleen TFTP .147)
+! Beveiliging VLAN 1 (alleen TFTP .219)
 
 ip access-list extended MGMT_ONLY
- permit ip host 192.168.102.147 any
+ permit ip host 192.168.102.219 host 192.168.102.217
  deny ip any any
 
 interface g0/1.1
