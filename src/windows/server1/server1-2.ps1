@@ -2,17 +2,36 @@
 # Config DNS, AD
 
 # Variables
-$GW = "192.168.102.193"
-$IP = "192.168.102.196"
 $REVERSE = "102.168.192.in-addr.arpa"
+$RANGE = "192.168.102.129"
 $DOMAIN = "g02-syndus.internal"
 
+$pathOUs = "Z:\src\windows\server1\ous.csv"
+$pathUsers = "Z:\src\windows\server1\users.csv"
+
 # DNS
+Write-Output "Creating Forward lookup zone"
+Add-DnsServerPrimaryZone -Name $DOMAIN -ZoneFile "$DOMAIN.DNS" -DynamicUpdate None
+
+Write-Ouput "Creating Reverse lookup zone"
+Add-DnsServerPrimaryZone -NetworkId $RANGE/25 -ZoneFile "$REVERSE.DNS" -DynamicUpdate None
+
+Write-Output "Creating A records"
+Add-DnsServerResourceRecordA -Name "server1" -ZoneName $DOMAIN -IPv4Address "192.168.102.196"
+Add-DnsServerResourceRecordA -Name "db" -ZoneName $DOMAIN -IPv4Address "192.168.102.195"
+Add-DnsServerResourceRecordA -Name "web" -ZoneName $DOMAIN -IPv4Address "192.168.102.194"
+
+Write-Output "Creating ptr records"
+Add-DnsServerResourceRecordPtr -Name ("192.168.102.196".Split('.')[-1]) -ZoneName $REVERSE -PtrDomainName "server1.$NAME"
+Add-DnsServerResourceRecordPtr -Name ("192.168.102.195".Split('.')[-1]) -ZoneName $REVERSE -PtrDomainName "db.$NAME"
+Add-DnsServerResourceRecordPtr -Name ("192.168.102.194".Split('.')[-1]) -ZoneName $REVERSE -PtrDomainName "web.$NAME"
+
+Write-Ouput "Creating CNAME records"
+Add-DnsServerResourceRecordCName -Name "www" -ZoneName $DOMAIN  -HostNameAlias "web.$DOMAIN" -ErrorAction SilentlyContinue
 
 # AD
 Write-Ouput "Creating OUs"
 Import-Module ActiveDirectory
-$pathOUs = "Z:\src\windows\server1\ous.csv"
 Import-Csv -Path $pathOUs -Delimiter ";" | ForEach-Object {
 
     $path = $_.Path
@@ -22,7 +41,6 @@ Import-Csv -Path $pathOUs -Delimiter ";" | ForEach-Object {
 }
 
 Write-Output "Creating Users"
-$pathUsers = "Z:\src\windows\server1\users.csv"
 Import-Csv -Path $pathUsers -Delimiter ";" | ForEach-Object {
 
     $userName = $_.Username
