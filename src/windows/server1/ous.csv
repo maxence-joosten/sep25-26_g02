@@ -1,0 +1,9 @@
+Name;Path
+Domain-Admins;DC=g02-syndus,DC=internal
+Domain-Users;DC=g02-syndus,DC=internal
+Management;OU=Domain-Users,DC=g02-syndus,DC=internal
+Development;OU=Domain-Users,DC=g02-syndus,DC=internal
+HR;OU=Domain-Users,DC=g02-syndus,DC=internal
+Sales;OU=Domain-Users,DC=g02-syndus,DC=internal
+PublicRelations;OU=Domain-Users,DC=g02-syndus,DC=internal
+Extern;OU=Domain-Users,DC=g02-syndus,DC=internal

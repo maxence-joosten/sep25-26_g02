@@ -1,12 +1,12 @@
-FirstName;LastName;Username;Password;OU
-Matthias;Schoubben;Matthias;Pass@123;OU=Domain Admins
-Mauro;Maratta;Mauro;Pass@123;OU=Domain Admins
-Maxence;Joosten;Maxence;Pass@123;OU=Domain Admins
-Kobe;Tollenaere;Kobe;Pass@123;OU=Domain Admins
-Tuur;Lammens;Tuur;Pass@123;OU=Domain Admins
-Lionel;Messi;Messi;Pass@123;OU=
-Cristiano;Ronaldo;Ronaldo;Pass@123;OU=
-Neymar;Junior;Neymar;Pass@123;OU=
-Luis;Suarez;Suarez;Pass@123;OU=
-Kylian;Mbappe;Mbappe;Pass@123;OU=
-Erling;Haaland;Haaland;Pass@123;OU=
+FirstName;LastName;Username;Password;Department
+Matthias;Schoubben;Matthias;Pass@123;Admins
+Mauro;Maratta;Mauro;Pass@123;Admins
+Maxence;Joosten;Maxence;Pass@123;Admins
+Kobe;Tollenaere;Kobe;Pass@123;Admins
+Tuur;Lammens;Tuur;Pass@123;Admins
+Lionel;Messi;Messi;Pass@123;Management
+Cristiano;Ronaldo;Ronaldo;Pass@123;Development
+Neymar;Junior;Neymar;Pass@123;HR
+Luis;Suarez;Suarez;Pass@123;Sales
+Kylian;Mbappe;Mbappe;Pass@123;PR
+Erling;Haaland;Haaland;Pass@123;Extern

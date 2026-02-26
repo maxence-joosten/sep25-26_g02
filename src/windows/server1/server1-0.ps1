@@ -40,7 +40,7 @@ Write-Output "Starting unattended installation"
 VBoxManage unattended install $NAME `
     --iso=$ISO `
     --user="Administrator" `
-    --password="Admin_123" `
+    --password="Password@123" `
     --full-user-name="Administrator" `
     --install-additions `
     --time-zone="W. Europe Standard Time" `
