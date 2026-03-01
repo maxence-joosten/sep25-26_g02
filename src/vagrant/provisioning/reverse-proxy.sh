@@ -27,6 +27,7 @@ DOMAIN="l01-thematrix.internal"
 SUB_DOMAIN="www.$DOMAIN"
 WEBSERVER_IP="192.168.102.194"
 SSL_DIR="/etc/nginx/ssl"
+FAKE_SERVER_BANNER="Microsoft-IIS/10.0"
 
 CONFIG_ORIGIN="/vagrant/provisioning/files/reverse-proxy/nginx-config.conf"
 CONFIG_DESTINATION="/etc/nginx/conf.d/reverse_proxy.conf"
@@ -45,23 +46,30 @@ source ${PROVISIONING_SCRIPTS}/util.sh
 log "Starting server specific provisioning tasks on ${HOSTNAME}"
 
 log "Updating dnf"
-sudo dnf install -y epel-release
-sudo dnf update -y
+sudo dnf install -y -q epel-release >/dev/null
+sudo dnf update -y -q >/dev/null
 
 log "Installing required packages"
-sudo dnf install -y \
-bash-completion \
-nginx
+sudo dnf install -y -q \
+    bash-completion \
+    nginx >/dev/null
 
-log "--- Start configuration Reverse Proxy for $DOMAIN ---"
+HAS_HEADERS_MORE_MODULE="no"
+if sudo dnf install -y -q nginx-mod-http-headers-more >/dev/null 2>&1; then
+    HAS_HEADERS_MORE_MODULE="yes"
+else
+    log "Package nginx-mod-http-headers-more not available, continuing without Server header spoofing"
+fi
+
+log "Start configuration Reverse Proxy for $DOMAIN"
 
 if [ ! -f "$SSL_DIR/proxy.key" ]; then
     log "Generating SSL certificates"
     mkdir -p $SSL_DIR
-    openssl req -x509 -nodes -days 365 -newkey rsa:2048 \
+    openssl req -quiet -x509 -nodes -days 365 -newkey rsa:2048 \
         -keyout "$SSL_DIR/proxy.key" \
         -out "$SSL_DIR/proxy.crt" \
-        -subj "/C=BE/ST=Flanders/L=Gent/O=School/CN=*.$DOMAIN"
+        -subj "/C=BE/ST=Flanders/L=Gent/O=School/CN=*.$DOMAIN" >/dev/null
 else
     log "SSL certificates already exist, skipping generation."
 fi
@@ -69,28 +77,42 @@ fi
 log "Copying config file to '/etc/nginx/conf.d/reverse_proxy.conf'"
 cp $CONFIG_ORIGIN $CONFIG_DESTINATION
 chown root:root $CONFIG_DESTINATION
-restorecon -v $CONFIG_DESTINATION
+restorecon $CONFIG_DESTINATION >/dev/null
 
+# Hardening
+log "Hardening reverse proxy fingerprinting"
+if ! grep -q "proxy_hide_header Server;" "$CONFIG_DESTINATION"; then
+    sed -i '/proxy_hide_header X-Powered-By;/a\        proxy_hide_header Server;' "$CONFIG_DESTINATION"
+fi
+if [ "$HAS_HEADERS_MORE_MODULE" = "yes" ] && ! grep -q "more_set_headers 'Server:" "$CONFIG_DESTINATION"; then
+    sed -i "/server_tokens off;/a\\    more_set_headers 'Server: ${FAKE_SERVER_BANNER}';" "$CONFIG_DESTINATION"
+fi
+
+# SELinux
 if [ "$(getsebool httpd_can_network_connect)" != "httpd_can_network_connect --> on" ]; then
     log "Setting SELinux boolean"
     setsebool -P httpd_can_network_connect 1
 fi
 
+# Firewall
 if ! firewall-cmd --quiet --query-service=https; then
     log "Configuring firewall"
-    firewall-cmd --permanent --add-service=http
-    firewall-cmd --permanent --add-service=https
-    firewall-cmd --reload
+    firewall-cmd --permanent --add-service=http >/dev/null
+    firewall-cmd --permanent --add-service=https >/dev/null
+    firewall-cmd --reload >/dev/null
 fi
+
+log "Validating Nginx configuration"
+nginx -t -q
 
 #------------------------------------------------------------------------------
 # Services
 #------------------------------------------------------------------------------
 
 log "Ensuring Nginx is running"
-sudo systemctl enable nginx
+sudo systemctl enable nginx >/dev/null
 if systemctl is-active --quiet nginx; then
-    sudo systemctl reload nginx
+    sudo systemctl reload nginx >/dev/null
 else
-    sudo systemctl start nginx
+    sudo systemctl start nginx >/dev/null
 fi
