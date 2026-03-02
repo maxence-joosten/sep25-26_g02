@@ -55,7 +55,6 @@ sudo firewall-cmd --add-rich-rule='rule family="ipv4" source address="192.168.10
 sudo firewall-cmd --reload
 
 # Configuring MariaDB and creating WordPress DB
-
 log "Configuring MariaDB..."
 sudo mariadb -u root <<EOF
 ALTER USER 'root'@'localhost' IDENTIFIED BY '$DB_ROOT_PASSWORD';
@@ -63,6 +62,11 @@ DELETE FROM mysql.user WHERE User='';
 DELETE FROM mysql.user WHERE User='root' AND Host NOT IN ('localhost', '127.0.0.1', '::1');
 DROP DATABASE IF EXISTS test;
 DELETE FROM mysql.db WHERE Db='test' OR Db='test\\_%';
+
+CREATE DATABASE IF NOT EXISTS wordpress_db;
+CREATE USER IF NOT EXISTS 'wp_user'@'192.168.102.194' IDENTIFIED BY '${DB_WP_PASSWORD}';
+GRANT ALL PRIVILEGES ON wordpress_db.* TO 'wp_user'@'192.168.102.194';
+
 FLUSH PRIVILEGES;
 EOF
 
