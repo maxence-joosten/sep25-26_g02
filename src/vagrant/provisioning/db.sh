@@ -24,7 +24,8 @@ readonly PROVISIONING_FILES="${PROVISIONING_SCRIPTS}/files/${HOSTNAME}"
 
 export PROVISIONING_SCRIPTS PROVISIONING_FILES
 
-readonly WEB_SERVER_IP="192.168.102.194"
+DB_ROOT_PASSWORD="root_secure_password"
+DB_WP_PASSWORD="password"
 
 #------------------------------------------------------------------------------
 # "Imports"
@@ -56,9 +57,6 @@ sudo firewall-cmd --reload
 # Configuring MariaDB and creating WordPress DB
 
 log "Configuring MariaDB..."
-DB_ROOT_PASSWORD="root_secure_password"
-DB_WP_PASSWORD="password"
-
 sudo mariadb -u root <<EOF
 ALTER USER 'root'@'localhost' IDENTIFIED BY '$DB_ROOT_PASSWORD';
 DELETE FROM mysql.user WHERE User='';
