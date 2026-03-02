@@ -6,7 +6,7 @@ no ip domain-lookup
 
 ! WAN
 
-interface g0/0
+interface g0/0/0
  description Uplink naar ISP
  ip address 192.168.100.253 255.255.255.252
  ip nat outside
@@ -14,7 +14,7 @@ interface g0/0
 
 ! Router-on-a-stick
 
-interface g0/1
+interface g0/0/1
  description Trunk naar Switch
  no ip address
  ip nat inside
@@ -52,7 +52,7 @@ ip dhcp pool EMPLOYEES
 ! NAT
 
 access-list 1 permit 192.168.102.128 0.0.0.127
-ip nat inside source list 1 interface g0/0 overload
+ip nat inside source list 1 interface g0/0/0 overload
 
 ! Default route
 
@@ -64,7 +64,7 @@ ip access-list extended MGMT_ONLY
  permit ip host 192.168.102.219 host 192.168.102.217
  deny ip any any
 
-interface g0/1.1
+interface g0/0/1.1
  ip access-group MGMT_ONLY in
 
 end
