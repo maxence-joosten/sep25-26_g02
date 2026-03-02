@@ -52,7 +52,53 @@ sudo dnf install -y \
         php-mbstring \
         php-json \
         tar \
-        wget
+        wget \
+        policycoreutils-python-utils
 
 log "Enabling Apache (httpd) service..."
 sudo systemctl enable --now httpd
+
+# Firewall configuration
+
+log "Configuring firewall..."
+sudo firewall-cmd --add-service=http --permanent
+sudo firewall-cmd --add-service=https --permanent
+sudo firewall-cmd --reload
+
+# SELinux configuration
+
+log "Configuring SELinux boolean for remote database..."
+sudo setsebool -P httpd_can_network_connect_db 1
+
+# WordPress Installation
+
+log "Downloading and installing WordPress..."
+wget https://wordpress.org/latest.tar.gz -O /tmp/wordpress.tar.gz
+sudo tar -xzf /tmp/wordpress.tar.gz -C /var/www/html/
+sudo cp -r /var/www/html/wordpress/* /var/www/html/
+sudo rm -rf /var/www/html/wordpress
+sudo rm -f /tmp/wordpress.tar.gz
+
+# SELinux configuration
+
+log "Setting file permissions and SELinux contexts..."
+sudo chown -R apache:apache /var/www/html/
+sudo chmod -R 755 /var/www/html/
+sudo semanage fcontext -a -t httpd_sys_content_t "/var/www/html(/.*)?"
+sudo semanage fcontext -a -t httpd_sys_rw_content_t "/var/www/html/wp-content(/.*)?"
+sudo restorecon -Rv /var/www/html/
+
+# WordPress configuration
+
+log "Configuring WordPress config file..."
+sudo cp /var/www/html/wp-config-sample.php /var/www/html/wp-config.php
+sudo sed -i "s/database_name_here/wordpress_db/" /var/www/html/wp-config.php
+sudo sed -i "s/username_here/wp_user/" /var/www/html/wp-config.php
+sudo sed -i "s/password_here/password/" /var/www/html/wp-config.php
+sudo sed -i "s/localhost/192.168.102.195/" /var/www/html/wp-config.php
+
+# Restart service
+
+log "Restarting Apache to apply changes..."
+sudo systemctl restart httpd
+log "Webserver provisioning complete!"
