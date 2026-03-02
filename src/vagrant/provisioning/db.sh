@@ -1,18 +1,17 @@
 #! /bin/bash
 #
-# Template provisioning script
-# Copy this when configuring a new host
+# Provisioning script for MariaDB
 #
-# Author: <name>
+# Author: Mauro Maratta and Maxence Joosten
 
 #------------------------------------------------------------------------------
 # Bash settings
 #------------------------------------------------------------------------------
 
 # Enable "Bash strict mode"
-set -o errexit   # abort on nonzero exitstatus
-set -o nounset   # abort on unbound variable
-set -o pipefail  # don't mask errors in piped commands
+set -o errexit  # abort on nonzero exitstatus
+set -o nounset  # abort on unbound variable
+set -o pipefail # don't mask errors in piped commands
 
 #------------------------------------------------------------------------------
 # Variables
@@ -40,22 +39,25 @@ source ${PROVISIONING_SCRIPTS}/util.sh
 
 log "Starting server specific provisioning tasks on ${HOSTNAME}"
 
-# TODO: insert code here, e.g. install Apache, add users (see the provided
-# functions in utils.sh), etc.
-
-
-
-# Update en installeer MariaDB
+# Installing needed packages
 log "Installing MariaDB..."
+sudo dnf install -y epel-release
 sudo dnf update -y
-sudo dnf install mariadb mariadb-server -y
+sudo dnf install -y mariadb-server
 
-# Start de service en zorg dat deze opstart bij een reboot
-log "Starting MariaDB, mariadb-server service..."
+log "Starting MariaDB..."
 sudo systemctl enable --now mariadb
 
-# Install MariaDB Server:
-log "Securing MariaDB installation..."
+# Configuring firewall
+log "Configuring firewall..."
+sudo firewall-cmd --add-rich-rule='rule family="ipv4" source address="192.168.102.194" port protocol="tcp" port="3306" accept' --permanent
+sudo firewall-cmd --reload
+
+# Configuring MariaDB and creating WordPress DB
+
+log "Configuring MariaDB..."
+DB_ROOT_PASSWORD="root_secure_password"
+DB_WP_PASSWORD="password"
 
 sudo mariadb -u root <<EOF
 ALTER USER 'root'@'localhost' IDENTIFIED BY '$DB_ROOT_PASSWORD';
@@ -67,44 +69,3 @@ FLUSH PRIVILEGES;
 EOF
 
 log "MariaDB is successfully installed and secured."
-
-
-# Start and Verify the Service:
-sudo systemctl status mariadb --no-pager
-
-
-#------------------------------------------------------------------------------
-# Configure Firewall
-#------------------------------------------------------------------------------
-log "Configuring firewall..."
-
-# Install and enable firewalld if not already present
-if ! rpm -q firewalld &>/dev/null; then
-    dnf install -y firewalld
-    systemctl enable --now firewalld
-else
-    log "firewalld is already installed"
-fi
-
-log "Setting firewall rules..."
-sudo systemctl start firewalld
-# Keep SSH access open
-firewall-cmd --permanent --add-service=ssh
-
-# Add specific rich rule for MySQL port from web server only
-firewall-cmd --permanent --add-rich-rule="\
-    rule family='ipv4' \
-    source address='${WEB_SERVER_IP}' \
-    port port='3306' protocol='tcp' \
-    accept"
-# Reload firewall to apply changes
-if firewall-cmd --reload; then
-    log "Firewall rules successfully applied"
-else
-    log "ERROR: Failed to reload firewall" >&2
-    exit 1
-fi
-
-# Verify the rules were applied
-log "Current firewall rules:"
-firewall-cmd --list-all
