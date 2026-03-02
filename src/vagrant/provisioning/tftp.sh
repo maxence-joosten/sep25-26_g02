@@ -17,7 +17,7 @@ set -o pipefail
 readonly TFTP_DIR="/var/lib/tftpboot"
 
 # Shared folder containing switch and router config files
-readonly SHARED_FOLDER="/vagrant/Cisco"
+readonly SHARED_FOLDER="/vagrant/cisco"
 
 # TFTP service and socket files
 readonly TFTP_SERVICE_FILE="/etc/systemd/system/tftp.service"
