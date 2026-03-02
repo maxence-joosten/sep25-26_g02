@@ -21,22 +21,22 @@ interface g0/1
  no shutdown
 
 ! VLAN 33 - Servers
-interface g0/1.33
+interface g0/0/1.33
  encapsulation dot1Q 33
  ip address 192.168.102.193 255.255.255.240
 
 ! VLAN 1 - Management
-interface g0/1.1
+interface g0/0/1.1
  encapsulation dot1Q 1 native
  ip address 192.168.102.217 255.255.255.248
 
 ! VLAN 11 - DMZ
-interface g0/1.11
+interface g0/0/1.11
  encapsulation dot1Q 11
  ip address 192.168.102.209 255.255.255.248
 
 ! VLAN 22 - Employees
-interface g0/1.22
+interface g0/0/1.22
  encapsulation dot1Q 22
  ip address 192.168.102.129 255.255.255.192
 
