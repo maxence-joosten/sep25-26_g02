@@ -11,15 +11,15 @@
 - Groep: 02 <!-- Groepsnummer -->
 - Periode: <!-- Van. --> tot <!-- Tot. -->
 - Datum voortgangsgesprek: <!-- Datum. -->
-- JIRA: https://tin-hogent.atlassian.net/jira/software/c/projects/SEP2526G2/boards/582 <!-- Link naar JIRA bord. -->
+- JIRA: https://tin-hogent.atlassian.net/jira/software/c/projects/SEP2526G2/boards/906 <!-- Link naar JIRA bord. -->
 
-| Student  | Afw. | Opmerking |
-| :------- | :--: | :-------- |
-| student1 |      |           |
-| student2 |      |           |
-| student3 |      |           |
-| student4 |      |           |
-| student5 |      |           |
+| Student                       | Afw. | Opmerking |
+| :---------------------------- | :--: | :-------- |
+| student1 - Matthias Schoubben |      |           |
+| student2 - Mauro Maratta      |      |           |
+| student3 - Maxence Joosten    |      |           |
+| student4 - Kobe Tollenaere    |      |           |
+| student5 - Tuur Lammens       |      |           |
 
 ## Wat heb je deze periode gerealiseerd?
 
