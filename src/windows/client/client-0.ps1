@@ -46,8 +46,7 @@ VBoxManage unattended install $NAME `
     --locale=en_US `
     --country=BE `
     --key=$KEY `
-    --start-vm=headless `
-    --post-install-template= ""
+    --start-vm=headless 
 
 Write-Output "Client VM created"
 Write-Output "Restart the VM after it has booted"

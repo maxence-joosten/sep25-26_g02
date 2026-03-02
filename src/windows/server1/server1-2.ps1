@@ -3,7 +3,7 @@
 
 # Variables
 $REVERSE = "102.168.192.in-addr.arpa"
-$RANGE = "192.168.102.129"
+$RANGE = "192.168.102.128"
 $DOMAIN = "g02-syndus.internal"
 
 $pathOUs = "Z:\src\windows\server1\ous.csv"
@@ -13,7 +13,7 @@ $pathUsers = "Z:\src\windows\server1\users.csv"
 Write-Output "Creating Forward lookup zone"
 Add-DnsServerPrimaryZone -Name $DOMAIN -ZoneFile "$DOMAIN.DNS" -DynamicUpdate None
 
-Write-Ouput "Creating Reverse lookup zone"
+Write-Output "Creating Reverse lookup zone"
 Add-DnsServerPrimaryZone -NetworkId $RANGE/25 -ZoneFile "$REVERSE.DNS" -DynamicUpdate None
 
 Write-Output "Creating A records"
@@ -22,20 +22,20 @@ Add-DnsServerResourceRecordA -Name "db" -ZoneName $DOMAIN -IPv4Address "192.168.
 Add-DnsServerResourceRecordA -Name "web" -ZoneName $DOMAIN -IPv4Address "192.168.102.194"
 
 Write-Output "Creating ptr records"
-Add-DnsServerResourceRecordPtr -Name ("192.168.102.196".Split('.')[-1]) -ZoneName $REVERSE -PtrDomainName "server1.$NAME"
-Add-DnsServerResourceRecordPtr -Name ("192.168.102.195".Split('.')[-1]) -ZoneName $REVERSE -PtrDomainName "db.$NAME"
-Add-DnsServerResourceRecordPtr -Name ("192.168.102.194".Split('.')[-1]) -ZoneName $REVERSE -PtrDomainName "web.$NAME"
+Add-DnsServerResourceRecordPtr -Name "196" -ZoneName $REVERSE -PtrDomainName "server1.$NAME"
+Add-DnsServerResourceRecordPtr -Name "195" -ZoneName $REVERSE -PtrDomainName "db.$NAME"
+Add-DnsServerResourceRecordPtr -Name "194" -ZoneName $REVERSE -PtrDomainName "web.$NAME"
 
-Write-Ouput "Creating CNAME records"
+Write-Output "Creating CNAME records"
 Add-DnsServerResourceRecordCName -Name "www" -ZoneName $DOMAIN  -HostNameAlias "web.$DOMAIN" -ErrorAction SilentlyContinue
 
 # AD
-Write-Ouput "Creating OUs"
+Write-Output "Creating OUs"
 Import-Module ActiveDirectory
 Import-Csv -Path $pathOUs -Delimiter ";" | ForEach-Object {
 
     $path = $_.Path
-    $nameOU = $_.Naam
+    $nameOU = $_.Name
 
     New-ADOrganizationalUnit -Name $nameOU -Path $path
 }
@@ -65,6 +65,6 @@ Import-Csv -Path $pathUsers -Delimiter ";" | ForEach-Object {
             "Extern" { New-ADUser -Name $Name -SamAccountName $userName -GivenName $fName -Surname $lName -UserPrincipalName "$($userName)@$($domain)" -Path "OU=Extern,OU=Domain-Users,DC=g02-syndus,DC=internal"-AccountPassword $pass -Enabled $true -department $dep -ChangePasswordAtLogon $False }
         }    
     }
-        
-    makeDirectory $dep $userName
+     
+    # makeDirectory $dep $userName
 }
