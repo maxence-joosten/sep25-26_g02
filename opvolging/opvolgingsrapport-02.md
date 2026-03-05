@@ -120,7 +120,10 @@
 ### Feedback
 
 #### Group
-
+- Vul het opvolgingsrapport volledig in
+- Werk met epics en bijhorende taken
+- Epics zijn doelen / categorieën
+- Onder taken kan je ook subtaken maken
 #### Student 1 - Matthias Schoubben
 
 #### Student 2 - Mauro Maratta
