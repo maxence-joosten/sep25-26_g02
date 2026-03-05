@@ -2,7 +2,7 @@
 
 ## Physical setup
 
-![../img/network-2026-03-05.png]
+![](../img/network-2026-03-05.png)
 
 ### "Ingredients"
 
