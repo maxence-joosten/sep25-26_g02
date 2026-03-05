@@ -1,5 +1,34 @@
 # Setup Network
 
+## Physical setup
+
+![../img/network-2026-03-05.png]
+
+### "Ingredients"
+
+- 8+4 ethernet cables
+  - 8 for server-room
+  - 4 for at table
+- 2 console cable
+
+### Setup cables
+
+1. connect _ethernet cable_ **isp_switch** (`port 2`) to **R1** (`ge0/0/0`)
+2. connect _ethernet cable_ **R1** (`ge0/0/1`) to **main_switch** (`ge0/1`)
+3. connect _ethernet cable_ **main_switch** to **table** connections
+
+- `fe0/1` -> `t/9` (VLAN 1)
+- `fe0/7` -> `t/10` (VLAN 11)
+- `fe0/13` -> `t/11` (VLAN 33)
+- `fe0/19` -> `t/12` (VLAN 22)
+
+4. connect _ethernet cable_ for console lines
+
+- **R1** -> `t/13`
+- **main_switch** -> `t/14`
+
+## Configuration setup
+
 ### 1. Provision the Services
 
 Start the TFTP server environment.
