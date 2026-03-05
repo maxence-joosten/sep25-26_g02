@@ -8,7 +8,7 @@ no ip domain-lookup
 
 interface g0/0/0
  description Uplink naar ISP
- ip address 192.168.100.253 255.255.255.252
+ ip address 192.168.102.253 255.255.255.252
  ip nat outside
  no shutdown
 
@@ -56,7 +56,7 @@ ip nat inside source list 1 interface g0/0/0 overload
 
 ! Default route
 
-ip route 0.0.0.0 0.0.0.0 192.168.100.254
+ip route 0.0.0.0 0.0.0.0 192.168.102.254
 
 ! Beveiliging VLAN 1 (alleen TFTP .219)
 
@@ -64,8 +64,47 @@ ip access-list extended MGMT_ONLY
  permit ip host 192.168.102.219 host 192.168.102.217
  deny ip any any
 
+ip access-list extended INTERNET_IN
+ permit tcp any host 192.168.102.210 eq 443
+ deny ip any 192.168.102.192 0.0.0.15
+ deny ip any 192.168.102.128 0.0.0.63
+ deny ip any 192.168.102.217 0.0.0.7
+ permit ip any any
+
+ip access-list extended DMZ_TO_SERVERS
+ permit tcp host 192.168.102.210 host 192.168.102.195 eq 80
+ permit tcp host 192.168.102.210 host 192.168.102.194 eq 3306
+ deny ip any any
+
+ ip access-list extended INTERNET_IN
+ permit tcp any host 192.168.102.210 eq 443
+ deny ip any 192.168.102.192 0.0.0.15
+ deny ip any 192.168.102.128 0.0.0.63
+ deny ip any 192.168.102.217 0.0.0.7
+ permit ip any any
+
+ip access-list extended EMPLOYEES_OUT
+ permit icmp 192.168.102.128 0.0.0.63 any echo
+ permit icmp any 192.168.102.128 0.0.0.63 echo-reply
+ permit tcp 192.168.102.128 0.0.0.63 any eq 80
+ permit tcp 192.168.102.128 0.0.0.63 any eq 443
+ permit udp 192.168.102.128 0.0.0.63 any eq 53
+ permit tcp 192.168.102.128 0.0.0.63 any eq 53
+ deny ip any any
+
 interface g0/0/1.1
  ip access-group MGMT_ONLY in
+
+interface g0/0/0
+ ip access-group INTERNET_IN in
+
+interface g0/0/1.11
+ ip access-group DMZ_TO_SERVERS
+
+interface g0/0/1.33
+ ip access-group Employees 
+
+ 
 
 end
 write memory
