@@ -61,7 +61,8 @@ We also need to review the network, because there are a few things that are not 
 
 ### Student 1 - Matthias Schoubben
 
-- ...
+- Writing tests for Windows
+- Writing a setup guide for Windows
 
 ### Student 2 - Mauro Maratta
 
@@ -69,15 +70,21 @@ We also need to review the network, because there are a few things that are not 
 
 ### Student 3 - Maxence Joosten
 
-- ...
+- Writing documentation for the webserver
+- Writing documentation for the database
+- Database testing
+- Research pixyboot
+- Research Netbox
 
 ### Student 4 - Kobe Tollenaere
 
-- ...
+- Testing the firewall
+- Writing documentation for the firewall
 
 ### Student 5 - Tuur Lammens
 
-- ...
+- Check network and further develop/adjust
+- Write tests for Nextcloud and Reverse Proxy
 
 ## Retrospectieve
 
