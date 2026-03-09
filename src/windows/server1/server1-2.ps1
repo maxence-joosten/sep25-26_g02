@@ -73,9 +73,9 @@ function makeDirectory($department, $name) {
     $homeShare = "C:\ActiveDirectory\shares\users\$name"    
 
     createShare -name $name -path $homeShare -user $name
-    Set-ADUser $name -ProfilePath "\\g02-syndus.internal\users\$name"
+    Set-ADUser $name -ProfilePath "\\g02-syndus.internal\ActiveDirectory\shares\users\$name"
     New-Item -Path $homePath -ItemType Directory -Force
-    Set-ADUser $name -HomeDrive $driveLetter -HomeDirectory "\\g02-syndus.internal\users\$name\home"
+    Set-ADUser $name -HomeDrive $driveLetter -HomeDirectory "\\g02-syndus.internal\ActiveDirectory\shares\users\$name\home"
 }
 
 Write-Output "Creating Users + Shares"
