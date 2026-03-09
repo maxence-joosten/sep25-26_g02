@@ -46,7 +46,7 @@ ip dhcp excluded-address 192.168.102.129 192.168.102.140
 
 ip dhcp pool EMPLOYEES  
  network 192.168.102.129 255.255.255.192
- default-router 192.168.102.129
+ default-router 192.168.102.130
  dns-server 192.168.102.196
 
 ! NAT
@@ -63,13 +63,6 @@ ip route 0.0.0.0 0.0.0.0 192.168.102.254
 ip access-list extended MGMT_ONLY
  permit ip host 192.168.102.219 host 192.168.102.217
  deny ip any any
-
-ip access-list extended INTERNET_IN
- permit tcp any host 192.168.102.210 eq 443
- deny ip any 192.168.102.192 0.0.0.15
- deny ip any 192.168.102.128 0.0.0.63
- deny ip any 192.168.102.217 0.0.0.7
- permit ip any any
 
 ip access-list extended DMZ_TO_SERVERS
  permit tcp host 192.168.102.210 host 192.168.102.195 eq 80
@@ -99,10 +92,10 @@ interface g0/0/0
  ip access-group INTERNET_IN in
 
 interface g0/0/1.11
- ip access-group DMZ_TO_SERVERS
+ ip access-group DMZ_TO_SERVERS in
 
 interface g0/0/1.33
- ip access-group Employees 
+ ip access-group EMPLOYEES_OUT in
 
  
 
