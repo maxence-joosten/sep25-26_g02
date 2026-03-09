@@ -17,7 +17,7 @@ set -o pipefail  # don't mask errors in piped commands
 #------------------------------------------------------------------------------
 # Variables
 #------------------------------------------------------------------------------
-
+g02-syndus.internal
 # Location of provisioning scripts and files
 readonly PROVISIONING_SCRIPTS="/vagrant/provisioning/"
 # Location of files to be copied to this server
@@ -25,7 +25,7 @@ readonly PROVISIONING_FILES="${PROVISIONING_SCRIPTS}/files/${HOSTNAME}"
 
 export PROVISIONING_SCRIPTS PROVISIONING_FILES
 
-NEXTCLOUD_DOMAIN="nextcloud.l01-thematrix.internal"
+NEXTCLOUD_DOMAIN="nextcloud.g02-syndus.internal"
 NEXTCLOUD_IP="192.168.102.197"
 REVERSE_PROXY_IP="192.168.102.210"
 INSTALL_DIR="/var/www/nextcloud"
@@ -43,8 +43,8 @@ NEXTCLOUD_PHP_CONFIG_DESTINATION="/etc/php.d/99-nextcloud.ini"
 
 LDAP_HOST="192.168.102.196"
 LDAP_PORT="389"
-LDAP_BASE_DN="DC=l01-thematrix,DC=internal"
-LDAP_BIND_DN="CN=Administrator,CN=Users,DC=l01-thematrix,DC=internal"
+LDAP_BASE_DN="DC=g02-syndus,DC=internal"
+LDAP_BIND_DN="CN=Administrator,CN=Users,DC=g02-syndus,DC=internal"
 LDAP_BIND_PASSWORD="Passw0rd"
 LDAP_LOGIN_FILTER="(&(objectClass=user)(sAMAccountName=%uid))"
 LDAP_USER_FILTER="(&(objectClass=user))"

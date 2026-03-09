@@ -116,3 +116,6 @@ if systemctl is-active --quiet nginx; then
 else
     sudo systemctl start nginx >/dev/null
 fi
+
+log "Deleting NAT default gateway"
+sudo ip route del default via 10.0.2.2
