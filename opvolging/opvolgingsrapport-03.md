@@ -66,7 +66,7 @@ We also need to review the network, because there are a few things that are not 
 
 ### Student 2 - Mauro Maratta
 
-- ...
+- Creating opvolgingsrappot 04
 
 ### Student 3 - Maxence Joosten
 
