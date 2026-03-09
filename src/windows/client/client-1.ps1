@@ -6,10 +6,14 @@
 # Variables
 $IFNAME = "Ethernet"
 $DOMAIN = "g02-syndus.internal"
+$DNS = @("192.168.102.196", "8.8.8.8")
 $USER = "Administrator"
 $PASS = "Password@123"
 $SECUREPASS = ConvertTo-SecureString $PASS -AsPlainText -Force
 $CREDENTIAL = New-Object System.Management.Automation.PSCredential("$USER@$DOMAIN", $SECUREPASS)
+
+# DNS
+Set-DnsClientServerAddress -InterfaceAlias $IFNAME -ServerAddresses $DNS
 
 # IP via DHCP
 Write-Host "Configuring IP"
