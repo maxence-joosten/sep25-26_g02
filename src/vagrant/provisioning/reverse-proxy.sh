@@ -118,5 +118,3 @@ else
     sudo systemctl start nginx >/dev/null
 fi
 
-log "Deleting NAT default gateway"
-ip route del default via 10.0.2.2
