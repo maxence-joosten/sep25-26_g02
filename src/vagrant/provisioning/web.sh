@@ -37,6 +37,10 @@ source ${PROVISIONING_SCRIPTS}/util.sh
 
 log "Starting server specific provisioning tasks on ${HOSTNAME}"
 
+# Default route fix
+log "Fixing routing configuration..."
+sudo ip route del default via 10.0.2.2
+
 # Installing packages
 
 log "Installing required packages..."
