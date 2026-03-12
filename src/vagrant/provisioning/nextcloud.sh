@@ -131,15 +131,15 @@ sudo dnf install -y -q \
         wget \
         unzip >/dev/null
 
-log "Copying Apache vhost config for Nextcloud"
-cp "$NEXTCLOUD_APACHE_CONFIG_ORIGIN" "$NEXTCLOUD_APACHE_CONFIG_DESTINATION"
-chown root:root "$NEXTCLOUD_APACHE_CONFIG_DESTINATION"
-restorecon "$NEXTCLOUD_APACHE_CONFIG_DESTINATION" >/dev/null
+sudo install -D -m 644 -o root -g root \
+  "$NEXTCLOUD_APACHE_CONFIG_ORIGIN" \
+  "$NEXTCLOUD_APACHE_CONFIG_DESTINATION"
+sudo restorecon "$NEXTCLOUD_APACHE_CONFIG_DESTINATION" >/dev/null
 
-log "Configuring PHP for Nextcloud"
-cp "$NEXTCLOUD_PHP_CONFIG_ORIGIN" "$NEXTCLOUD_PHP_CONFIG_DESTINATION"
-chown root:root "$NEXTCLOUD_PHP_CONFIG_DESTINATION"
-restorecon "$NEXTCLOUD_PHP_CONFIG_DESTINATION" >/dev/null
+sudo install -D -m 644 -o root -g root \
+  "$NEXTCLOUD_PHP_CONFIG_ORIGIN" \
+  "$NEXTCLOUD_PHP_CONFIG_DESTINATION"
+sudo restorecon "$NEXTCLOUD_PHP_CONFIG_DESTINATION" >/dev/null
 
 log "Downloading and installing Nextcloud"
 if [ ! -f "${INSTALL_DIR}/version.php" ]; then

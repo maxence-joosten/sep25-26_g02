@@ -74,10 +74,11 @@ else
     log "SSL certificates already exist, skipping generation."
 fi
 
-log "Copying config file to '/etc/nginx/conf.d/reverse_proxy.conf'"
-cp $CONFIG_ORIGIN $CONFIG_DESTINATION
-chown root:root $CONFIG_DESTINATION
-restorecon $CONFIG_DESTINATION >/dev/null
+log "Installing config file to '/etc/nginx/conf.d/reverse_proxy.conf'"
+sudo install -D -m 644 -o root -g root \
+  "$CONFIG_ORIGIN" \
+  "$CONFIG_DESTINATION"
+sudo restorecon "$CONFIG_DESTINATION" >/dev/null
 
 # Hardening
 log "Hardening reverse proxy fingerprinting"
@@ -118,4 +119,4 @@ else
 fi
 
 log "Deleting NAT default gateway"
-sudo ip route del default via 10.0.2.2
+ip route del default via 10.0.2.2
