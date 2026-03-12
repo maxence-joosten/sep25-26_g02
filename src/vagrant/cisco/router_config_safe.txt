@@ -1,0 +1,65 @@
+enable
+configure terminal
+
+hostname R1
+no ip domain-lookup
+
+! WAN
+
+interface g0/0/0
+ description Uplink naar ISP
+ ip address 192.168.102.253 255.255.255.252
+ ip nat outside
+ no shutdown
+
+! Router-on-a-stick
+
+interface g0/0/1
+ description Trunk naar Switch
+ no ip address
+ no shutdown
+
+! VLAN 33 - Servers
+interface g0/0/1.33
+ encapsulation dot1Q 33
+ ip address 192.168.102.193 255.255.255.240
+ ip nat inside
+
+! VLAN 1 - Management
+interface g0/0/1.1
+ encapsulation dot1Q 1 native
+ ip address 192.168.102.217 255.255.255.248
+ ip nat inside
+
+! VLAN 11 - DMZ
+interface g0/0/1.11
+ encapsulation dot1Q 11
+ ip address 192.168.102.209 255.255.255.248
+ ip nat inside
+
+! VLAN 22 - Employees
+interface g0/0/1.22
+ encapsulation dot1Q 22
+ ip address 192.168.102.129 255.255.255.192
+ ip nat inside
+
+! DHCP voor VLAN 22
+
+ip dhcp excluded-address 192.168.102.129 192.168.102.140
+
+ip dhcp pool EMPLOYEES  
+ network 192.168.102.129 255.255.255.192
+ default-router 192.168.102.129
+ dns-server 192.168.102.196
+
+! NAT
+
+access-list 1 permit 192.168.102.128 0.0.0.127
+ip nat inside source list 1 interface g0/0/0 overload
+
+! Default route
+
+ip route 0.0.0.0 0.0.0.0 192.168.102.254
+
+end
+write memory
