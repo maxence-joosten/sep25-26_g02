@@ -37,10 +37,6 @@ source ${PROVISIONING_SCRIPTS}/util.sh
 
 log "Starting server specific provisioning tasks on ${HOSTNAME}"
 
-# Default route fix
-log "Fixing routing configuration..."
-sudo ip route del default via 10.0.2.2
-
 # Installing packages
 
 log "Installing required packages..."
@@ -100,6 +96,11 @@ sudo sed -i "s/database_name_here/wordpress_db/" /var/www/html/wp-config.php
 sudo sed -i "s/username_here/wp_user/" /var/www/html/wp-config.php
 sudo sed -i "s/password_here/password/" /var/www/html/wp-config.php
 sudo sed -i "s/localhost/192.168.102.195/" /var/www/html/wp-config.php
+
+# Default route fix
+
+log "Fixing routing configuration..."
+sudo ip route del default via 10.0.2.2
 
 # Restart service
 
