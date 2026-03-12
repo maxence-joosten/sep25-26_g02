@@ -72,12 +72,16 @@ sudo setsebool -P httpd_can_network_connect_db 1
 
 # WordPress Installation
 
-log "Downloading and installing WordPress..."
-wget https://wordpress.org/latest.tar.gz -O /tmp/wordpress.tar.gz
-sudo tar -xzf /tmp/wordpress.tar.gz -C /var/www/html/
-sudo cp -r /var/www/html/wordpress/* /var/www/html/
-sudo rm -rf /var/www/html/wordpress
-sudo rm -f /tmp/wordpress.tar.gz
+if [ ! -f /var/www/html/wp-includes/version.php ]; then
+    log "Downloading and installing WordPress..."
+    wget -q https://wordpress.org/latest.tar.gz -O /tmp/wordpress.tar.gz
+    sudo tar -xzf /tmp/wordpress.tar.gz -C /var/www/html/
+    sudo cp -r /var/www/html/wordpress/* /var/www/html/
+    sudo rm -rf /var/www/html/wordpress
+    sudo rm -f /tmp/wordpress.tar.gz
+else
+    log "WordPress already installed, skipping download"
+fi
 
 # SELinux configuration
 
