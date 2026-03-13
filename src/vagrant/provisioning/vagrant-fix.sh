@@ -61,10 +61,6 @@ fi
 
 log "Applying route preferences"
 
-while sudo ip -4 route del default via 10.0.2.2 dev enp0s3 >/dev/null 2>&1; do
-  :
-done
+sudo ip -4 route del default via 10.0.2.2 dev enp0s3
 
-if ! sudo nmcli device reapply enp0s3 >/dev/null 2>&1; then
-  log "Warning: nmcli reapply failed on enp0s3, continuing"
-fi
+sudo nmcli device reapply enp0s3
