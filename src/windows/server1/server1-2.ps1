@@ -42,40 +42,53 @@ Import-Csv -Path $pathOUs -Delimiter ";" | ForEach-Object {
 
 # Shared folder creation loop
 
-function createShare {
-    param(
-        [Parameter(Mandatory = $true)]
-        [string] $name,
-        
-        [Parameter(Mandatory = $true)]
-        [string] $path,
+$base = "C:\ActiveDirectory\shares\users"
 
-        [Parameter(Mandatory = $true)]
-        [String] $user
-        
-    )
-
-    if (-not (Test-Path -Path $path)) {
-        New-Item -Path $path -ItemType Directory
-        New-SmbShare -Name $name -Path $path -FullAccess $user
-
-        $acl = Get-Acl -Path $path
-       
-        $accessRule = New-Object System.Security.AccessControl.FileSystemAccessRule("$user", "Modify", "ContainerInherit, ObjectInherit", "None", "Allow")
-       
-        $acl.SetAccessRule($accessRule)
-    
-        Set-Acl -Path $path -AclObject $acl
-    }
+if (-not (Test-Path $base)) {
+    New-Item -ItemType Directory -Path $base
 }
-function makeDirectory($department, $name) {
-    $homePath = "$homeShare\Home"
-    $homeShare = "C:\ActiveDirectory\shares\users\$name"    
 
-    createShare -name $name -path $homeShare -user $name
-    Set-ADUser $name -ProfilePath "\\g02-syndus.internal\ActiveDirectory\shares\users\$name"
-    New-Item -Path $homePath -ItemType Directory -Force
-    Set-ADUser $name -HomeDrive $driveLetter -HomeDirectory "\\g02-syndus.internal\ActiveDirectory\shares\users\$name\home"
+if (-not (Get-SmbShare -Name "users$" -ErrorAction SilentlyContinue)) {
+    New-SmbShare -Name "users$" -Path $base -FullAccess "Domain Admins"
+}
+
+function makeDirectory($name) {
+
+    $basePath = "C:\ActiveDirectory\shares\users"
+    $userPath = "$basePath\$name"
+
+    if (-not (Test-Path $userPath)) {
+
+        New-Item -Path $userPath -ItemType Directory
+
+        $acl = Get-Acl $userPath
+
+        $userRule = New-Object System.Security.AccessControl.FileSystemAccessRule(
+            $name,
+            "Modify",
+            "ContainerInherit,ObjectInherit",
+            "None",
+            "Allow"
+        )
+
+        $adminRule = New-Object System.Security.AccessControl.FileSystemAccessRule(
+            "Domain Admins",
+            "FullControl",
+            "ContainerInherit,ObjectInherit",
+            "None",
+            "Allow"
+        )
+
+        $acl.SetAccessRuleProtection($true, $false)
+        $acl.SetAccessRule($userRule)
+        $acl.AddAccessRule($adminRule)
+
+        Set-Acl $userPath $acl
+    }
+
+    Set-ADUser $name `
+        -HomeDrive "H:" `
+        -HomeDirectory "\\g02-syndus.internal\users$\$name"
 }
 
 Write-Output "Creating Users + Shares"
@@ -89,20 +102,20 @@ Import-Csv -Path $pathUsers -Delimiter ";" | ForEach-Object {
     $domain = "g02-syndus.internal"
     $Name = $fName + "_" + $lName
 
-    if (-NOT(Get-ADUser  -Filter { Name -eq $Name })) {
+    if (-NOT(Get-ADUser  -Filter { Name -eq $userName })) {
         Switch ($dep) {
             "Admins" {
                 New-ADUser -Name $Name -SamAccountName $userName -GivenName $fName -Surname $lName -UserPrincipalName "$($userName)@$($domain)" -Path "OU=Domain-Admins,DC=g02-syndus,DC=internal"-AccountPassword $pass -Enabled $true -department $dep -ChangePasswordAtLogon $False
                 Add-ADGroupMember "Domain Admins" $userName
             }
-            "Management" { New-ADUser -Name $Name  -SamAccountName $userName -GivenName $fName -Surname $lName -UserPrincipalName "$($userName)@$($domain)" -Path "OU=Management,OU=Domain-Users,DC=g02-syndus,DC=internal"-AccountPassword $pass -Enabled $true -department $dep -ChangePasswordAtLogon $False }
-            "Development" { New-ADUser -Name $Name  -SamAccountName $userName -GivenName $fName -Surname $lName -UserPrincipalName "$($userName)@$($domain)" -Path "OU=Development,OU=Domain-Users,DC=g02-syndus,DC=internal"-AccountPassword $pass -Enabled $true -department $dep -ChangePasswordAtLogon $False }
-            "HR" { New-ADUser -Name $Name  -SamAccountName $userName -GivenName $fName -Surname $lName -UserPrincipalName "$($userName)@$($domain)" -Path "OU=HR,OU=Domain-Users,DC=g02-syndus,DC=internal"-AccountPassword $pass -Enabled $true -department $dep -ChangePasswordAtLogon $False }
-            "Sales" { New-ADUser -Name $Name  -SamAccountName $userName -GivenName $fName -Surname $lName -UserPrincipalName "$($userName)@$($domain)" -Path "OU=Sales,OU=Domain-Users,DC=g02-syndus,DC=internal"-AccountPassword $pass -Enabled $true -department $dep -ChangePasswordAtLogon $False }
-            "PR" { New-ADUser -Name $Name  -SamAccountName $userName -GivenName $fName -Surname $lName -UserPrincipalName "$($userName)@$($domain)" -Path "OU=PublicRelations,OU=Domain-Users,DC=g02-syndus,DC=internal"-AccountPassword $pass -Enabled $true -department $dep -ChangePasswordAtLogon $False }
-            "Extern" { New-ADUser -Name $Name -SamAccountName $userName -GivenName $fName -Surname $lName -UserPrincipalName "$($userName)@$($domain)" -Path "OU=Extern,OU=Domain-Users,DC=g02-syndus,DC=internal"-AccountPassword $pass -Enabled $true -department $dep -ChangePasswordAtLogon $False }
+            "Management" { New-ADUser -Name $Name  -SamAccountName $userName -GivenName $fName -Surname $lName -UserPrincipalName "$($userName)@$($domain)" -Path "OU=Management,OU=Domain-Users,DC=g02-syndus,DC=internal" -AccountPassword $pass -Enabled $true -department $dep -ChangePasswordAtLogon $False }
+            "Development" { New-ADUser -Name $Name  -SamAccountName $userName -GivenName $fName -Surname $lName -UserPrincipalName "$($userName)@$($domain)" -Path "OU=Development,OU=Domain-Users,DC=g02-syndus,DC=internal" -AccountPassword $pass -Enabled $true -department $dep -ChangePasswordAtLogon $False }
+            "HR" { New-ADUser -Name $Name  -SamAccountName $userName -GivenName $fName -Surname $lName -UserPrincipalName "$($userName)@$($domain)" -Path "OU=HR,OU=Domain-Users,DC=g02-syndus,DC=internal" -AccountPassword $pass -Enabled $true -department $dep -ChangePasswordAtLogon $False }
+            "Sales" { New-ADUser -Name $Name  -SamAccountName $userName -GivenName $fName -Surname $lName -UserPrincipalName "$($userName)@$($domain)" -Path "OU=Sales,OU=Domain-Users,DC=g02-syndus,DC=internal" -AccountPassword $pass -Enabled $true -department $dep -ChangePasswordAtLogon $False }
+            "PR" { New-ADUser -Name $Name  -SamAccountName $userName -GivenName $fName -Surname $lName -UserPrincipalName "$($userName)@$($domain)" -Path "OU=PublicRelations,OU=Domain-Users,DC=g02-syndus,DC=internal" -AccountPassword $pass -Enabled $true -department $dep -ChangePasswordAtLogon $False }
+            "Extern" { New-ADUser -Name $Name -SamAccountName $userName -GivenName $fName -Surname $lName -UserPrincipalName "$($userName)@$($domain)" -Path "OU=Extern,OU=Domain-Users,DC=g02-syndus,DC=internal" -AccountPassword $pass -Enabled $true -department $dep -ChangePasswordAtLogon $False }
         }    
     }
      
-    makeDirectory $dep $userName
+    makeDirectory $userName
 }
