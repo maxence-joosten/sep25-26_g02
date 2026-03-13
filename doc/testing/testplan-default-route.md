@@ -1,6 +1,8 @@
 # Testplan - Default Route Scripts
 
-- Test plan author(s): <fill in name>
+- Test plan author(s): Tuur Lammens
+- Test plan executer: <name>
+- Date test: yyy-mm-dd
 
 ## Scope
 
@@ -11,7 +13,7 @@ This test plan validates these scripts:
 3. Installation via `src/vagrant/provisioning/vagrant-fix.sh`
 
 > [!info] repeat dit script voor al de vms
- 
+
 ## Preconditions
 
 1. The VM is running, for example `reverse-proxy`.
@@ -32,6 +34,10 @@ Expected result:
 2. `99-fix-routes` and `def-route` are executable (`-rwxr-xr-x`).
 3. The completion file exists with read permissions (`-rw-r--r--`).
 
+Result:
+
+-
+
 ## Test: Bash completion is added idempotently
 
 Test procedure:
@@ -44,6 +50,10 @@ Expected result:
 
 1. The completion line exists in `.bashrc`.
 2. After provisioning again, that line still appears exactly once.
+
+Result:
+
+-
 
 ## Test: `def-route nat` sets NAT as primary default route
 
@@ -59,6 +69,10 @@ Expected result:
 2. The NAT route (`10.0.2.2`) has a lower metric than the bridge route.
 3. `ip route get 1.1.1.1` selects `via 10.0.2.2 dev enp0s3`.
 
+Result:
+
+-
+
 ## Test: `def-route bridge` sets bridge as primary default route
 
 Test procedure:
@@ -73,6 +87,10 @@ Expected result:
 2. The bridge route on `enp0s8` has a lower metric than the NAT route.
 3. `ip route get 1.1.1.1` selects the bridge gateway on `enp0s8`.
 
+Result:
+
+-
+
 ## Test: `def-route` does not create duplicates
 
 Test procedure:
@@ -86,6 +104,10 @@ Expected result:
 
 1. The number of default routes remains `2`.
 2. No extra default routes are added on repeated runs.
+
+Result:
+
+-
 
 ## Test: Dispatcher corrects NAT metric after NM event
 
@@ -102,6 +124,10 @@ Expected result:
 2. After step 3, the dispatcher corrects the NAT route to metric `250` (or higher than `101` according to policy).
 3. At most 1 NAT default route remains.
 
+Result:
+
+-
+
 ## Test: Expected connectivity in both modes
 
 Test procedure:
@@ -116,6 +142,10 @@ Expected result:
 1. In `nat` mode, internet ping normally succeeds.
 2. In `bridge` mode, the internal gateway remains reachable.
 3. A failing internet ping in `bridge` mode is acceptable if the bridge gateway has no upstream internet.
+
+Result:
+
+-
 
 ## Test: Test switching between 'host-only' and 'bridge' adapter in VirtualBox GUI
 
@@ -144,5 +174,8 @@ Expected result:
 
 1. At first, it should display `linkdown` when it is establishing connection with new adapter.
 1. The output of the `watch` command should not change, it it does, it should have made a made a default for the NAT with a metric of 250.
-2. After running `def-route` command, it should be back to defaults.
+1. After running `def-route` command, it should be back to defaults.
 
+Result:
+
+-
