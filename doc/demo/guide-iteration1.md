@@ -22,10 +22,10 @@ This is a step-by-step guide to setup and test the network for the demo.
 
 #### Switch
 
+1. Can use `tftp` to provision `switch` & `router`
 1. Ping `router` from `switch`
-2. Ping `8.8.8.8` from `switch`
-3. Show `VLANs`
-4. Can use `tftp` to provision `switch` & `router`
+1. Ping `8.8.8.8` from `switch`
+1. Show `VLANs`
 
 #### Win Server
 
@@ -47,17 +47,19 @@ This is a step-by-step guide to setup and test the network for the demo.
 
 1. Show that webserver has no GUI
 2. Show that _SELinux_ is active with `sestatus` commando
-3. Show the logs of requests
+3. Show the logs of requests `/var/log/httpd/access_log`
 
 #### reverse-proxy
 
 1. Show that webserver has no GUI
 2. Show that _SELinux_ is active with `sestatus` commando
-3. Show the logs of requests
+3. Show the logs of requests `/var/log/nginx/reverse_access.log`
 
 #### Anyone
 
 1. Do a `nmap` scan on `reverse-proxy`
+
+- `nmap -sV --script http-server-header -p 80,443 192.168.102.210`
 
 ### Git
 

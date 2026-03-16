@@ -100,6 +100,7 @@ if ! firewall-cmd --quiet --query-service=https; then
     log "Configuring firewall"
     firewall-cmd --permanent --add-service=http >/dev/null
     firewall-cmd --permanent --add-service=https >/dev/null
+    firewall-cmd --permanent --remove-service=cockpit >/dev/null
     firewall-cmd --reload >/dev/null
 fi
 
@@ -109,6 +110,9 @@ nginx -t -q
 #------------------------------------------------------------------------------
 # Services
 #------------------------------------------------------------------------------
+log "Disabling Cockpit socket and service"
+sudo systemctl stop cockpit.socket cockpit.service >/dev/null 2>&1
+sudo systemctl disable cockpit.socket cockpit.service >/dev/null 2>&1
 
 log "Ensuring Nginx is running"
 sudo systemctl enable nginx >/dev/null
