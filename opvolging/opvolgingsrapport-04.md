@@ -57,7 +57,7 @@ We're also going to write test cases to supplement our documentation.
 
 ### Student 1 - Matthias Schoubben
 
-- ...
+- Writing testcases for windows client
 
 ### Student 2 - Mauro Maratta
 
@@ -65,15 +65,15 @@ We're also going to write test cases to supplement our documentation.
 
 ### Student 3 - Maxence Joosten
 
-- ...
+- Writing testcases for the web- and databaseserver
 
 ### Student 4 - Kobe Tollenaere
 
-- ...
+- Writing testcases for the switch, routers and tftp
 
 ### Student 5 - Tuur Lammens
 
-- ...
+- Writing testcases for reverse-proxy
 
 ## Retrospectieve
 
