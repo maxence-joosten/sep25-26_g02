@@ -24,6 +24,9 @@ readonly PROVISIONING_FILES="${PROVISIONING_SCRIPTS}/files/${HOSTNAME}"
 
 export PROVISIONING_SCRIPTS PROVISIONING_FILES
 
+WORDPRESS_CONFIG_ORIGIN="/vagrant/provisioning/files/web/wp-config.php"
+WORDPRESS_CONFIG_DESTINATION="/var/www/html/wp-config.php"
+
 #------------------------------------------------------------------------------
 # "Imports"
 #------------------------------------------------------------------------------
@@ -94,12 +97,16 @@ sudo restorecon -Rv /var/www/html/
 
 # WordPress configuration
 
-log "Configuring WordPress config file..."
-sudo cp /var/www/html/wp-config-sample.php /var/www/html/wp-config.php
-sudo sed -i "s/database_name_here/wordpress_db/" /var/www/html/wp-config.php
-sudo sed -i "s/username_here/wp_user/" /var/www/html/wp-config.php
-sudo sed -i "s/password_here/password/" /var/www/html/wp-config.php
-sudo sed -i "s/localhost/192.168.102.195/" /var/www/html/wp-config.php
+log "Installing WordPress config file..."
+
+if [[ -f $WORDPRESS_CONFIG_DESTINATION ]]; then
+        sudo rm $WORDPRESS_CONFIG_DESTINATION
+fi
+sudo install -o apache -g apache -m 755 "$WORDPRESS_CONFIG_ORIGIN" "$WORDPRESS_CONFIG_DESTINATION"
+
+if command -v restorecon >/dev/null 2>&1; then
+    sudo restorecon -v "$WORDPRESS_CONFIG_DESTINATION"
+fi
 
 # Restart service
 
