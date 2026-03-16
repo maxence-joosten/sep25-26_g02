@@ -6,9 +6,9 @@
 
 ### "Ingredients"
 
-- 8+4 ethernet cables
-  - 8 for server-room
-  - 4 for at table
+- 10+6 ethernet cables
+  - 10 for server-room
+  - 6 for at table
 - 2 console cable
 
 ### Setup cables
@@ -19,13 +19,15 @@
 
 - `fe0/1` -> `t/9` (VLAN 1)
 - `fe0/7` -> `t/10` (VLAN 11)
-- `fe0/13` -> `t/11` (VLAN 33)
-- `fe0/19` -> `t/12` (VLAN 22)
+- `fe0/19` -> `t/11` (VLAN 22)
+- `fe0/13` -> `t/12` (VLAN 33)
+- `fe0/14` -> `t/13` (VLAN 33)
+- `fe0/15` -> `t/14` (VLAN 33)
 
 4. connect _ethernet cable_ for console lines
 
-- **R1** -> `t/13`
-- **main_switch** -> `t/14`
+- **R1** -> `t/7`
+- **main_switch** -> `t/8`
 
 ## Configuration setup
 
