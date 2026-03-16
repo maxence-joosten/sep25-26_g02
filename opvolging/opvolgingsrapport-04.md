@@ -90,6 +90,10 @@ Sometimes we also forget to log our hours and add commits, which makes this part
 
 #### Group
 
+- Good progress on all subdomains
+- Moving on to physical tests
+- Question about how to divide the test plan → everyone will have a different focus when writing test plans, have them validated by each other 
+
 #### Student 1 - Matthias Schoubben
 
 #### Student 2 - Mauro Maratta
