@@ -17,6 +17,9 @@ Set-DnsClientServerAddress -InterfaceAlias $IFNAME -ServerAddresses $IP
 Write-Host "Installing required features"
 Install-WindowsFeature -Name AD-Domain-Services, DNS -IncludeManagementTools
 
+# Disable Firewall
+Set-NetFirewallProfile -Profile Domain, Public, Private -Enabled False
+
 # Promote to DC
 Write-Output "Promoting server1 to domain controller"
 Install-ADDSForest -DomainName $DOMAIN `

@@ -20,6 +20,9 @@ Write-Host "Configuring IP"
 netsh interface ip set address name=$IFNAME source=dhcp
 netsh interface ip set dns name=$IFNAME source=dhcp
 
+# Disable Firewall
+Set-NetFirewallProfile -Profile Domain, Public, Private -Enabled False
+
 # Join domain
 Write-Host "Joining domain"
 Add-Computer -DomainName $DOMAIN -Credential $CREDENTIAL -Force -Restart
