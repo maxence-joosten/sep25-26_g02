@@ -24,34 +24,36 @@ JIRA updated.
 
 ### Student 1 - Matthias Schoubben
 
-- Documentation for Windows
-- Windows testing
+- Documentation for Windows `09671fc`
+- Windows testing `950e25e`
 
 ### Student 2 - Mauro Maratta
 
-- Fixing routing configuration database
+- Helped fixing the routing configuration database.
 
 ### Student 3 - Maxence Joosten
 
-- Documentation for database
-- Documentation for web
-- Fixing routing configuration web
+- Documentation for database `1c50add`
+- Documentation for web `7c506b5`
+- Fixing routing configuration web `6bcc128`
 
 ### Student 4 - Kobe Tollenaere
 
-- Writing documentation for TFTP
+- Writing documentation for TFTP `97ca979`
 - Firewall changes: ACLs
 
 ### Student 5 - Tuur Lammens
 
-- Fixing documentation to English
-- Fixing ./src readme to English
+- Fixing documentation and githubspace to English/correct format `1175f0` `aa0f7c6`
+- Fixing ./src readme to English `948d246`
+- Added a demo guide `04c1b9`
 
-## Wat plan je volgende periode te doen?
+## What are your plans for the coming period?
 
 ### General
 
-...
+We'll be testing everything next week; hopefully we won't have to make too many changes.
+We're also going to write test cases to supplement our documentation.
 
 ### Student 1 - Matthias Schoubben
 
@@ -67,7 +69,7 @@ JIRA updated.
 
 ### Student 4 - Kobe Tollenaere
 
-- Testing the firewall
+- ...
 
 ### Student 5 - Tuur Lammens
 
@@ -77,11 +79,12 @@ JIRA updated.
 
 ### What are you doing right?
 
-...
+We're currently making good progress; communication is running smoothly, which means we're on schedule and can quickly step in if anything goes wrong.
 
 ### What are you still having trouble with?
 
-- ...
+Last Thursday, there were some network issues, likely because the systems where overloaded.
+Sometimes we also forget to log our hours and add commits, which makes this part look a bit strange.
 
 ### Feedback
 
