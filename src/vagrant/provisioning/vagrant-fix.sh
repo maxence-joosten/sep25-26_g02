@@ -61,6 +61,6 @@ fi
 
 log "Applying route preferences"
 
-sudo ip -4 route del default via 10.0.2.2 dev enp0s3
+sudo ip -4 route del default via 10.0.2.2 dev enp0s3 proto dhcp src 10.0.2.15 metric 100
 
 sudo nmcli device reapply enp0s3
