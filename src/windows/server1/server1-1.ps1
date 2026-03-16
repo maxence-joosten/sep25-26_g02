@@ -10,7 +10,7 @@ $PASS = "Password@123"
 
 # Static IP
 Write-Host "Configuring IP"
-New-NetIPAddress -InterfaceAlias $IFNAME -IPAddress $IP -PrefixLength 24 -DefaultGateway $GW
+New-NetIPAddress -InterfaceAlias $IFNAME -IPAddress $IP -PrefixLength 28 -DefaultGateway $GW
 Set-DnsClientServerAddress -InterfaceAlias $IFNAME -ServerAddresses $IP
 
 # Install required packages
