@@ -68,6 +68,17 @@ Execute the following steps to deploy and configure the client machine:
   - This script configures IP settings and joins server1's domain.
 - Run Z:\src\windows\client\client-2.ps1
   - This script installs RSAT tools, which enables us to configure the domain and services with a GUI.
+- Once RSAT tools are downloaded, the GPO must be configured
+  - Open Server Manager
+  - Select Manage -> add servers -> Find now -> double click server1 -> OK
+  - Select Tools -> Group Policy Management
+  - Right click the domain (g02-syndus.internal) and select 'Create a GPO...'
+  - Remove Authenticated Users from Security filtering and Add g02-syndus.internal\client
+  - Right click the gpo and select 'Edit'
+  - Computer configuration -> Policies -> Windows Settings -> Security Settings -> Local Policies -> User Rights Assignment -> Deny log on locally
+  - Optionally you can also select the other deny log on options
+  -  Select the given setting and check 'Define these policy settings' -> Add User or Group -> Browse ... -> search for 'haaland' -> OK -> OK -> OK
+  -  Once all settings are configured go to terminal / powershell and execute the following: `gpupdate /force`
 - client should now be succesfully configured.
 
 
