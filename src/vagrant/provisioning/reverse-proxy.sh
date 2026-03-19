@@ -52,6 +52,7 @@ sudo dnf update -y -q >/dev/null
 log "Installing required packages"
 sudo dnf install -y -q \
     bash-completion \
+    nginx-mod-http-headers-more \
     nginx >/dev/null
 
 HAS_HEADERS_MORE_MODULE="no"

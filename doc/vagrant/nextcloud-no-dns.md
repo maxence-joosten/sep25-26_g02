@@ -4,7 +4,7 @@ Use this when the AD/DNS server is down.
 
 ## Goal
 
-Verify that `https://nextcloud.l01-thematrix.internal` works through the reverse proxy.
+Verify that `https://nextcloud.g02-syndus.internal` works through the reverse proxy.
 
 ## Prerequisites
 
@@ -33,7 +33,7 @@ ipconfig /flushdns
 
 ```bash
 curl -k --resolve nextcloud.g02-syndus.internal:443:192.168.102.210 \
-  https://nextcloud.l01-thematrix.internal
+  https://nextcloud.g02-syndus.internal
 ```
 
 ## Validate

@@ -6,7 +6,7 @@ This is a step-by-step guide to setup and test the network for the demo.
 
 ### 1. Setup the physical network
 
-- Use the [setup guide](../setup-guides/setup-network.md) to do this.
+- Use the [setup guide](doc/network/setup-network.md) to do this.
 
 ### 2. Everyone sets up their vm's
 
