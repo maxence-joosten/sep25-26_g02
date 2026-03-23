@@ -96,8 +96,8 @@ if (isset($_SERVER['HTTP_X_FORWARDED_PROTO']) && $_SERVER['HTTP_X_FORWARDED_PROT
     $_SERVER['HTTPS'] = 'on';
 }
 
-define('WP_HOME', 'https://g02-syndus.internal');
-define('WP_SITEURL', 'https://g02-syndus.internal');
+define('WP_HOME', 'https://www.g02-syndus.internal');
+define('WP_SITEURL', 'https://www.g02-syndus.internal');
 
 /* That's all, stop editing! Happy publishing. */
 
