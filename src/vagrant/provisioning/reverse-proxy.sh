@@ -50,10 +50,10 @@ sudo dnf install -y -q epel-release >/dev/null
 sudo dnf update -y -q >/dev/null
 
 log "Installing required packages"
-sudo dnf install -y -q \
+sudo dnf install -y \
     bash-completion \
-    nginx-mod-http-headers-more \
-    nginx >/dev/null
+    nginx # \
+    # nginx-mod-http-headers-more
 
 HAS_HEADERS_MORE_MODULE="no"
 if sudo dnf install -y -q nginx-mod-http-headers-more >/dev/null 2>&1; then
