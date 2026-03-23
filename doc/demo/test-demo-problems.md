@@ -5,3 +5,7 @@
   - client firewall
   - server ip
   - server firewall
+
+## demo
+
+- pushing to tftp --> perms issue
