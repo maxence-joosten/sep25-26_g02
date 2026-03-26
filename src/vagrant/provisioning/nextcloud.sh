@@ -31,7 +31,7 @@ INSTALL_DIR="/var/www/nextcloud"
 NEXTCLOUD_ARCHIVE_URL="https://download.nextcloud.com/server/releases/latest.tar.bz2"
 
 NEXTCLOUD_ADMIN_USER="ncadmin"
-NEXTCLOUD_ADMIN_PASSWORD="Admin123!"
+NEXTCLOUD_ADMIN_PASSWORD="admin"
 NEXTCLOUD_LOCAL_USER="student1"
 NEXTCLOUD_LOCAL_USER_PASSWORD="25Student26"
 
@@ -40,6 +40,7 @@ NEXTCLOUD_APACHE_CONFIG_DESTINATION="/etc/httpd/conf.d/nextcloud.conf"
 NEXTCLOUD_PHP_CONFIG_ORIGIN="/vagrant/provisioning/files/nextcloud/99-nextcloud.ini"
 NEXTCLOUD_PHP_CONFIG_DESTINATION="/etc/php.d/99-nextcloud.ini"
 
+CONFIGURE_LDAP=false
 LDAP_HOST="192.168.102.196"
 LDAP_PORT="389"
 LDAP_BASE_DN="DC=g02-syndus,DC=internal"
@@ -47,6 +48,7 @@ LDAP_BIND_DN="CN=Administrator,CN=Users,DC=g02-syndus,DC=internal"
 LDAP_BIND_PASSWORD="Passw0rd"
 LDAP_LOGIN_FILTER="(&(objectClass=user)(sAMAccountName=%uid))"
 LDAP_USER_FILTER="(&(objectClass=user))"
+
 #------------------------------------------------------------------------------
 # "Imports"
 #------------------------------------------------------------------------------
@@ -214,7 +216,9 @@ if ! occ user:info "$NEXTCLOUD_LOCAL_USER" >/dev/null 2>&1; then
                 php "$INSTALL_DIR/occ" user:add --password-from-env --display-name="Student 1" "$NEXTCLOUD_LOCAL_USER"
 fi
 
-configure_ldap
+if [ "$CONFIGURE_LDAP" = true ]; then
+        configure_ldap
+fi
 
 log "Installing and enabling required Nextcloud apps"
 occ app:install calendar || occ app:enable calendar || true
