@@ -12,15 +12,14 @@ This is the documentation of our group assignment. Welcome to the visitors. Have
 ### Technical information
 
 - [Network addresses](./network/adresses.md)
-  - Information about the network itself.
 
 - [VM Inforamtion](./vms/)
   - In-depth inforamation each VM
 
+### Testing
+
 - [Testing](./testing/)
   - Testing instructions and results
-  - [Plan - Network](./testing/testplan-netwerk.md)
-  - [Plan - reverse-proxy](./testing/testplan-reverse-proxy.md)
   - [Past results](./testing/results/)
 
 ### Guides
@@ -30,12 +29,22 @@ This is the documentation of our group assignment. Welcome to the visitors. Have
   - [Adding hosts](./vagrant/add-host.md)
   - [Copying local files to vm](./vagrant/copying-files.md)
   - [Nextcloud - no DNS](./vagrant/nextcloud-no-dns.md)
+  - [def-route script](./vagrant/def-route-script.md)
 
-- [Setup guides](./setup-guides/)
+- Setup guides
   - [Setup the network](./setup-guides/setup-network.md)
-  - [Setup the windows server & client](./setup-guides/setup-windows.md)
+  - Each vm also has a `3. Deployment & Provisioning` section where the setup is explained. This can be found under [VM Information](./vms/)
 
 ### Helper files
+
+- [Meeting notes](./meetings/)
+  - Notes to use during meetings
+  - Can be used to add bulletpoints to help during meetings if we feel that this is needed
+  - Notes/comments can also be added to reflect on later
+
+- [Demo](./demo/)
+  - Collection of files for the demos
+  - It hold the guides (The steps we need to take for the demo) and the issues we come across (both during testing phases and the demo itself)
 
 - [Examples](./examples/)
   - Collection of examples of some files.
