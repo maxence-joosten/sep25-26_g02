@@ -70,7 +70,7 @@ configure_ldap() {
 
         log "Configuring Active Directory login (LDAP)"
 
-        occ app:enable user_ldap >/dev/null
+        occ app:enable user_ldap
 
         local config_id
         config_id="$(occ ldap:create-empty-config | grep -Eo 's[0-9]+' | head -n 1 || true)"
@@ -79,21 +79,40 @@ configure_ldap() {
                 return 0
         fi
 
-        occ ldap:set-config "$config_id" ldapHost "$LDAP_HOST" >/dev/null
-        occ ldap:set-config "$config_id" ldapPort "$LDAP_PORT" >/dev/null
-        occ ldap:set-config "$config_id" ldapBase "$LDAP_BASE_DN" >/dev/null
-        occ ldap:set-config "$config_id" ldapBaseUsers "$LDAP_BASE_DN" >/dev/null
-        occ ldap:set-config "$config_id" ldapAgentName "$LDAP_BIND_DN" >/dev/null
-        occ ldap:set-config "$config_id" ldapAgentPassword "$LDAP_BIND_PASSWORD" >/dev/null
-        occ ldap:set-config "$config_id" ldapLoginFilter "$LDAP_LOGIN_FILTER" >/dev/null
-        occ ldap:set-config "$config_id" ldapUserFilter "$LDAP_USER_FILTER" >/dev/null
-        occ ldap:set-config "$config_id" ldapUserFilterMode 0 >/dev/null
-        occ ldap:set-config "$config_id" ldapConfigurationActive 1 >/dev/null
-        occ ldap:set-config "$config_id" ldapExpertUsernameAttr sAMAccountName >/dev/null
-        occ ldap:set-config "$config_id" ldapExpertUUIDUserAttr objectGUID >/dev/null
-        occ ldap:set-config "$config_id" ldapExpertUUIDGroupAttr objectGUID >/dev/null
-        occ ldap:set-config "$config_id" turnOffCertCheck 1 >/dev/null
-        occ config:app:set user_ldap provisioning_ldap_done --value="1" >/dev/null
+        occ ldap:set-config "$config_id" ldapHost "$LDAP_HOST"
+        occ ldap:set-config "$config_id" ldapPort "$LDAP_PORT"
+        occ ldap:set-config "$config_id" ldapBase "$LDAP_BASE_DN"
+        occ ldap:set-config "$config_id" ldapBaseUsers "$LDAP_BASE_DN"
+        occ ldap:set-config "$config_id" ldapAgentName "$LDAP_BIND_DN"
+        occ ldap:set-config "$config_id" ldapAgentPassword "$LDAP_BIND_PASSWORD"
+        occ ldap:set-config "$config_id" ldapLoginFilter "$LDAP_LOGIN_FILTER"
+        occ ldap:set-config "$config_id" ldapUserFilter "$LDAP_USER_FILTER"
+        occ ldap:set-config "$config_id" ldapUserFilterMode 0
+        occ ldap:set-config "$config_id" ldapConfigurationActive 1
+        occ ldap:set-config "$config_id" ldapExpertUsernameAttr sAMAccountName
+        occ ldap:set-config "$config_id" ldapExpertUUIDUserAttr objectGUID
+        occ ldap:set-config "$config_id" ldapExpertUUIDGroupAttr objectGUID
+        occ ldap:set-config "$config_id" turnOffCertCheck 1
+        occ config:app:set user_ldap provisioning_ldap_done --value="1"
+}
+
+remove_cockpit() {
+    if rpm -q cockpit > /dev/null 2>&1; then
+        log "Cockpit is installed, proceeding with removal"
+        if systemctl is-active --quiet cockpit.socket; then
+            sudo systemctl stop cockpit.socket
+        fi
+        if systemctl is-active --quiet cockpit.service; then
+            sudo systemctl stop cockpit.service
+        fi
+        if systemctl is-enabled --quiet cockpit.socket; then
+            sudo systemctl disable cockpit.socket
+        fi
+        if systemctl is-enabled --quiet cockpit.service; then
+            sudo systemctl disable cockpit.service
+        fi
+        sudo dnf remove -y cockpit
+    fi
 }
 
 #------------------------------------------------------------------------------
@@ -103,11 +122,10 @@ configure_ldap() {
 log "Starting server specific provisioning tasks on ${HOSTNAME}"
 
 log "Updating dnf"
-sudo dnf install -y -q epel-release >/dev/null
-sudo dnf update -y -q >/dev/null
-
+sudo dnf install -y epel-release
+sudo dnf update -y 
 log "Installing required packages"
-sudo dnf install -y -q \
+sudo dnf install -y \
         bash-completion \
         httpd \
         php \
@@ -129,17 +147,17 @@ sudo dnf install -y -q \
         bzip2 \
         tar \
         wget \
-        unzip >/dev/null
+        unzip
 
 sudo install -D -m 644 -o root -g root \
   "$NEXTCLOUD_APACHE_CONFIG_ORIGIN" \
   "$NEXTCLOUD_APACHE_CONFIG_DESTINATION"
-sudo restorecon "$NEXTCLOUD_APACHE_CONFIG_DESTINATION" >/dev/null
+sudo restorecon "$NEXTCLOUD_APACHE_CONFIG_DESTINATION"
 
 sudo install -D -m 644 -o root -g root \
   "$NEXTCLOUD_PHP_CONFIG_ORIGIN" \
   "$NEXTCLOUD_PHP_CONFIG_DESTINATION"
-sudo restorecon "$NEXTCLOUD_PHP_CONFIG_DESTINATION" >/dev/null
+sudo restorecon "$NEXTCLOUD_PHP_CONFIG_DESTINATION"
 
 log "Downloading and installing Nextcloud"
 if [ ! -f "${INSTALL_DIR}/version.php" ]; then
@@ -154,23 +172,23 @@ mkdir -p "$INSTALL_DIR/data"
 chown -R apache:apache "$INSTALL_DIR"
 
 if semanage fcontext -l | grep -q "${INSTALL_DIR}(/.*)?"; then
-        semanage fcontext -m -t httpd_sys_rw_content_t "${INSTALL_DIR}(/.*)?" >/dev/null
+        semanage fcontext -m -t httpd_sys_rw_content_t "${INSTALL_DIR}(/.*)?"
 else
-        semanage fcontext -a -t httpd_sys_rw_content_t "${INSTALL_DIR}(/.*)?" >/dev/null
+        semanage fcontext -a -t httpd_sys_rw_content_t "${INSTALL_DIR}(/.*)?"
 fi
-restorecon -R "$INSTALL_DIR" >/dev/null
+restorecon -R "$INSTALL_DIR"
 
 setsebool -P httpd_can_network_connect 1
 setsebool -P httpd_unified 1
 
 if ! firewall-cmd --quiet --query-service=http; then
-        firewall-cmd --permanent --add-service=http >/dev/null
-        firewall-cmd --reload >/dev/null
+        firewall-cmd --permanent --add-service=http
+        firewall-cmd --reload
 fi
 
 log "Ensuring Apache is enabled"
-systemctl enable httpd >/dev/null
-systemctl restart httpd >/dev/null
+systemctl enable httpd
+systemctl restart httpd
 
 if [ ! -f "${INSTALL_DIR}/config/config.php" ]; then
         log "Running initial Nextcloud setup"
@@ -178,28 +196,34 @@ if [ ! -f "${INSTALL_DIR}/config/config.php" ]; then
                 --database sqlite \
                 --database-name nextcloud \
                 --admin-user "$NEXTCLOUD_ADMIN_USER" \
-                --admin-pass "$NEXTCLOUD_ADMIN_PASSWORD" >/dev/null
+                --admin-pass "$NEXTCLOUD_ADMIN_PASSWORD"
 fi
 
 log "Configuring trusted domains and reverse proxy settings"
-occ config:system:set trusted_domains 0 --value="${NEXTCLOUD_DOMAIN}" >/dev/null
-occ config:system:set trusted_domains 1 --value="${NEXTCLOUD_IP}" >/dev/null
-occ config:system:set trusted_proxies 0 --value="${REVERSE_PROXY_IP}" >/dev/null
-occ config:system:set overwritehost --value="${NEXTCLOUD_DOMAIN}" >/dev/null
-occ config:system:set overwriteprotocol --value="https" >/dev/null
-occ config:system:set overwrite.cli.url --value="https://${NEXTCLOUD_DOMAIN}" >/dev/null
-occ config:system:set default_phone_region --value="BE" >/dev/null
+occ config:system:set trusted_domains 0 --value="${NEXTCLOUD_DOMAIN}"
+occ config:system:set trusted_domains 1 --value="${NEXTCLOUD_IP}"
+occ config:system:set trusted_proxies 0 --value="${REVERSE_PROXY_IP}"
+occ config:system:set overwritehost --value="${NEXTCLOUD_DOMAIN}"
+occ config:system:set overwriteprotocol --value="https"
+occ config:system:set overwrite.cli.url --value="https://${NEXTCLOUD_DOMAIN}"
+occ config:system:set default_phone_region --value="BE"
 
 log "Creating local Nextcloud user"
 if ! occ user:info "$NEXTCLOUD_LOCAL_USER" >/dev/null 2>&1; then
         sudo -u apache env OC_PASS="$NEXTCLOUD_LOCAL_USER_PASSWORD" \
-                php "$INSTALL_DIR/occ" user:add --password-from-env --display-name="Student 1" "$NEXTCLOUD_LOCAL_USER" >/dev/null
+                php "$INSTALL_DIR/occ" user:add --password-from-env --display-name="Student 1" "$NEXTCLOUD_LOCAL_USER"
 fi
 
 configure_ldap
 
 log "Installing and enabling required Nextcloud apps"
-occ app:install calendar >/dev/null || occ app:enable calendar >/dev/null || true
-occ app:install forms >/dev/null || occ app:enable forms >/dev/null || true
+occ app:install calendar || occ app:enable calendar || true
+occ app:install forms || occ app:enable forms || true
+
+#------------------------------------------------------------------------------
+# Services
+#------------------------------------------------------------------------------
+
+remove_cockpit
 
 log "Nextcloud provisioning completed"

@@ -40,14 +40,37 @@ CONFIG_DESTINATION="/etc/nginx/conf.d/reverse_proxy.conf"
 source ${PROVISIONING_SCRIPTS}/util.sh
 
 #------------------------------------------------------------------------------
+# Functions
+#------------------------------------------------------------------------------
+
+remove_cockpit() {
+    if rpm -q cockpit > /dev/null 2>&1; then
+        log "Cockpit is installed, proceeding with removal"
+        if systemctl is-active --quiet cockpit.socket; then
+            sudo systemctl stop cockpit.socket
+        fi
+        if systemctl is-active --quiet cockpit.service; then
+            sudo systemctl stop cockpit.service
+        fi
+        if systemctl is-enabled --quiet cockpit.socket; then
+            sudo systemctl disable cockpit.socket
+        fi
+        if systemctl is-enabled --quiet cockpit.service; then
+            sudo systemctl disable cockpit.service
+        fi
+        sudo dnf remove -y cockpit
+    fi
+}
+
+#------------------------------------------------------------------------------
 # Provision server
 #------------------------------------------------------------------------------
 
 log "Starting server specific provisioning tasks on ${HOSTNAME}"
 
 log "Updating dnf"
-sudo dnf install -y -q epel-release >/dev/null
-sudo dnf update -y -q >/dev/null
+sudo dnf install -y epel-release
+sudo dnf update -y
 
 log "Installing required packages"
 sudo dnf install -y \
@@ -70,7 +93,7 @@ if [ ! -f "$SSL_DIR/proxy.key" ]; then
     openssl req -quiet -x509 -nodes -days 365 -newkey rsa:2048 \
         -keyout "$SSL_DIR/proxy.key" \
         -out "$SSL_DIR/proxy.crt" \
-        -subj "/C=BE/ST=Flanders/L=Gent/O=School/CN=*.$DOMAIN" >/dev/null
+        -subj "/C=BE/ST=Flanders/L=Gent/O=School/CN=*.$DOMAIN"
 else
     log "SSL certificates already exist, skipping generation."
 fi
@@ -79,7 +102,7 @@ log "Installing config file to '/etc/nginx/conf.d/reverse_proxy.conf'"
 sudo install -D -m 644 -o root -g root \
   "$CONFIG_ORIGIN" \
   "$CONFIG_DESTINATION"
-sudo restorecon "$CONFIG_DESTINATION" >/dev/null
+sudo restorecon "$CONFIG_DESTINATION"
 
 # Hardening
 log "Hardening reverse proxy fingerprinting"
@@ -99,10 +122,10 @@ fi
 # Firewall
 if ! firewall-cmd --quiet --query-service=https; then
     log "Configuring firewall"
-    firewall-cmd --permanent --add-service=http >/dev/null
-    firewall-cmd --permanent --add-service=https >/dev/null
-    firewall-cmd --permanent --remove-service=cockpit >/dev/null
-    firewall-cmd --reload >/dev/null
+    firewall-cmd --permanent --add-service=http
+    firewall-cmd --permanent --add-service=https
+    firewall-cmd --permanent --remove-service=cockpit
+    firewall-cmd --reload
 fi
 
 log "Validating Nginx configuration"
@@ -111,14 +134,13 @@ nginx -t -q
 #------------------------------------------------------------------------------
 # Services
 #------------------------------------------------------------------------------
-log "Disabling Cockpit socket and service"
-sudo systemctl stop cockpit.socket cockpit.service >/dev/null 2>&1
-sudo systemctl disable cockpit.socket cockpit.service >/dev/null 2>&1
+
+remove_cockpit
 
 log "Ensuring Nginx is running"
-sudo systemctl enable nginx >/dev/null
+sudo systemctl enable nginx
 if systemctl is-active --quiet nginx; then
-    sudo systemctl reload nginx >/dev/null
+    sudo systemctl reload nginx
 else
-    sudo systemctl start nginx >/dev/null
+    sudo systemctl start nginx
 fi
