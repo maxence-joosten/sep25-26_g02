@@ -1,0 +1,132 @@
+enable
+configure terminal
+
+hostname R1
+no ip domain-lookup
+
+! WAN
+
+interface g0/0/0
+ description Uplink naar Campusnetwork
+ ip address 172.22.200.2 255.255.0.0
+ ip nat outside
+ no shutdown
+
+! Router-on-a-stick
+
+interface g0/0/1
+ description Trunk naar Switch
+ no ip address
+ no shutdown
+
+! VLAN 33 - Servers
+interface g0/0/1.33
+ encapsulation dot1Q 33
+ ip address 192.168.102.193 255.255.255.240
+ ip nat inside
+ standby 33 ip 192.168.102.193
+ standby 33 priority 110
+ standby 33 preempt
+
+! VLAN 1 - Management
+interface g0/0/1.1
+ encapsulation dot1Q 1 native
+ ip address 192.168.102.217 255.255.255.248
+ ip nat inside
+ standby 1 ip 192.168.102.217
+ standby 1 priority 110
+ standby 1 preempt
+
+! VLAN 11 - DMZ
+interface g0/0/1.11
+ encapsulation dot1Q 11
+ ip address 192.168.102.209 255.255.255.248
+ ip nat inside
+ standby 11 ip 192.168.102.209
+ standby 11 priority 110
+ standby 11 preempt
+
+
+! VLAN 22 - Employees
+interface g0/0/1.22
+ encapsulation dot1Q 22
+ ip address 192.168.102.129 255.255.255.192
+ ip nat inside
+ standby 22 ip 192.168.102.129
+ standby 22 priority 110
+ standby 22 preempt
+
+! DHCP voor VLAN 22
+
+ip dhcp excluded-address 192.168.102.129 192.168.102.140
+
+ip dhcp pool EMPLOYEES  
+ network 192.168.102.128 255.255.255.192
+ default-router 192.168.102.129
+ dns-server 192.168.102.196
+
+! NAT
+
+access-list 1 permit 192.168.102.128 0.0.0.127
+ip nat inside source list 1 interface g0/0/0 overload
+
+! Default route
+
+ip route 0.0.0.0 0.0.0.0 172.22.255.254
+
+! Tracking (failover)
+track 1 interface g0/0/0 line-protocol
+
+interface g0/0/1.22
+ standby 22 track 1 decrement 20
+interface g0/0/1.11
+ standby 11 track 1 decrement 20
+interface g0/0/1.33
+ standby 33 track 1 decrement 20
+interface g0/0/1.1
+ standby 1 track 1 decrement 20
+
+
+! Beveiliging VLAN 1 (alleen TFTP .219)
+
+ip access-list extended MGMT_ONLY
+ permit ip host 192.168.102.219 host 192.168.102.217
+ deny ip any any
+
+ip access-list extended DMZ_TO_SERVERS
+ permit tcp host 192.168.102.210 host 192.168.102.195 eq 80
+ permit tcp host 192.168.102.210 host 192.168.102.194 eq 3306
+ deny ip any any
+
+ ip access-list extended INTERNET_IN
+ permit tcp any host 192.168.102.210 eq 443
+ deny ip any 192.168.102.192 0.0.0.15
+ deny ip any 192.168.102.128 0.0.0.63
+ deny ip any 192.168.102.217 0.0.0.7
+ permit ip any any
+
+ip access-list extended EMPLOYEES_OUT
+ permit icmp 192.168.102.128 0.0.0.63 any echo
+ permit icmp any 192.168.102.128 0.0.0.63 echo-reply
+ permit tcp 192.168.102.128 0.0.0.63 any eq 80
+ permit tcp 192.168.102.128 0.0.0.63 any eq 443
+ permit udp 192.168.102.128 0.0.0.63 any eq 53
+ permit tcp 192.168.102.128 0.0.0.63 any eq 53
+ deny ip any any
+
+interface g0/0/1.1
+ ip access-group MGMT_ONLY in
+
+interface g0/0/0
+ ip access-group INTERNET_IN in
+
+interface g0/0/1.11
+ ip access-group DMZ_TO_SERVERS in 
+
+interface g0/0/1.33
+ ip access-group Employees in
+
+ 
+
+end
+write memory
