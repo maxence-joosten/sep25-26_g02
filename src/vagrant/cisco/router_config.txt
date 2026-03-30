@@ -7,8 +7,8 @@ no ip domain-lookup
 ! WAN
 
 interface g0/0/0
- description Uplink naar ISP
- ip address 192.168.102.253 255.255.255.252
+ description Uplink naar Campusnetwork
+ ip address dhcp
  ip nat outside
  no shutdown
 
@@ -31,11 +31,13 @@ interface g0/0/1.1
  ip address 192.168.102.217 255.255.255.248
  ip nat inside
 
+
 ! VLAN 11 - DMZ
 interface g0/0/1.11
  encapsulation dot1Q 11
  ip address 192.168.102.209 255.255.255.248
  ip nat inside
+
 
 ! VLAN 22 - Employees
 interface g0/0/1.22
@@ -48,7 +50,7 @@ interface g0/0/1.22
 ip dhcp excluded-address 192.168.102.129 192.168.102.140
 
 ip dhcp pool EMPLOYEES  
- network 192.168.102.129 255.255.255.192
+ network 192.168.102.128 255.255.255.192
  default-router 192.168.102.129
  dns-server 192.168.102.196
 
@@ -59,7 +61,7 @@ ip nat inside source list 1 interface g0/0/0 overload
 
 ! Default route
 
-ip route 0.0.0.0 0.0.0.0 192.168.102.254
+ip route 0.0.0.0 0.0.0.0 dhcp
 
 ! Beveiliging VLAN 1 (alleen TFTP .219)
 
