@@ -31,13 +31,19 @@
 
 ## Adressentabel
 
-| Apparaat   | VLAN | IP-adres | Gateway | prefix |
-| ---------- | ---- | -------- | ------- | ------ |
-| Router     | 1    | .217     |         | /29    |
-| Switch     | 1    | .218     | .217    | /29    |
-| TFTP       | 1    | .219     | .219    | /29    |
-| Reverse    | 11   | .210     | .209    | /29    |
-| Webserver  | 33   | .194     | .193    | /28    |
-| Databank   | 33   | .195     | .193    | /28    |
-| AD Windows | 33   | .196     | .193    | /28    |
-| nextcloud  | 33   | .197     | .193    | /28    |
+| Apparaat     | VLAN | IP-adres | Gateway | prefix |
+| ------------ | ---- | -------- | ------- | ------ |
+| Router       | 1    | .217     |         | /29    |
+| Switch       | 1    | .218     | .217    | /29    |
+| TFTP         | 1    | .219     | .219    | /29    |
+| Reverse      | 11   | .210     | .209    | /29    |
+| Webserver    | 33   | .194     | .193    | /28    |
+| Databank     | 33   | .195     | .193    | /28    |
+| Win server 1 | 33   | .196     | .193    | /28    |
+| nextcloud    | 33   | .197     | .193    | /28    |
+| Win server 2 | 33   | .198     | .193    | /28    |
+| Win server 3 | 33   | .199     | .193    | /28    |
+
+
+
+

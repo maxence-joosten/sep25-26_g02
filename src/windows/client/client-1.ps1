@@ -6,7 +6,7 @@
 # Variables
 $IFNAME = "Ethernet"
 $DOMAIN = "g02-syndus.internal"
-$DNS = @("192.168.102.196", "8.8.8.8")
+$DNS = @("192.168.102.196", "192.168.102.198")
 $USER = "Administrator"
 $PASS = "Password@123"
 $SECUREPASS = ConvertTo-SecureString $PASS -AsPlainText -Force
