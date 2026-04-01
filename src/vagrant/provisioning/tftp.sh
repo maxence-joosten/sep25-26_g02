@@ -13,6 +13,13 @@ set -o pipefail
 # Variables
 #------------------------------------------------------------------------------
 
+# Location of provisioning scripts and files
+readonly PROVISIONING_SCRIPTS="/vagrant/provisioning/"
+# Location of files to be copied to this server
+readonly PROVISIONING_FILES="${PROVISIONING_SCRIPTS}/files/${HOSTNAME}"
+
+export PROVISIONING_SCRIPTS PROVISIONING_FILES
+
 # TFTP directory
 readonly TFTP_DIR="/var/lib/tftpboot"
 
@@ -24,17 +31,11 @@ readonly TFTP_SERVICE_FILE="/etc/systemd/system/tftp.service"
 readonly TFTP_SOCKET_FILE="/etc/systemd/system/tftp.socket"
 
 #------------------------------------------------------------------------------
-# Functions
+# Imports
 #------------------------------------------------------------------------------
 
-log() {
-    echo "[INFO] $1"
-}
-
-error() {
-    echo "[ERROR] $1" >&2
-    exit 1
-}
+source ${PROVISIONING_SCRIPTS}/util.sh
+source ${PROVISIONING_SCRIPTS}/common.sh
 
 #------------------------------------------------------------------------------
 # Provision server

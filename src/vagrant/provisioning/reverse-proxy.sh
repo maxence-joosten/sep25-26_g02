@@ -38,6 +38,7 @@ CONFIG_DESTINATION="/etc/nginx/conf.d/reverse_proxy.conf"
 
 # Utility functions
 source ${PROVISIONING_SCRIPTS}/util.sh
+source ${PROVISIONING_SCRIPTS}/common.sh
 
 #------------------------------------------------------------------------------
 # Functions

@@ -55,6 +55,7 @@ LDAP_USER_FILTER="(&(objectClass=user))"
 
 # Utility functions
 source ${PROVISIONING_SCRIPTS}/util.sh
+source ${PROVISIONING_SCRIPTS}/common.sh
 
 #------------------------------------------------------------------------------
 # Functions

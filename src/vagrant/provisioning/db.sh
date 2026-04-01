@@ -33,6 +33,7 @@ DB_WP_PASSWORD="password"
 
 # Utility functions
 source ${PROVISIONING_SCRIPTS}/util.sh
+source ${PROVISIONING_SCRIPTS}/common.sh
 
 #------------------------------------------------------------------------------
 # Provision server
