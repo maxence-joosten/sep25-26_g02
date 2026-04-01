@@ -51,9 +51,20 @@ install_bashrc() {
   sudo restorecon "$BASHRC_DESTINATION"
 }
 
+remove_cockpit() {
+    if rpm -q cockpit > /dev/null 2>&1; then
+        log "Cockpit is installed. Removing..."
+        sudo systemctl disable --now cockpit.socket cockpit.service > /dev/null 2>&1 || true
+        sudo dnf remove -y cockpit cockpit-bridge cockpit-ws cockpit-system
+        sudo systemctl daemon-reload
+    fi
+}
+
+
 main() {
   install_bashrc
   add_aliases
+  remove_cockpit
 }
 
 main "${@}"

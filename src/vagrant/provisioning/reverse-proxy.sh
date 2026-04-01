@@ -44,25 +44,6 @@ source ${PROVISIONING_SCRIPTS}/common.sh
 # Functions
 #------------------------------------------------------------------------------
 
-remove_cockpit() {
-    if rpm -q cockpit > /dev/null 2>&1; then
-        log "Cockpit is installed, proceeding with removal"
-        if systemctl is-active --quiet cockpit.socket; then
-            sudo systemctl stop cockpit.socket
-        fi
-        if systemctl is-active --quiet cockpit.service; then
-            sudo systemctl stop cockpit.service
-        fi
-        if systemctl is-enabled --quiet cockpit.socket; then
-            sudo systemctl disable cockpit.socket
-        fi
-        if systemctl is-enabled --quiet cockpit.service; then
-            sudo systemctl disable cockpit.service
-        fi
-        sudo dnf remove -y cockpit
-    fi
-}
-
 #------------------------------------------------------------------------------
 # Provision server
 #------------------------------------------------------------------------------
@@ -135,8 +116,6 @@ nginx -t -q
 #------------------------------------------------------------------------------
 # Services
 #------------------------------------------------------------------------------
-
-remove_cockpit
 
 log "Ensuring Nginx is running"
 sudo systemctl enable nginx

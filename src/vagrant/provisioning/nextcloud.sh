@@ -99,25 +99,6 @@ configure_ldap() {
         occ config:app:set user_ldap provisioning_ldap_done --value="1"
 }
 
-remove_cockpit() {
-    if rpm -q cockpit > /dev/null 2>&1; then
-        log "Cockpit is installed, proceeding with removal"
-        if systemctl is-active --quiet cockpit.socket; then
-            sudo systemctl stop cockpit.socket
-        fi
-        if systemctl is-active --quiet cockpit.service; then
-            sudo systemctl stop cockpit.service
-        fi
-        if systemctl is-enabled --quiet cockpit.socket; then
-            sudo systemctl disable cockpit.socket
-        fi
-        if systemctl is-enabled --quiet cockpit.service; then
-            sudo systemctl disable cockpit.service
-        fi
-        sudo dnf remove -y cockpit
-    fi
-}
-
 #------------------------------------------------------------------------------
 # Provision server
 #------------------------------------------------------------------------------
@@ -228,7 +209,5 @@ occ app:install forms || occ app:enable forms || true
 #------------------------------------------------------------------------------
 # Services
 #------------------------------------------------------------------------------
-
-remove_cockpit
 
 log "Nextcloud provisioning completed"
