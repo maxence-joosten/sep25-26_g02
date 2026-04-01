@@ -35,28 +35,32 @@
 # [1] http://docs.vagrantup.com/v2/synced-folders/basic_usage.html
 #
 ---
-# TODO: add subnetmask
 - name: web
   box: bento/almalinux-10
   ip: 192.168.102.194
   netmask: 255.255.255.240
+  intnet: vlan33
 
 - name: db
   box: bento/almalinux-10
   ip: 192.168.102.195
   netmask: 255.255.255.240
+  intnet: vlan33
 
 - name: tftp
   box: bento/almalinux-10
   ip: 192.168.102.219
   netmask: 255.255.255.248
+  intnet: vlan1
 
 - name: reverse-proxy
   box: bento/almalinux-10
   ip: 192.168.102.210
   netmask: 255.255.255.248
+  intnet: vlan11
 
 - name: nextcloud
   box: bento/almalinux-10
   ip: 192.168.102.197
   netmask: 255.255.255.240
+  intnet: vlan33

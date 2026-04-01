@@ -59,7 +59,11 @@ def network_options(host)
 
   options[:mac] = host['mac'].gsub(/[-:]/, '') if host.key?('mac')
   options[:auto_config] = host['auto_config'] if host.key?('auto_config')
-  options[:virtualbox__intnet] = true if host.key?('intnet') && host['intnet']
+
+  if host.key?('intnet')
+    options[:virtualbox__intnet] = host['intnet'] 
+  end
+
   options
 end
 
@@ -112,7 +116,7 @@ Vagrant.configure(VAGRANTFILE_API_VERSION) do |config|
 
         # WARNING: if the name of the current directory is the same as the
         # host name, this will fail.
-        vb.customize ['modifyvm', :id, '--groups', PROJECT_NAME]
+        vb.customize ['modifyvm', :id, '--groups', "/sep"]
       end
             
       # Run host-specific provisioning script for the VM, if it exists.

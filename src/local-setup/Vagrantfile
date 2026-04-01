@@ -1,0 +1,66 @@
+Vagrant.configure("2") do |config|
+
+  # ---------------------------------------------------------
+  # DEBIAN ROUTER
+  # ---------------------------------------------------------
+  config.vm.define "router" do |router|
+    router.vm.box = "bento/debian-13"
+    router.vm.hostname = "sim-router"
+
+    # interfaces for each VLAN
+    router.vm.network "private_network", virtualbox__intnet: "vlan22", ip: "192.168.102.129", netmask: "255.255.255.192"
+    router.vm.network "private_network", virtualbox__intnet: "vlan33", ip: "192.168.102.193", netmask: "255.255.255.240"
+    router.vm.network "private_network", virtualbox__intnet: "vlan11", ip: "192.168.102.209", netmask: "255.255.255.248"
+    router.vm.network "private_network", virtualbox__intnet: "vlan1",  ip: "192.168.102.217", netmask: "255.255.255.248"
+
+    router.vm.provider "virtualbox" do |vb|
+      vb.memory = "512"
+      vb.customize ["modifyvm", :id, "--groups", "/sep"]
+    end
+
+    router.vm.provision "shell", path: "setup-router.sh"
+  end
+
+  # ---------------------------------------------------------
+  # MINIMAL ROUTER (Pure Layer 3 / Routing only)
+  # ---------------------------------------------------------
+  config.vm.define "router-minimal" do |rm|
+    rm.vm.box = "bento/debian-13"
+    rm.vm.hostname = "sim-router-minimal"
+
+    # Same VLAN interfaces
+    rm.vm.network "private_network", virtualbox__intnet: "vlan22", ip: "192.168.102.129", netmask: "255.255.255.192"
+    rm.vm.network "private_network", virtualbox__intnet: "vlan33", ip: "192.168.102.193", netmask: "255.255.255.240"
+    rm.vm.network "private_network", virtualbox__intnet: "vlan11", ip: "192.168.102.209", netmask: "255.255.255.248"
+    rm.vm.network "private_network", virtualbox__intnet: "vlan1",  ip: "192.168.102.217", netmask: "255.255.255.248"
+
+    rm.vm.provider "virtualbox" do |vb|
+      vb.memory = "512"
+      vb.customize ["modifyvm", :id, "--groups", "/sep"]
+    end
+
+    rm.vm.provision "shell", path: "setup-router-minimal.sh"
+  end
+
+  # ---------------------------------------------------------
+  # GUI CLIENT (employee in VLAN 22)
+  # ---------------------------------------------------------
+  config.vm.define "client" do |client|
+    client.vm.box = "bento/debian-13"
+    client.vm.hostname = "emp-client"
+
+    client.vm.network "private_network", virtualbox__intnet: "vlan22", type: "dhcp"
+
+    client.vm.provider "virtualbox" do |vb|
+      vb.gui = true
+      vb.memory = "2048"
+      vb.cpus = 2
+      vb.customize ["modifyvm", :id, "--groups", "/sep"]
+      vb.customize ["modifyvm", :id, "--graphicscontroller", "vmsvga"]
+      vb.customize ["modifyvm", :id, "--vram", "128"]
+    end
+
+    client.vm.provision "shell", path: "client.sh"
+  end
+
+end
