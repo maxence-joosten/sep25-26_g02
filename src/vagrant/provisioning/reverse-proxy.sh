@@ -57,7 +57,8 @@ sudo dnf update -y
 log "Installing required packages"
 sudo dnf install -y \
     bash-completion \
-    nginx # \
+    nginx \
+    openssl # \
     # nginx-mod-http-headers-more
 
 HAS_HEADERS_MORE_MODULE="no"
