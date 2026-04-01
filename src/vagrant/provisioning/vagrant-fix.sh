@@ -23,6 +23,13 @@ readonly PROVISIONING_SCRIPTS="/vagrant/provisioning/"
 # Location of files to be copied to this server
 readonly PROVISIONING_FILES="${PROVISIONING_SCRIPTS}files/vagrant-fix"
 
+BASHRC="/home/vagrant/.bashrc"
+
+BASH_COMPLETION_SOURCE="${PROVISIONING_FILES}/def-route.bash-completion"
+BASH_COMPLETION_DESTINATION="/etc/bash_completion.d/def-route"
+BASH_COMPLETION_BEGIN_MARKER="# BEGIN BASH-COMPLETION SOURCE"
+BASH_COMPLETION_END_MARKER="# END BASH-COMPLETION SOURCE"
+
 SCRIPT_SOURCE="${PROVISIONING_FILES}/def-route"
 SCRIPT_DESTINATION="/usr/bin"
 
@@ -55,6 +62,40 @@ if [ -f "${SCRIPT_SOURCE}" ]; then
   fi
 else
   log "${SCRIPT_SOURCE} not present. Continuing..."
+fi
+
+if [ -f "${BASH_COMPLETION_SOURCE}" ]; then
+  if [ ! -f "${BASH_COMPLETION_DESTINATION}" ]; then
+    log "Installing bash completion for def-route at ${BASH_COMPLETION_DESTINATION}"
+    sudo install -D -m 644 \
+      "${BASH_COMPLETION_SOURCE}" \
+      "${BASH_COMPLETION_DESTINATION}"
+  else
+    log "${BASH_COMPLETION_DESTINATION} already exists. Continuing..."
+  fi
+else
+  log "${BASH_COMPLETION_SOURCE} not present. Continuing"
+fi
+
+log "Checking if bashrc exists"
+if [ ! -f $BASHRC ]; then
+  echo "${BASHRC} does not exist. Creating..."
+  touch $BASHRC
+else
+  echo "${BASHRC} already exists. Continuing..."
+fi
+
+if ! grep -q "$BASH_COMPLETION_BEGIN_MARKER" $BASHRC 2>/dev/null; then
+  log "Adding bash completion source to bashrc"
+  {
+    echo ""
+    echo "$BASH_COMPLETION_BEGIN_MARKER"
+    echo "[ -f ${BASH_COMPLETION_DESTINATION} ] && source ${BASH_COMPLETION_DESTINATION}"
+    echo "$BASH_COMPLETION_END_MARKER"
+    echo ""
+  } >> $BASHRC
+else
+  echo "Bash completion source already in ${BASHRC}"
 fi
 
 log "Restoring SELinux context for NetworkManager connection files"

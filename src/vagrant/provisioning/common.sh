@@ -10,16 +10,14 @@
 # Variables
 #------------------------------------------------------------------------------
 
-BASHRC="/home/vagrant/.bashrc"
+readonly COMMON_PROVISIONING_FILES="/vagrant/provisioning/files/common"
+readonly VAGRANT_HOME="/home/vagrant"
 
-BASH_COMPLETION_SOURCE="${PROVISIONING_FILES}/def-route.bash-completion"
-BASH_COMPLETION_DESTINATION="/etc/bash_completion.d/def-route"
-BASH_COMPLETION_BEGIN_MARKER="# BEGIN BASH-COMPLETION SOURCE"
-BASH_COMPLETION_END_MARKER="# END BASH-COMPLETION SOURCE"
+BASHRC_SOURCE="${COMMON_PROVISIONING_FILES}/bashrc"
+BASHRC_DESTINATION="${VAGRANT_HOME}/.bashrc"
 
-ALIASES_SOURCE="${PROVISIONING_FILES}/aliases.txt"
-ALIASES_BEGIN_MARKER="# BEGIN IP ALIASES"
-ALIASES_END_MARKER="# END IP ALIASES"
+ALIASES_SOURCE="${COMMON_PROVISIONING_FILES}/bash_aliases"
+ALIASES_DESTINATION="${VAGRANT_HOME}/.bash_aliases"
 
 #------------------------------------------------------------------------------
 # Provision server
@@ -28,55 +26,33 @@ ALIASES_END_MARKER="# END IP ALIASES"
 log "Starting server common provisioning tasks on ${HOSTNAME}"
 
 add_aliases() {
-  if [ -f "${BASH_COMPLETION_SOURCE}" ]; then
-    if [ ! -f "${BASH_COMPLETION_DESTINATION}" ]; then
-      log "Installing bash completion for def-route at ${BASH_COMPLETION_DESTINATION}"
-      sudo install -D -m 644 \
-        "${BASH_COMPLETION_SOURCE}" \
-        "${BASH_COMPLETION_DESTINATION}"
-    else
-      log "${BASH_COMPLETION_DESTINATION} already exists. Continuing..."
-    fi
-  else
-    log "${BASH_COMPLETION_SOURCE} not present. Continuing"
+  if [ -f "$ALIASES_DESTINATION" ]; then
+    echo ".bash_aliases already exists. Removing..."
+    rm "$ALIASES_DESTINATION"
   fi
 
-  log "Checking if bashrc exists"
-  if [ ! -f $BASHRC ]; then
-    log "${BASHRC} does not exist. Creating..."
-    touch $BASHRC
-  else
-    log "${BASHRC} already exists. Continuing..."
+  log "Installing bash_aliases"
+  sudo install -D -m 644 -o vagrant -g vagrant \
+    "$ALIASES_SOURCE" \
+    "$ALIASES_DESTINATION"
+  sudo restorecon "$BASHRC_DESTINATION"
+}
+
+install_bashrc() {
+  if [ -f "$BASHRC_DESTINATION" ]; then
+    echo ".bashrc already extists. Removing..."
+    rm "$BASHRC_DESTINATION"
   fi
 
-  if ! grep -q "$BASH_COMPLETION_BEGIN_MARKER" $BASHRC 2>/dev/null; then
-    log "Adding bash completion source to bashrc"
-    {
-      echo ""
-      echo "$BASH_COMPLETION_BEGIN_MARKER"
-      echo "[ -f ${BASH_COMPLETION_DESTINATION} ] && source ${BASH_COMPLETION_DESTINATION}"
-      echo "$BASH_COMPLETION_END_MARKER"
-      echo ""
-    } >> $BASHRC
-  else
-    log "Bash completion source already in ${BASHRC}"
-  fi
-
-  if ! grep -q "$ALIASES_BEGIN_MARKER" $BASHRC 2>/dev/null; then
-    log "Adding aliases to bashrc"
-    {
-      echo ""
-      echo "$ALIASES_BEGIN_MARKER"
-      cat $ALIASES_SOURCE
-      echo "$ALIASES_END_MARKER"
-      echo ""
-    } >> $BASHRC
-  else
-    log "Aliases already in ${BASHRC}"
-  fi
+  log "Installing bashrc"
+  sudo install -D -m 644 -o vagrant -g vagrant \
+    "$BASHRC_SOURCE" \
+    "$BASHRC_DESTINATION"
+  sudo restorecon "$BASHRC_DESTINATION"
 }
 
 main() {
+  install_bashrc
   add_aliases
 }
 
