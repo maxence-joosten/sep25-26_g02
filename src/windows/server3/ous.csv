@@ -1,0 +1,9 @@
+Name;Path
+Domain-Admins;DC=g02-nexus,DC=internal
+Domain-Users;DC=g02-nexus,DC=internal
+Management;OU=Domain-Users,DC=g02-nexus,DC=internal
+Development;OU=Domain-Users,DC=g02-nexus,DC=internal
+HR;OU=Domain-Users,DC=g02-nexus,DC=internal
+Sales;OU=Domain-Users,DC=g02-nexus,DC=internal
+PublicRelations;OU=Domain-Users,DC=g02-nexus,DC=internal
+Extern;OU=Domain-Users,DC=g02-nexus,DC=internal

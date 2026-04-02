@@ -22,9 +22,9 @@ Add-DnsServerResourceRecordA -Name "db" -ZoneName $DOMAIN -IPv4Address "192.168.
 Add-DnsServerResourceRecordA -Name "web" -ZoneName $DOMAIN -IPv4Address "192.168.102.210"
 
 Write-Output "Creating ptr records"
-Add-DnsServerResourceRecordPtr -Name "196" -ZoneName $REVERSE -PtrDomainName "server1.$NAME"
-Add-DnsServerResourceRecordPtr -Name "195" -ZoneName $REVERSE -PtrDomainName "db.$NAME"
-Add-DnsServerResourceRecordPtr -Name "194" -ZoneName $REVERSE -PtrDomainName "web.$NAME"
+Add-DnsServerResourceRecordPtr -Name "196" -ZoneName $REVERSE -PtrDomainName "server1.$DOMAIN"
+Add-DnsServerResourceRecordPtr -Name "195" -ZoneName $REVERSE -PtrDomainName "db.$DOMAIN"
+Add-DnsServerResourceRecordPtr -Name "194" -ZoneName $REVERSE -PtrDomainName "web.$DOMAIN"
 
 Write-Output "Creating CNAME records"
 Add-DnsServerResourceRecordCName -Name "www" -ZoneName $DOMAIN  -HostNameAlias "web.$DOMAIN" -ErrorAction SilentlyContinue
