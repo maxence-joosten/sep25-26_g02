@@ -43,4 +43,4 @@ interface eth1
     metric 10
 EOF'
 
-# sudo systemctl reboot
+sudo systemctl reboot
