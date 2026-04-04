@@ -1,16 +1,7 @@
-{
-    auto_https off
-}
-
 (stealth) {
     header {
         -Server
     }
-}
-
-:80, :443 {
-    import stealth
-    abort
 }
 
 http://g02-syndus.internal, http://*.g02-syndus.internal {
