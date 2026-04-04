@@ -1,8 +1,16 @@
 #!/bin/bash
 
-echo "Installing Lightweight GUI (XFCE)..."
+GUI_INSTALLATION="${GUI_INSTALLATION:-true}"
+
 sudo apt-get update -qq
-sudo apt-get install -y -qq xfce4 xfce4-goodies xorg lightdm firefox-esr
+sudo apt-get install -y -qq nmap
+
+if [ "$GUI_INSTALLATION" != "false" ]; then
+    echo "Installing Lightweight GUI (XFCE)..."
+    sudo apt-get install -y -qq xfce4 xfce4-goodies xorg lightdm firefox-esr
+else
+    echo "Skipping desktop environment installation because GUI_INSTALLATION=false."
+fi
 
 echo "Configuring Persistent Routing..."
 
@@ -35,4 +43,4 @@ interface eth1
     metric 10
 EOF'
 
-sudo systemctl reboot
+# sudo systemctl reboot
