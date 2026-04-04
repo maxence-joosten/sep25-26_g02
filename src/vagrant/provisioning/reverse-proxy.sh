@@ -1,100 +1,56 @@
 #! /bin/bash
 #
-# Provisioning script for the Reverse-proxy server
-# Author: Tuur Lammens
+# Provisioning script for the Reverse-proxy server (Caddy version)
+# Author: Tuur Lammens (Updated for Caddy)
 
 #------------------------------------------------------------------------------
 # Bash settings
 #------------------------------------------------------------------------------
-
-# Enable "Bash strict mode"
-set -o errexit   # abort on nonzero exitstatus
-set -o nounset   # abort on unbound variable
-set -o pipefail  # don't mask errors in piped commands
+set -o errexit
+set -o nounset
+set -o pipefail
 
 #------------------------------------------------------------------------------
 # Variables
 #------------------------------------------------------------------------------
-
-# Location of provisioning scripts and files
 readonly PROVISIONING_SCRIPTS="/vagrant/provisioning/"
-# Location of files to be copied to this server
 readonly PROVISIONING_FILES="${PROVISIONING_SCRIPTS}/files/${HOSTNAME}"
 
 export PROVISIONING_SCRIPTS PROVISIONING_FILES
 
 DOMAIN="g02-syndus.internal"
-SUB_DOMAIN="www.$DOMAIN"
 WEBSERVER_IP="192.168.102.194"
-SSL_DIR="/etc/nginx/ssl"
-FAKE_SERVER_BANNER="Microsoft-IIS/10.0"
+NEXTCLOUD_IP="192.168.102.197"
 
-CONFIG_ORIGIN="/vagrant/provisioning/files/reverse-proxy/nginx-config.conf"
-CONFIG_DESTINATION="/etc/nginx/conf.d/reverse_proxy.conf"
+CADDY_CONFIG_ORIGIN="/vagrant/provisioning/files/reverse-proxy/Caddyfile"
+CADDY_CONFIG_DESTINATION="/etc/caddy/Caddyfile"
 
 #------------------------------------------------------------------------------
 # "Imports"
 #------------------------------------------------------------------------------
-
-# Utility functions
 source ${PROVISIONING_SCRIPTS}/util.sh
 source ${PROVISIONING_SCRIPTS}/common.sh
 
 #------------------------------------------------------------------------------
-# Functions
-#------------------------------------------------------------------------------
-
-#------------------------------------------------------------------------------
 # Provision server
 #------------------------------------------------------------------------------
+log "Starting Caddy provisioning tasks on ${HOSTNAME}"
 
-log "Starting server specific provisioning tasks on ${HOSTNAME}"
+log "Updating dnf and installing COPR support"
+sudo dnf install -y epel-release dnf-plugins-core
 
-log "Updating dnf"
-sudo dnf install -y epel-release
-sudo dnf update -y
-
-log "Installing required packages"
-sudo dnf install -y \
-    bash-completion \
-    nginx \
-    openssl # \
-    # nginx-mod-http-headers-more
-
-HAS_HEADERS_MORE_MODULE="no"
-if sudo dnf install -y -q nginx-mod-http-headers-more >/dev/null 2>&1; then
-    HAS_HEADERS_MORE_MODULE="yes"
-else
-    log "Package nginx-mod-http-headers-more not available, continuing without Server header spoofing"
-fi
+log "Installing Caddy from COPR repository"
+# NOTE: caddy is maintained in a COPR repo for AlmaLinux
+sudo dnf copr enable @caddy/caddy -y
+sudo dnf install -y caddy
 
 log "Start configuration Reverse Proxy for $DOMAIN"
 
-if [ ! -f "$SSL_DIR/proxy.key" ]; then
-    log "Generating SSL certificates"
-    mkdir -p $SSL_DIR
-    openssl req -quiet -x509 -nodes -days 365 -newkey rsa:2048 \
-        -keyout "$SSL_DIR/proxy.key" \
-        -out "$SSL_DIR/proxy.crt" \
-        -subj "/C=BE/ST=Flanders/L=Gent/O=School/CN=*.$DOMAIN"
-else
-    log "SSL certificates already exist, skipping generation."
-fi
-
-log "Installing config file to '/etc/nginx/conf.d/reverse_proxy.conf'"
+log "Installing Caddyfile to '$CADDY_CONFIG_DESTINATION'"
+sudo mkdir -p /etc/caddy
 sudo install -D -m 644 -o root -g root \
-  "$CONFIG_ORIGIN" \
-  "$CONFIG_DESTINATION"
-sudo restorecon "$CONFIG_DESTINATION"
-
-# Hardening
-log "Hardening reverse proxy fingerprinting"
-if ! grep -q "proxy_hide_header Server;" "$CONFIG_DESTINATION"; then
-    sed -i '/proxy_hide_header X-Powered-By;/a\        proxy_hide_header Server;' "$CONFIG_DESTINATION"
-fi
-if [ "$HAS_HEADERS_MORE_MODULE" = "yes" ] && ! grep -q "more_set_headers 'Server:" "$CONFIG_DESTINATION"; then
-    sed -i "/server_tokens off;/a\\    more_set_headers 'Server: ${FAKE_SERVER_BANNER}';" "$CONFIG_DESTINATION"
-fi
+  "$CADDY_CONFIG_ORIGIN" \
+  "$CADDY_CONFIG_DESTINATION"
 
 # SELinux
 if [ "$(getsebool httpd_can_network_connect)" != "httpd_can_network_connect --> on" ]; then
@@ -111,17 +67,13 @@ if ! firewall-cmd --quiet --query-service=https; then
     firewall-cmd --reload
 fi
 
-log "Validating Nginx configuration"
-nginx -t -q
+log "Validating Caddy configuration"
+caddy fmt --overwrite /etc/caddy/Caddyfile
+caddy validate --adapter caddyfile --config "$CADDY_CONFIG_DESTINATION"
 
 #------------------------------------------------------------------------------
 # Services
 #------------------------------------------------------------------------------
-
-log "Ensuring Nginx is running"
-sudo systemctl enable nginx
-if systemctl is-active --quiet nginx; then
-    sudo systemctl reload nginx
-else
-    sudo systemctl start nginx
-fi
+log "Ensuring Caddy is running"
+sudo systemctl enable --now caddy
+sudo systemctl reload caddy
