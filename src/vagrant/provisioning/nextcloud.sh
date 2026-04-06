@@ -191,6 +191,8 @@ occ config:system:set overwritehost --value="${NEXTCLOUD_DOMAIN}"
 occ config:system:set overwriteprotocol --value="https"
 occ config:system:set overwrite.cli.url --value="https://${NEXTCLOUD_DOMAIN}"
 occ config:system:set default_phone_region --value="BE"
+occ config:system:set forwarded_for_headers 0 --value="HTTP_X_FORWARDED_FOR"
+occ config:system:set forwarded_for_headers 1 --value="HTTP_X_FORWARDED_HOST"
 
 log "Creating local Nextcloud user"
 if ! occ user:info "$NEXTCLOUD_LOCAL_USER" >/dev/null 2>&1; then
@@ -202,9 +204,18 @@ if [ "$CONFIGURE_LDAP" = true ]; then
         configure_ldap
 fi
 
+log "Enabling mod_remoteip"
+if ! grep -q "remoteip_module" /etc/httpd/conf.modules.d/*.conf 2>/dev/null; then
+    echo "LoadModule remoteip_module modules/mod_remoteip.so" | \
+        sudo tee /etc/httpd/conf.modules.d/00-remoteip.conf
+fi
+
 log "Installing and enabling required Nextcloud apps"
 occ app:install calendar || occ app:enable calendar || true
 occ app:install forms || occ app:enable forms || true
+
+occ maintenance:repair
+occ cache:flush 2>/dev/null || true
 
 #------------------------------------------------------------------------------
 # Services
