@@ -2,11 +2,12 @@
 
 ## 1. Role & Function
 
-The Reverse Proxy acts as the **"Secure Wall"** between the external (https) network and the internal (http) network.
+The Reverse Proxy VM is the public entrypoint for web traffic and currently runs NGINX.
 
-- **SSL Termination:** Handles HTTPS (443) encryption, allowing backend servers to run on standard HTTP (80).
-- **Security Masking:** Spoofs server headers to hide the tech stack from scanners.
-- **Traffic Routing:** Directs requests to the correct backend server based on the Host header (FQDN).
+- HTTPS termination on port `443`
+- HTTP to HTTPS redirect on port `80`
+- Host-based routing to internal backend services
+- Basic hardening (SELinux boolean, hidden server tokens, firewall restrictions)
 
 ---
 
@@ -20,25 +21,35 @@ The Reverse Proxy acts as the **"Secure Wall"** between the external (https) net
 | **Web (WWW)**    | `www.g02-syndus.internal`       | `192.168.102.194`     | 80   |
 | **Nextcloud**    | `nextcloud.g02-syndus.internal` | `192.168.102.197`     | 80   |
 
-### Security Hardening
+### Reverse Proxy VM
 
-- **SSL Protocols:** TLSv1.2, TLSv1.3 only.
-- **Fingerprinting:** Server banner is spoofed to `Microsoft-IIS/10.0`.
-- **SELinux:** Managed via `httpd_can_network_connect` boolean.
-- **Firewall:** Only ports `80/tcp` and `443/tcp` are exposed.
+- Hostname: `reverse-proxy`
+- IP: `192.168.102.210`
+- OS: `AlmaLinux 10`
+- Publicly exposed services: `80/tcp`, `443/tcp`
 
 ---
 
-## 3. Deployment & Setup
+## 3. Security Hardening
 
-### Initial Provisioning
+- TLS: `TLSv1.2` and `TLSv1.3`
+- Server fingerprinting reduction: `server_tokens off`
+- SELinux boolean: `httpd_can_network_connect` enabled
+- Firewall:
+  - `HTTP` and `HTTPS` enabled
+  - `cockpit` removed
 
-Navigate to the project root and start the Vagrant environment:
+---
+
+## 4. Deployment & Provisioning
+
+### Start environment
+
+From project root:
 
 ```bash
 cd src/vagrant
 vagrant up
-
 ```
 
 ### Network Switch (Physical Hardware Testing)
@@ -52,49 +63,50 @@ When moving to physical hardware, Adapter 2 must be changed from `host-only` to 
 3. Change "Attached to" to **Bridged Adapter**.
 4. Select the physical network card under **Name**.
 
-**Option B: Command Line (VBoxManage)**
+### Provisioning behavior (current)
 
-```bash
-# Get VM Name: VBoxManage list vms
-# Get Interface: VBoxManage list bridgedifs
-VBoxManage modifyvm "VM Name" --nic2 bridged --bridgeadapter2 "Your Physical Interface Name"
+The reverse proxy provisioning script:
 
-```
+1. Installs prerequisites
+2. Compiles and installs `NGINX 1.26.0` from source
+3. Generates self-signed certificate and key
+4. Installs `nginx.conf`
+5. Configures firewall and SELinux
+6. Installs and enables a `systemd` service for NGINX
 
----
-
-## 4. Configuration Details
-
-### Vagrant host config
-
-- In `src/vagrant/vagrant-hosts.yml`
-
-```yml
-- name: reverse-proxy
-  box: bento/almalinux-10
-  ip: 192.168.102.210
-  netmask: 255.255.255.248
-```
-
-### SSL Certificates
-
-Self-signed wildcard certificates are generated automatically during provisioning:
-
-- **Path:** `/etc/nginx/ssl/`
-- **Scope:** `*.g02-syndus.internal`
-- **Validity:** 365 Days
-
-### Nginx Logic
-
-The configuration is split into three main blocks:
-
-1. **Global Redirect:** Port 80 traffic is automatically upgraded to Port 443 (HTTPS).
-2. **Main Site:** Proxies traffic to the CMS at `.194`.
-3. **Nextcloud:** Proxies traffic to the app server at `.197`.
+Reference:
+- [`src/vagrant/provisioning/reverse-proxy.sh`](../../src/vagrant/provisioning/reverse-proxy.sh)
 
 ---
 
-## 5. Maintenance & Troubleshooting
+## 5. Certificates
+
+Self-signed certificate material is generated during provisioning.
+
+- Directory: `/etc/nginx/ssl`
+- Certificate: `/etc/nginx/ssl/proxy.crt`
+- Key: `/etc/nginx/ssl/proxy.key`
+- Validity: `3650` days
+- CN: `g02-syndus.internal`
+
+---
+
+## 6. NGINX Routing Logic
+
+Current expected behavior:
+
+1. Port `80` receives HTTP and redirects to HTTPS
+2. Port `443` terminates TLS
+3. Requests are routed by Host header:
+  - `g02-syndus.internal` and `www.g02-syndus.internal` -> `192.168.102.194:80`
+  - `nextcloud.g02-syndus.internal` -> `192.168.102.197:80`
+
+Config source:
+- [`src/vagrant/provisioning/files/reverse-proxy/nginx.conf`](../../src/vagrant/provisioning/files/reverse-proxy/nginx.conf)
+
+---
+
+## 7. Operations & Troubleshooting
 
 ### Common Commands
 
@@ -102,11 +114,17 @@ The configuration is split into three main blocks:
 | ----------------------- | ------------------------------------------- |
 | **Check Config Syntax** | `sudo nginx -t`                             |
 | **Reload Nginx**        | `sudo systemctl reload nginx`               |
-| **View Access Logs**    | `tail -f /var/log/nginx/reverse_access.log` |
-| **View Error Logs**     | `tail -f /var/log/nginx/reverse_error.log`  |
+| **View Access Logs**    | `tail -f /var/log/nginx/access.log`         |
+| **View Error Logs**     | `tail -f /var/log/nginx/error.log`          |
 
 ### Important "Gotchas"
 
-- **SELinux:** If you get a **502 Bad Gateway**, ensure the SELinux boolean is active:
-  `getsebool httpd_can_network_connect`
-- **Headers:** The proxy is configured to pass the real client IP via `X-Real-IP`. Ensure backend apps are configured to trust these headers for accurate logging.
+- `502 Bad Gateway`:
+  - check backend service reachability
+  - confirm SELinux boolean:
+    `getsebool httpd_can_network_connect`
+- TLS warnings in browsers:
+  - expected with self-signed certificates
+- Service fails to start:
+  - run syntax check and inspect systemd logs:
+    `sudo journalctl -u nginx -xe`

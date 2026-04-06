@@ -60,10 +60,20 @@ remove_cockpit() {
     fi
 }
 
+intall_core_packages() {
+  log "Updating dnf"
+  sudo dnf install -y \
+    epel-release \
+    vim \
+  
+  sudo dnf update -y 
+}
+
 
 main() {
   install_bashrc
   add_aliases
+  intall_core_packages
   remove_cockpit
 }
 
