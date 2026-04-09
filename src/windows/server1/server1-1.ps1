@@ -4,8 +4,8 @@
 # Variables
 $IFNAME = "Ethernet"
 $GW = "192.168.102.193"
-$IP = "192.168.102.196"
-$IP2 = "192.168.102.198"
+$IP = "192.168.102.194"
+$IP2 = "192.168.102.195"
 $DOMAIN = "g02-syndus.internal"
 $PASS = "Password@123"
 

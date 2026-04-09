@@ -6,11 +6,11 @@ This server acts as a **TFTP Configuration Server** used to store and
 distribute configuration files for network devices such as routers and
 switches.
 
--   **Configuration Backup:** Stores `.txt` configuration files exported
+- **Configuration Backup:** Stores `.txt` configuration files exported
     from Cisco routers and switches.
--   **Configuration Restore:** Allows network devices to retrieve
+- **Configuration Restore:** Allows network devices to retrieve
     configuration files during deployment or recovery.
--   **Lightweight File Transfer:** Uses the TFTP protocol (UDP port 69)
+- **Lightweight File Transfer:** Uses the TFTP protocol (UDP port 69)
     which is simple and commonly supported by networking hardware.
 
 Because TFTP does not provide authentication or encryption, it is
@@ -33,16 +33,16 @@ typically used **only inside trusted internal networks**.
 
   **TFTP Service**        `tftp.service`          Handles TFTP requests
 
-  **TFTP Socket**         `tftp.socket`           Listens on UDP port 69
+**TFTP Socket**         `tftp.socket`           Listens on UDP port 69
   -----------------------------------------------------------------------
 
 ### Security Configuration
 
--   **SELinux:** Enabled and configured to allow TFTP access to the
+- **SELinux:** Enabled and configured to allow TFTP access to the
     directory.
--   **Firewall:** `firewalld` is stopped in the provisioning script to
+- **Firewall:** `firewalld` is stopped in the provisioning script to
     simplify connectivity in the lab environment.
--   **Permissions:** TFTP directory is set to `777` to allow read/write
+- **Permissions:** TFTP directory is set to `777` to allow read/write
     access for network devices.
 
 ------------------------------------------------------------------------
@@ -56,9 +56,9 @@ Vagrant machine boots.
 
 Provisioning performs the following steps:
 
-1.  **System Preparation**
-    -   SELinux enforcing mode is enabled.
-2.  **Package Installation**
+1. **System Preparation**
+    - SELinux enforcing mode is enabled.
+2. **Package Installation**
 
 ``` bash
 dnf install -y tftp-server tftp
@@ -66,10 +66,10 @@ dnf install -y tftp-server tftp
 
 This installs:
 
--   `tftp-server` → TFTP daemon (`in.tftpd`)
--   `tftp` → client tool for testing transfers
+- `tftp-server` → TFTP daemon (`in.tftpd`)
+- `tftp` → client tool for testing transfers
 
-3.  **Service Configuration**
+1. **Service Configuration**
 
 Systemd service files are copied and modified:
 
@@ -186,7 +186,7 @@ Example:
 
 ``` bash
 copy tftp: running-config
-Address or name of remote host []? 192.168.102.219
+Address or name of remote host []? 192.168.102.220
 Source filename []? router_config.txt
 Destination filename []? running-config
 ```

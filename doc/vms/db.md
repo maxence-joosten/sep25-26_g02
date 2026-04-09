@@ -12,19 +12,17 @@ This server acts as the **Backend Database Server**, providing a dedicated Maria
 
 ## 2. Infrastructure Overview
 
-
-
 ### Network Mapping
 
 | Service Name | Internal IP / Host | Port | Role |
 | :--- | :--- | :--- | :--- |
 | **Local Database** | `localhost` | 3306 | MariaDB Backend |
-| **Web Frontend** | `192.168.102.194` | N/A | Authorized Client |
+| **Web Frontend** | `192.168.102.201` | N/A | Authorized Client |
 
 ### Security Hardening
 
-- **Firewall:** A rich rule is configured in `firewalld` to explicitly accept TCP traffic on port `3306` **only** from the Web Frontend IP (`192.168.102.194`). All other external traffic to 3306 is dropped.
-- **Database User Restriction:** The WordPress database user (`wp_user`) is locked down to authenticate only from the `.194` IP address.
+- **Firewall:** A rich rule is configured in `firewalld` to explicitly accept TCP traffic on port `3306` **only** from the Web Frontend IP (`192.168.102.201`). All other external traffic to 3306 is dropped.
+- **Database User Restriction:** The WordPress database user (`wp_user`) is locked down to authenticate only from the `.201` IP address.
 - **MySQL Secure Installation Equivalent:** - Root password is explicitly set.
   - Anonymous users are removed.
   - Remote root login is disabled.
@@ -52,13 +50,13 @@ The server is automatically provisioned via a Bash script (`/vagrant/provisionin
 During provisioning, the automated SQL payload configures the following:
 
 - **Database Name:** `wordpress_db`
-- **Application User:** `wp_user`@`192.168.102.194`
+- **Application User:** `wp_user`@`192.168.102.201`
 - **Application Password:** `password`
 - **Root Password:** `root_secure_password`
 
 ### Access Control Logic
 
-The database operates on a zero-trust network model. If the Webserver (`.194`) changes its IP, both the `firewalld` rich rule and the MariaDB `GRANT` privileges must be updated to reflect the new IP address, otherwise the connection will be refused.
+The database operates on a zero-trust network model. If the Webserver (`.201`) changes its IP, both the `firewalld` rich rule and the MariaDB `GRANT` privileges must be updated to reflect the new IP address, otherwise the connection will be refused.
 
 ---
 
@@ -71,4 +69,3 @@ The database operates on a zero-trust network model. If the Webserver (`.194`) c
 | **Check MariaDB Status** | `sudo systemctl status mariadb` |
 | **Restart MariaDB** | `sudo systemctl restart mariadb` |
 | **Check Firewall Rules** | `sudo firewall-cmd --list-rich-rules` |
-

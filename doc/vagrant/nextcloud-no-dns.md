@@ -10,7 +10,7 @@ Verify that `https://nextcloud.g02-syndus.internal` works through the reverse pr
 
 - Reverse Proxy & Nextcloud vagrant vm's are ready
 - Reverse proxy IP: `192.168.102.210`
-- Nextcloud IP: `192.168.102.197`
+- Nextcloud IP: `192.168.102.202`
 
 ## Option 1 (recommended): temporary hosts entry
 

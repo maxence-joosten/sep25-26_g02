@@ -66,12 +66,12 @@ ip route 0.0.0.0 0.0.0.0 dhcp
 ! Beveiliging VLAN 1 (alleen TFTP .219)
 
 ip access-list extended MGMT_ONLY
- permit ip host 192.168.102.219 host 192.168.102.217
+ permit ip host 192.168.102.220 host 192.168.102.217
  deny ip any any
 
 ip access-list extended DMZ_TO_SERVERS
- permit tcp host 192.168.102.210 host 192.168.102.195 eq 80
- permit tcp host 192.168.102.210 host 192.168.102.194 eq 3306
+ permit tcp host 192.168.102.210 host 192.168.102.197 eq 80
+ permit tcp host 192.168.102.210 host 192.168.102.201 eq 3306
  deny ip any any
 
  ip access-list extended INTERNET_IN

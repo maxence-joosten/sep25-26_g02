@@ -24,7 +24,7 @@
 - `fe0/14` -> `t/13` (VLAN 33)
 - `fe0/15` -> `t/14` (VLAN 33)
 
-4. connect _ethernet cable_ for console lines
+1. connect _ethernet cable_ for console lines
 
 - **R1** -> `t/7`
 - **main_switch** -> `t/8`
@@ -50,7 +50,7 @@ The switch must be active first to allow the Router to communicate with the TFTP
 enable
 conf t
 interface vlan 1
- ip address 192.168.102.218 255.255.255.248
+ ip address 192.168.102.219 255.255.255.248
  no shutdown
 exit
 # Ensure the physical ports are active
@@ -85,19 +85,19 @@ exit
 Before pulling the config, ensure the path is clear.
 
 ```bash
-ping 192.168.102.219
+ping 192.168.102.220
 
 ```
 
 ### 5. Deploy Configurations
 
-Once the ping is successful, pull the specific configuration files from the TFTP server (`192.168.102.219`).
+Once the ping is successful, pull the specific configuration files from the TFTP server (`192.168.102.220`).
 
 **For the Router:**
 
 ```bash
 copy tftp: running-config
-Address or name of remote host []? 192.168.102.219
+Address or name of remote host []? 192.168.102.220
 Source filename []? router_config.txt
 Destination filename []? running-config
 
@@ -107,7 +107,7 @@ Destination filename []? running-config
 
 ```bash
 copy tftp: running-config
-Address or name of remote host []? 192.168.102.219
+Address or name of remote host []? 192.168.102.220
 Source filename []? switch_config.txt
 Destination filename []? running-config
 

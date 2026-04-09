@@ -4,7 +4,7 @@
 # Variables
 $IFNAME = "Ethernet"
 $GW = "192.168.102.193"
-$IP = "192.168.102.199"
+$IP = "192.168.102.196"
 $DOMAIN = "g02-nexus.internal"
 $PASS = "Password@123"
 

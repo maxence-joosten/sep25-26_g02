@@ -5,6 +5,7 @@
 $REVERSE = "102.168.192.in-addr.arpa"
 $RANGE = "192.168.102.128"
 $DOMAIN = "g02-nexus.internal"
+$MASTER_SERVER = "192.168.102.194"
 
 $pathOUs = "Z:\src\windows\server3\ous.csv"
 $pathUsers = "Z:\src\windows\server3\users.csv"
@@ -13,7 +14,7 @@ $pathUsers = "Z:\src\windows\server3\users.csv"
 Write-Output "Creating Forward lookup zone"
 Add-DnsServerPrimaryZone -Name $DOMAIN -ZoneFile "$DOMAIN.DNS" -DynamicUpdate None
 
-Add-DnsServerConditionalForwarderZone -Name "g02-syndus.internal" -MasterServers 192.168.102.196
+Add-DnsServerConditionalForwarderZone -Name "g02-syndus.internal" -MasterServers "$MASTER_SERVER"
 
 Write-Output "Creating Reverse lookup zone"
 Add-DnsServerPrimaryZone -NetworkId $RANGE/25 -ZoneFile "$REVERSE.DNS" -DynamicUpdate None
@@ -22,7 +23,7 @@ Write-Output "Creating A records"
 Add-DnsServerResourceRecordA -Name "server3" -ZoneName $DOMAIN -IPv4Address "192.168.102.210"
 
 Write-Output "Creating ptr records"
-Add-DnsServerResourceRecordPtr -Name "199" -ZoneName $REVERSE -PtrDomainName "server3.$DOMAIN"
+Add-DnsServerResourceRecordPtr -Name "196" -ZoneName $REVERSE -PtrDomainName "server3.$DOMAIN"
 
 # AD
 Write-Output "Creating OUs"

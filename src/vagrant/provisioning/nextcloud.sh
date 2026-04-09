@@ -25,7 +25,7 @@ readonly PROVISIONING_FILES="${PROVISIONING_SCRIPTS}/files/${HOSTNAME}"
 export PROVISIONING_SCRIPTS PROVISIONING_FILES
 
 NEXTCLOUD_DOMAIN="nextcloud.g02-syndus.internal"
-NEXTCLOUD_IP="192.168.102.197"
+NEXTCLOUD_IP="192.168.102.202"
 REVERSE_PROXY_IP="192.168.102.210"
 INSTALL_DIR="/var/www/nextcloud"
 NEXTCLOUD_ARCHIVE_URL="https://download.nextcloud.com/server/releases/latest.tar.bz2"
@@ -41,7 +41,7 @@ NEXTCLOUD_PHP_CONFIG_ORIGIN="/vagrant/provisioning/files/nextcloud/99-nextcloud.
 NEXTCLOUD_PHP_CONFIG_DESTINATION="/etc/php.d/99-nextcloud.ini"
 
 CONFIGURE_LDAP=false
-LDAP_HOST="192.168.102.196"
+LDAP_HOST="192.168.102.194"
 LDAP_PORT="389"
 LDAP_BASE_DN="DC=g02-syndus,DC=internal"
 LDAP_BIND_DN="CN=Administrator,CN=Users,DC=g02-syndus,DC=internal"

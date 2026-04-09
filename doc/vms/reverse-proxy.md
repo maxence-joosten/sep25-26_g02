@@ -17,16 +17,22 @@ The Reverse Proxy VM is the public entrypoint for web traffic and currently runs
 
 | Service Name     | External FQDN                   | Internal IP (VLAN 33) | Port |
 | :--------------- | :------------------------------ | :-------------------- | :--- |
-| **Main Web/CMS** | `g02-syndus.internal`           | `192.168.102.194`     | 80   |
-| **Web (WWW)**    | `www.g02-syndus.internal`       | `192.168.102.194`     | 80   |
-| **Nextcloud**    | `nextcloud.g02-syndus.internal` | `192.168.102.197`     | 80   |
+| **Windows Server 1** | `server1.g02-syndus.internal` | `192.168.102.194` | 80 |
+| **Windows Server 2** | `server2.g02-syndus.internal` | `192.168.102.195` | 80 |
+| **Windows Server 3** | `server3.g02-syndus.internal` | `192.168.102.196` | 80 |
+| **Main Web/CMS** | `g02-syndus.internal`           | `192.168.102.201`     | 80   |
+| **Web (WWW)**    | `www.g02-syndus.internal`       | `192.168.102.201`     | 80   |
+| **Nextcloud**    | `nextcloud.g02-syndus.internal` | `192.168.102.202`     | 80   |
 
 ### Reverse Proxy VM
 
-- Hostname: `reverse-proxy`
-- IP: `192.168.102.210`
-- OS: `AlmaLinux 10`
-- Publicly exposed services: `80/tcp`, `443/tcp`
+```yml
+- name: reverse-proxy
+  box: bento/almalinux-10
+  ip: 192.168.102.210
+  netmask: 255.255.255.248
+  intnet: vlan11
+```
 
 ---
 
@@ -75,6 +81,7 @@ The reverse proxy provisioning script:
 6. Installs and enables a `systemd` service for NGINX
 
 Reference:
+
 - [`src/vagrant/provisioning/reverse-proxy.sh`](../../src/vagrant/provisioning/reverse-proxy.sh)
 
 ---
@@ -98,10 +105,12 @@ Current expected behavior:
 1. Port `80` receives HTTP and redirects to HTTPS
 2. Port `443` terminates TLS
 3. Requests are routed by Host header:
-  - `g02-syndus.internal` and `www.g02-syndus.internal` -> `192.168.102.194:80`
-  - `nextcloud.g02-syndus.internal` -> `192.168.102.197:80`
+
+- `g02-syndus.internal` and `www.g02-syndus.internal` -> `192.168.102.201:80`
+- `nextcloud.g02-syndus.internal` -> `192.168.102.202:80`
 
 Config source:
+
 - [`src/vagrant/provisioning/files/reverse-proxy/nginx.conf`](../../src/vagrant/provisioning/files/reverse-proxy/nginx.conf)
 
 ---

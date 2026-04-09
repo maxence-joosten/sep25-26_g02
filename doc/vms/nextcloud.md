@@ -17,9 +17,9 @@ The Nextcloud server acts as a backend application node. It does **not** handle 
 | Property          | Value                              |
 | ----------------- | ---------------------------------- |
 | **Internal FQDN** | `nextcloud.l01-thematrix.internal` |
-| **Internal IP**   | `192.168.102.197`                  |
+| **Internal IP**   | `192.168.102.202`                  |
 | **Primary Proxy** | `192.168.102.210`                  |
-| **LDAP/AD Host**  | `192.168.102.196`                  |
+| **LDAP/AD Host**  | `192.168.102.194`                  |
 
 ### PHP Configuration (`99-nextcloud.ini`)
 
@@ -57,8 +57,9 @@ The script applies specific security contexts to allow Apache to write to the da
 ```yml
 - name: nextcloud
   box: bento/almalinux-10
-  ip: 192.168.102.197
+  ip: 192.168.102.202
   netmask: 255.255.255.240
+  intnet: vlan33
 ```
 
 ### LDAP / Active Directory Integration

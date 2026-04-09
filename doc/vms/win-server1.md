@@ -1,6 +1,7 @@
 # Windows Documentation: Windows Server 1
 
 ## 1. Role & Function
+
 Server1 functions as the **Domain Controller (DC)** for the organization's internal Windows infrastructure.
 
 Its primary responsibility is to provide **centralized authentication**, **authorization**, and **directory services** through **Active Directory Domain Services (AD DS)**.
@@ -18,7 +19,7 @@ Handles internal domain name resolution for all machines within the g02-syndus.i
 - **User Home Directories**:
 Provides a centralized storage location for user files through network shares.
 
-- **Group Policy Management**: 
+- **Group Policy Management**:
 Enforces login restrictions and system configuration across domain devices.
 
 This server is deployed using Windows Server 2022 and **does not include a graphical interface**. All configuration and maintenance tasks are performed via PowerShell or remote management tools (RSAT).
@@ -28,17 +29,19 @@ This server is deployed using Windows Server 2022 and **does not include a graph
 ## 2. Infrastructure Overview
 
 ### Network Configuration
+
 | Property     | Value                           |
 | :----------- | :------------------------------ |
 | **Hostname** | `server1`                       |
 | **FQDN**     | `server1.g02-syndus.internal`   |
-| **IP**       | `192.168.102.196`               |
-| **DNS**      | `127.0.0.1` / `192.168.102.196` |
+| **IP**       | `192.168.102.194`               |
+| **DNS**      | `127.0.0.1` / `192.168.102.194` |
 | **Gateway**  | `192.168.102.129`               |
 
 The Domain controller always maintains a **static IP address**, as other domain machines rely on it for DNS authentication services.
 
 ### Active Directory Domain
+
 The Active Directory domain used for this environment is:
 
 `g02-syndus.internal`
@@ -46,6 +49,7 @@ The Active Directory domain used for this environment is:
 The domain structure organizes users into **Organizational Units (OUs)** according to their department.
 
 ### AD Structure
+
 ```text
 g02-syndus.internal
 ├── Domain Admins
@@ -72,6 +76,7 @@ g02-syndus.internal
 This structure allows admins to apply Group Policies and permissions at the department level.
 
 ### DNS Configuration
+
 The Domain Controller also functions as the internal DNS server.
 
 It manages DNS records required for domain functionality, including:
@@ -82,8 +87,8 @@ It manages DNS records required for domain functionality, including:
 | **PTR Records**   | Reverse DNS lookup             |
 | **CNAME Records** | Hostname aliases               |
 
-
 ### Shared Folder Structure
+
 The server provides **home directories** for domain users.
 
 ```text
@@ -117,11 +122,13 @@ Users only have access to their own folder, while Domain Admins retain full acce
 ## 3. Deployment & Setup
 
 ### Requirements
+
 - Clone of the project's Github Repository
 - Windows Server 2022 ISO image (available via Academic Software)
 - VirtualBox
 
 ### Setup Guide
+
 - Run src/windows/server1/server1-0.ps1 to create the server1 VM
   - Before running check that the network settings in VirtualBox are appropriate for use case (Bridged for use on school hardware)
   - Fill in the folder location of the github repo, containing the rest of the required scripts (this will be used as shared folder).
@@ -139,7 +146,9 @@ Users only have access to their own folder, while Domain Admins retain full acce
 ## 4. Configuration Details
 
 ### Active Directory Services
+
 Active Directory is used to manage:
+
 - Users
 - Groups
 - Organizational Units
@@ -149,6 +158,7 @@ Active Directory is used to manage:
 All authentication requests from domain devices are processed by this server.
 
 ### DNS Server
+
 The DNS service is responsible for resolving all domain names within the internal netework.
 
 Example record lookup:
@@ -157,9 +167,11 @@ Example record lookup:
 DNS records for domain services are automatically generated during Domain Controller promotion.
 
 ### Group Policy
+
 Group Policies are used to control access and behavior of domain machines.
 
 Examples include:
+
 - Restricting certain users from logging into specific workstations
 - Applying security policies
 - Configuring domain-wide settings
@@ -222,11 +234,13 @@ Lists all SMB shares on the server.
 Displays detailed network configuration
 
 ### Troubleshooting
+
 Note: These are all also able to be done via RSAT tools on the client
 
 **Domain Login Issues**
 
 If users cannot log in:
+
 1. Verify DNS configuration on the client.
 2. Ensure the Domain Controller is reachable.
 3. Confirm the user exists in Active Directory.

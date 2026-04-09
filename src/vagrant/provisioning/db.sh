@@ -27,6 +27,8 @@ export PROVISIONING_SCRIPTS PROVISIONING_FILES
 DB_ROOT_PASSWORD="root_secure_password"
 DB_WP_PASSWORD="password"
 
+WEBSERVER_IP="192.168.102.201"
+
 #------------------------------------------------------------------------------
 # "Imports"
 #------------------------------------------------------------------------------
@@ -52,21 +54,21 @@ sudo systemctl enable --now mariadb
 
 # Configuring firewall
 log "Configuring firewall..."
-sudo firewall-cmd --add-rich-rule='rule family="ipv4" source address="192.168.102.194" port protocol="tcp" port="3306" accept' --permanent
+sudo firewall-cmd --add-rich-rule="rule family='ipv4' source address='${WEBSERVER_IP}' port protocol='tcp' port='3306' accept" --permanent
 sudo firewall-cmd --reload
 
 # Configuring MariaDB and creating WordPress DB
 log "Configuring MariaDB..."
 sudo mariadb -u root <<EOF
-ALTER USER 'root'@'localhost' IDENTIFIED BY '$DB_ROOT_PASSWORD';
+ALTER USER 'root'@'localhost' IDENTIFIED BY '${DB_ROOT_PASSWORD}';
 DELETE FROM mysql.user WHERE User='';
 DELETE FROM mysql.user WHERE User='root' AND Host NOT IN ('localhost', '127.0.0.1', '::1');
 DROP DATABASE IF EXISTS test;
 DELETE FROM mysql.db WHERE Db='test' OR Db='test\\_%';
 
 CREATE DATABASE IF NOT EXISTS wordpress_db;
-CREATE USER IF NOT EXISTS 'wp_user'@'192.168.102.194' IDENTIFIED BY '${DB_WP_PASSWORD}';
-GRANT ALL PRIVILEGES ON wordpress_db.* TO 'wp_user'@'192.168.102.194';
+CREATE USER IF NOT EXISTS 'wp_user'@'${WEBSERVER_IP}' IDENTIFIED BY '${DB_WP_PASSWORD}';
+GRANT ALL PRIVILEGES ON wordpress_db.* TO 'wp_user'@'${WEBSERVER_IP}';
 
 FLUSH PRIVILEGES;
 EOF

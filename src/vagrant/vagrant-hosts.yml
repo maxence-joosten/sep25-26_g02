@@ -35,32 +35,38 @@
 # [1] http://docs.vagrantup.com/v2/synced-folders/basic_usage.html
 #
 ---
+# VLAN 33
+- name: db # load-balancer
+  box: bento/almalinux-10
+  ip: 192.168.102.197
+  netmask: 255.255.255.240
+  intnet: vlan33
+
+# - name: db-node1
+# ...
+
 - name: web
   box: bento/almalinux-10
-  ip: 192.168.102.194
+  ip: 192.168.102.201
   netmask: 255.255.255.240
   intnet: vlan33
 
-- name: db
+- name: nextcloud
   box: bento/almalinux-10
-  ip: 192.168.102.195
+  ip: 192.168.102.202
   netmask: 255.255.255.240
   intnet: vlan33
 
+# VLAN 1
 - name: tftp
   box: bento/almalinux-10
-  ip: 192.168.102.219
+  ip: 192.168.102.220
   netmask: 255.255.255.248
   intnet: vlan1
 
+# VLAN 11
 - name: reverse-proxy
   box: bento/almalinux-10
   ip: 192.168.102.210
   netmask: 255.255.255.248
   intnet: vlan11
-
-- name: nextcloud
-  box: bento/almalinux-10
-  ip: 192.168.102.197
-  netmask: 255.255.255.240
-  intnet: vlan33

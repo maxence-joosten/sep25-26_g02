@@ -51,7 +51,7 @@ Test procedure:
 Expected result:
 
 - The configuration file exists at the target path with root ownership and read permissions.
-- The config contains redirect `80 -> 443`, TLS settings, and `proxy_pass` to `192.168.102.194` and `192.168.102.197`.
+- The config contains redirect `80 -> 443`, TLS settings, and `proxy_pass` to `192.168.102.201` and `192.168.102.202`.
 - `nginx -t` reports a valid configuration.
 
 ## Test: SSL certificate is created in the expected directory
@@ -147,8 +147,8 @@ Test procedure:
 Expected result:
 
 - All requests return a valid HTTP response (no `502`/`503`).
-- `g02-syndus.internal` and `www.g02-syndus.internal` are proxied to backend `192.168.102.194`.
-- `nextcloud.g02-syndus.internal` is proxied to backend `192.168.102.197`.
+- `g02-syndus.internal` and `www.g02-syndus.internal` are proxied to backend `192.168.102.201`.
+- `nextcloud.g02-syndus.internal` is proxied to backend `192.168.102.202`.
 
 ## Test: Provisioning is idempotent (repeatable without regression)
 
@@ -162,4 +162,3 @@ Expected result:
 - Repeated provisioning causes no errors and does not create a broken configuration.
 - Nginx configuration remains valid.
 - SSL files, firewall settings, and SELinux settings remain consistent.
-
