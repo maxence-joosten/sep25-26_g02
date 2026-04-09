@@ -1,4 +1,4 @@
-# .../src/Windows/server1/server1-2.ps1
+# .../src/Windows/server3/server3-2.ps1
 # Config DNS, AD
 
 # Variables
@@ -12,6 +12,8 @@ $pathUsers = "Z:\src\windows\server3\users.csv"
 # DNS
 Write-Output "Creating Forward lookup zone"
 Add-DnsServerPrimaryZone -Name $DOMAIN -ZoneFile "$DOMAIN.DNS" -DynamicUpdate None
+
+Add-DnsServerConditionalForwarderZone -Name "g02-syndus.internal" -MasterServers 192.168.102.196
 
 Write-Output "Creating Reverse lookup zone"
 Add-DnsServerPrimaryZone -NetworkId $RANGE/25 -ZoneFile "$REVERSE.DNS" -DynamicUpdate None
@@ -112,3 +114,4 @@ Import-Csv -Path $pathUsers -Delimiter ";" | ForEach-Object {
      
     makeDirectory $userName
 }
+

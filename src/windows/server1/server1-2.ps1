@@ -13,6 +13,8 @@ $pathUsers = "Z:\src\windows\server1\users.csv"
 Write-Output "Creating Forward lookup zone"
 Add-DnsServerPrimaryZone -Name $DOMAIN -ZoneFile "$DOMAIN.DNS" -DynamicUpdate None
 
+Add-DnsServerConditionalForwarderZone -Name "g02-nexus.internal" -MasterServers 192.168.102.199
+
 Write-Output "Creating Reverse lookup zone"
 Add-DnsServerPrimaryZone -NetworkId $RANGE/25 -ZoneFile "$REVERSE.DNS" -DynamicUpdate None
 
@@ -119,3 +121,12 @@ Import-Csv -Path $pathUsers -Delimiter ";" | ForEach-Object {
      
     makeDirectory $userName
 }
+
+New-ADTrust `
+    -Name "g02-syndus.internal" `
+    -SourceForest "g02-syndus.internal" `
+    -TargetForest "g02-nexus.internal" `
+    -TrustType External `
+    -Direction Bidirectional `
+    -Authentication OneWay:Outbound `
+    -Credential (Get-Credential)

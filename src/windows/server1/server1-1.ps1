@@ -11,7 +11,7 @@ $PASS = "Password@123"
 
 # Static IP
 Write-Host "Configuring IP"
-netsh interface ip set address name=$IFNAME static $IP 255.255.255.254 $GW
+netsh interface ip set address name=$IFNAME static $IP 255.255.255.240 $GW
 netsh interface ip set dns name=$IFNAME static $IP
 netsh interface ip add dns name=$IFNAME $IP2 index=2
 
