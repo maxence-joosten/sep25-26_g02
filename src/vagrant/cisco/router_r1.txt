@@ -22,7 +22,9 @@ interface g0/0/1
 ! VLAN 33 - Servers
 interface g0/0/1.33
  encapsulation dot1Q 33
- ip address 192.168.102.193 255.255.255.240
+
+ ip address 192.168.102.194 255.255.255.240
+
  ip nat inside
  standby 33 ip 192.168.102.193
  standby 33 priority 110
@@ -31,7 +33,9 @@ interface g0/0/1.33
 ! VLAN 1 - Management
 interface g0/0/1.1
  encapsulation dot1Q 1 native
- ip address 192.168.102.217 255.255.255.248
+
+ ip address 192.168.102.218 255.255.255.248
+
  ip nat inside
  standby 1 ip 192.168.102.217
  standby 1 priority 110
@@ -40,7 +44,9 @@ interface g0/0/1.1
 ! VLAN 11 - DMZ
 interface g0/0/1.11
  encapsulation dot1Q 11
- ip address 192.168.102.209 255.255.255.248
+
+ ip address 192.168.102.210 255.255.255.248
+
  ip nat inside
  standby 11 ip 192.168.102.209
  standby 11 priority 110
@@ -50,7 +56,9 @@ interface g0/0/1.11
 ! VLAN 22 - Employees
 interface g0/0/1.22
  encapsulation dot1Q 22
- ip address 192.168.102.129 255.255.255.192
+
+ ip address 192.168.102.130 255.255.255.192
+ 
  ip nat inside
  standby 22 ip 192.168.102.129
  standby 22 priority 110
@@ -89,22 +97,27 @@ interface g0/0/1.1
 
 ! Beveiliging VLAN 1 (alleen TFTP .220)
 
+! ACL MGMT
 ip access-list extended MGMT_ONLY
- permit ip host 192.168.102.220 host 192.168.102.217
+ permit ip host 192.168.102.221 host 192.168.102.217
+ permit ip host 192.168.102.217 host 192.168.102.221
  deny ip any any
 
+! ACL DMZ → SERVERS
 ip access-list extended DMZ_TO_SERVERS
- permit tcp host 192.168.102.210 host 192.168.102.197 eq 80
- permit tcp host 192.168.102.210 host 192.168.102.201 eq 3306
+ permit tcp host 192.168.102.212 host 192.168.102.197 eq 80
+ permit tcp host 192.168.102.212 host 192.168.102.198 eq 3306
  deny ip any any
 
- ip access-list extended INTERNET_IN
- permit tcp any host 192.168.102.210 eq 443
+! ACL INTERNET
+ip access-list extended INTERNET_IN
+ permit tcp any host 192.168.102.212 eq 443
  deny ip any 192.168.102.192 0.0.0.15
  deny ip any 192.168.102.128 0.0.0.63
- deny ip any 192.168.102.217 0.0.0.7
- permit ip any any
+ deny ip any 192.168.102.216 0.0.0.7
+ deny ip any any
 
+! ACL EMPLOYEES
 ip access-list extended EMPLOYEES_OUT
  permit icmp 192.168.102.128 0.0.0.63 any echo
  permit icmp any 192.168.102.128 0.0.0.63 echo-reply
