@@ -36,14 +36,29 @@
 #
 ---
 # VLAN 33
-- name: db # load-balancer
+- name: db-lb
   box: bento/almalinux-10
   ip: 192.168.102.197
   netmask: 255.255.255.240
   intnet: vlan33
 
-# - name: db-node1
-# ...
+- name: db1
+  box: bento/almalinux-10
+  ip: 192.168.102.198
+  netmask: 255.255.255.240
+  intnet: vlan33
+
+- name: db2
+  box: bento/almalinux-10
+  ip: 192.168.102.199
+  netmask: 255.255.255.240
+  intnet: vlan33
+
+- name: db3
+  box: bento/almalinux-10
+  ip: 192.168.102.200
+  netmask: 255.255.255.240
+  intnet: vlan33
 
 - name: web
   box: bento/almalinux-10
