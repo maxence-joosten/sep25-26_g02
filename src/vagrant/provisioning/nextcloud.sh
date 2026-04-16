@@ -40,14 +40,20 @@ NEXTCLOUD_APACHE_CONFIG_DESTINATION="/etc/httpd/conf.d/nextcloud.conf"
 NEXTCLOUD_PHP_CONFIG_ORIGIN="/vagrant/provisioning/files/nextcloud/99-nextcloud.ini"
 NEXTCLOUD_PHP_CONFIG_DESTINATION="/etc/php.d/99-nextcloud.ini"
 
-CONFIGURE_LDAP=false
-LDAP_HOST="192.168.102.194"
+CONFIGURE_LDAP="${CONFIGURE_LDAP:-true}"
 LDAP_PORT="389"
-LDAP_BASE_DN="DC=g02-syndus,DC=internal"
-LDAP_BIND_DN="CN=Administrator,CN=Users,DC=g02-syndus,DC=internal"
-LDAP_BIND_PASSWORD="Passw0rd"
 LDAP_LOGIN_FILTER="(&(objectClass=user)(sAMAccountName=%uid))"
 LDAP_USER_FILTER="(&(objectClass=user))"
+
+LDAP_SYNDUS_HOST="192.168.102.194"
+LDAP_SYNDUS_BASE_DN="DC=g02-syndus,DC=internal"
+LDAP_SYNDUS_BIND_DN="CN=nextcloud-bind,OU=Domain-Users,DC=g02-syndus,DC=internal"
+LDAP_SYNDUS_BIND_PASSWORD="NextcloudBind@123"
+
+LDAP_NEXUS_HOST="192.168.102.196"
+LDAP_NEXUS_BASE_DN="DC=g02-nexus,DC=internal"
+LDAP_NEXUS_BIND_DN="CN=nextcloud-bind,OU=Domain-Users,DC=g02-nexus,DC=internal"
+LDAP_NEXUS_BIND_PASSWORD="NextcloudBind@123"
 
 #------------------------------------------------------------------------------
 # "Imports"
@@ -66,28 +72,54 @@ occ() {
 }
 
 configure_ldap() {
-        if [ "$(occ config:app:get user_ldap provisioning_ldap_done 2>/dev/null || true)" = "1" ]; then
+        if [ "$(occ config:app:get user_ldap provisioning_ldap_done_syndus 2>/dev/null || true)" = "1" ] && \
+           [ "$(occ config:app:get user_ldap provisioning_ldap_done_nexus 2>/dev/null || true)" = "1" ]; then
                 log "LDAP already configured, skipping"
                 return 0
         fi
 
         log "Configuring Active Directory login (LDAP)"
 
+        configure_ldap_backend "syndus" \
+                "$LDAP_SYNDUS_HOST" \
+                "$LDAP_SYNDUS_BASE_DN" \
+                "$LDAP_SYNDUS_BIND_DN" \
+                "$LDAP_SYNDUS_BIND_PASSWORD"
+
+        configure_ldap_backend "nexus" \
+                "$LDAP_NEXUS_HOST" \
+                "$LDAP_NEXUS_BASE_DN" \
+                "$LDAP_NEXUS_BIND_DN" \
+                "$LDAP_NEXUS_BIND_PASSWORD"
+}
+
+configure_ldap_backend() {
+        local backend_name="$1"
+        local ldap_host="$2"
+        local ldap_base_dn="$3"
+        local ldap_bind_dn="$4"
+        local ldap_bind_password="$5"
+
+        if [ "$(occ config:app:get user_ldap "provisioning_ldap_done_${backend_name}" 2>/dev/null || true)" = "1" ]; then
+                log "LDAP backend ${backend_name} already configured, skipping"
+                return 0
+        fi
+
         occ app:enable user_ldap
 
         local config_id
         config_id="$(occ ldap:create-empty-config | grep -Eo 's[0-9]+' | head -n 1 || true)"
         if [ -z "$config_id" ]; then
-                log "No LDAP config ID returned by occ, skipping LDAP configuration"
-                return 0
+                log "No LDAP config ID returned by occ for ${backend_name}"
+                return 1
         fi
 
-        occ ldap:set-config "$config_id" ldapHost "$LDAP_HOST"
+        occ ldap:set-config "$config_id" ldapHost "$ldap_host"
         occ ldap:set-config "$config_id" ldapPort "$LDAP_PORT"
-        occ ldap:set-config "$config_id" ldapBase "$LDAP_BASE_DN"
-        occ ldap:set-config "$config_id" ldapBaseUsers "$LDAP_BASE_DN"
-        occ ldap:set-config "$config_id" ldapAgentName "$LDAP_BIND_DN"
-        occ ldap:set-config "$config_id" ldapAgentPassword "$LDAP_BIND_PASSWORD"
+        occ ldap:set-config "$config_id" ldapBase "$ldap_base_dn"
+        occ ldap:set-config "$config_id" ldapBaseUsers "$ldap_base_dn"
+        occ ldap:set-config "$config_id" ldapAgentName "$ldap_bind_dn"
+        occ ldap:set-config "$config_id" ldapAgentPassword "$ldap_bind_password"
         occ ldap:set-config "$config_id" ldapLoginFilter "$LDAP_LOGIN_FILTER"
         occ ldap:set-config "$config_id" ldapUserFilter "$LDAP_USER_FILTER"
         occ ldap:set-config "$config_id" ldapUserFilterMode 0
@@ -95,8 +127,7 @@ configure_ldap() {
         occ ldap:set-config "$config_id" ldapExpertUsernameAttr sAMAccountName
         occ ldap:set-config "$config_id" ldapExpertUUIDUserAttr objectGUID
         occ ldap:set-config "$config_id" ldapExpertUUIDGroupAttr objectGUID
-        occ ldap:set-config "$config_id" turnOffCertCheck 1
-        occ config:app:set user_ldap provisioning_ldap_done --value="1"
+        occ config:app:set user_ldap "provisioning_ldap_done_${backend_name}" --value="1"
 }
 
 #------------------------------------------------------------------------------

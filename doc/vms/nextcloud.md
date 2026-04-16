@@ -16,10 +16,10 @@ The Nextcloud server acts as a backend application node. It does **not** handle 
 
 | Property          | Value                              |
 | ----------------- | ---------------------------------- |
-| **Internal FQDN** | `nextcloud.l01-thematrix.internal` |
+| **Internal FQDN** | `nextcloud.g02-syndus.internal`    |
 | **Internal IP**   | `192.168.102.202`                  |
 | **Primary Proxy** | `192.168.102.210`                  |
-| **LDAP/AD Host**  | `192.168.102.194`                  |
+| **LDAP/AD Hosts** | `192.168.102.194`, `192.168.102.196` |
 
 ### PHP Configuration (`99-nextcloud.ini`)
 
@@ -64,12 +64,17 @@ The script applies specific security contexts to allow Apache to write to the da
 
 ### LDAP / Active Directory Integration
 
-The server is automatically joined to the `l01-thematrix.internal` domain via the `user_ldap` app.
+The server is configured with two LDAP backends via the `user_ldap` app:
 
-- **Base DN:** `DC=l01-thematrix,DC=internal`
-- **Bind User:** `CN=Administrator,CN=Users...`
+- `g02-syndus.internal` on `192.168.102.194`
+- `g02-nexus.internal` on `192.168.102.196`
+
+- **Base DN:** `DC=g02-syndus,DC=internal` and `DC=g02-nexus,DC=internal`
+- **Bind User:** dedicated `nextcloud-bind` accounts in each forest
 - **Login Filter:** Users are matched via their `sAMAccountName`.
 - **UUID Attribute:** `objectGUID` is used to ensure persistent user IDs even if usernames change.
+
+Users are created in Nextcloud on first successful login rather than being pre-created as local Nextcloud accounts.
 
 ---
 
@@ -96,5 +101,5 @@ sudo -u apache php /var/www/nextcloud/occ <command>
 ### Troubleshooting
 
 - **Permission Denied:** Check SELinux status with `ls -Z /var/www/nextcloud`.
-- **LDAP Login Failure:** Verify connectivity to `.196` on port `389` using `curl -v 192.168.102.196:389`.
+- **LDAP Login Failure:** Verify connectivity to both AD hosts on port `389` using `nc -vz 192.168.102.194 389` and `nc -vz 192.168.102.196 389`.
 - **Proxy Errors:** If the UI shows "Untrusted Domain," ensure the `trusted_proxies` IP matches the current Reverse Proxy IP.

@@ -8,6 +8,8 @@ $DOMAIN = "g02-syndus.internal"
 
 $pathOUs = "Z:\src\windows\server1\ous.csv"
 $pathUsers = "Z:\src\windows\server1\users.csv"
+$NEXTCLOUD_BIND_USERNAME = "nextcloud-bind"
+$NEXTCLOUD_BIND_PASSWORD = "NextcloudBind@123"
 
 # DNS
 Write-Output "Creating Forward lookup zone"
@@ -40,6 +42,18 @@ Import-Csv -Path $pathOUs -Delimiter ";" | ForEach-Object {
     $nameOU = $_.Name
 
     New-ADOrganizationalUnit -Name $nameOU -Path $path
+}
+
+if (-not (Get-ADUser -Filter "SamAccountName -eq '$NEXTCLOUD_BIND_USERNAME'" -ErrorAction SilentlyContinue)) {
+    New-ADUser -Name "Nextcloud Bind" `
+        -SamAccountName $NEXTCLOUD_BIND_USERNAME `
+        -UserPrincipalName "$NEXTCLOUD_BIND_USERNAME@$DOMAIN" `
+        -Path "OU=Domain-Users,DC=g02-syndus,DC=internal" `
+        -AccountPassword (ConvertTo-SecureString $NEXTCLOUD_BIND_PASSWORD -AsPlainText -Force) `
+        -Enabled $true `
+        -ChangePasswordAtLogon $False `
+        -PasswordNeverExpires $true `
+        -Description "Read-only bind account for Nextcloud LDAP"
 }
 
 # Shared folder creation loop

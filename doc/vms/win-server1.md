@@ -8,6 +8,8 @@ Its primary responsibility is to provide **centralized authentication**, **autho
 
 All Windows systems within the environment authenticate against this server to access network resources.
 
+This forest also provides the LDAP entry point that Nextcloud uses for the `g02-syndus.internal` backend. A dedicated `nextcloud-bind` account is created for read-only directory access, and the trust to `g02-nexus.internal` allows Nextcloud to resolve users from the second forest as well.
+
 The server provides the following core services:
 
 - **Active Directory Domain Services (AD DS)**:
@@ -46,6 +48,8 @@ The Active Directory domain used for this environment is:
 
 `g02-syndus.internal`
 
+The trusted partner forest is `g02-nexus.internal`, managed by Server3.
+
 The domain structure organizes users into **Organizational Units (OUs)** according to their department.
 
 ### AD Structure
@@ -74,6 +78,8 @@ g02-syndus.internal
 ```
 
 This structure allows admins to apply Group Policies and permissions at the department level.
+
+For Nextcloud LDAP, the important detail is that the users remain in AD and are not mirrored manually into Nextcloud. The `user_ldap` app creates the Nextcloud account on first login, using the dedicated bind account to read users from both forests.
 
 ### DNS Configuration
 
@@ -116,6 +122,16 @@ Each user automatically receives a mapped drive:
 `H: -> \\g02-syndus.internal\users$\username`
 
 Users only have access to their own folder, while Domain Admins retain full access.
+
+### Nextcloud LDAP Bind Account
+
+The provisioning script creates a dedicated directory account for Nextcloud:
+
+- Username: `nextcloud-bind`
+- Purpose: read-only LDAP bind access for Nextcloud
+- Scope: the `Domain-Users` OU in `g02-syndus.internal`
+
+The matching account is also created in `g02-nexus.internal` so Nextcloud can authenticate users from both forests.
 
 ---
 
@@ -215,6 +231,10 @@ Lists DNS zones configured on the server.
 
 `Get-ADUser -Filter *`
 
+To verify the Nextcloud bind account exists:
+
+`Get-ADUser nextcloud-bind`
+
 Displays all domain users.
 
 ---
@@ -244,6 +264,7 @@ If users cannot log in:
 1. Verify DNS configuration on the client.
 2. Ensure the Domain Controller is reachable.
 3. Confirm the user exists in Active Directory.
+4. Confirm the `nextcloud-bind` account exists in the correct forest and that Nextcloud can reach port 389.
 
 ---
 
