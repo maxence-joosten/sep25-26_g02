@@ -56,6 +56,10 @@ interface g0/0/1.22
 access-list 1 permit 192.168.102.128 0.0.0.127
 ip nat inside source list 1 interface g0/0/0 overload
 
+! Port forwarding to RP
+ ip nat inside source static tcp 192.168.102.210 80 interface g0/0/0 80
+ ip nat inside source static tcp 192.168.102.210 443 interface g0/0/0 443
+
 ! DEFAULT ROUTE
 ip route 0.0.0.0 0.0.0.0 172.22.255.254
 
@@ -71,7 +75,10 @@ ip access-list extended DMZ_TO_SERVERS
  deny ip any any
 
 ip access-list extended INTERNET_IN
- permit tcp any host 192.168.102.212 eq 443
+ ! NAT from outside
+ permit tcp any host 172.22.200.102 eq 80
+ permit tcp any host 172.22.200.102 eq 443
+ ! from internal
  deny ip any 192.168.102.192 0.0.0.15
  deny ip any 192.168.102.128 0.0.0.63
  deny ip any 192.168.102.216 0.0.0.7
