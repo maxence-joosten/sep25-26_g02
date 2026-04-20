@@ -99,6 +99,7 @@ interface g0/0/1.1
  standby 1 track 1 decrement 20
 
 
+
 ! ACL CONFIGURATIE
 
 ! ---------- MGMT ----------
@@ -143,16 +144,16 @@ deny ip any any
 ! INTERFACE TOEPASSING
 
 interface g0/0/1.1
-ip access-group MGMT_ONLY in
+no ip access-group MGMT_ONLY in
 
 interface g0/0/0
-ip access-group INTERNET_IN in
+no ip access-group INTERNET_IN in
 
 interface g0/0/1.11
-ip access-group DMZ_TO_SERVERS in
+no ip access-group DMZ_TO_SERVERS in
 
 interface g0/0/1.33
-ip access-group EMPLOYEES_OUT in
+no ip access-group EMPLOYEES_OUT in
 
  
 

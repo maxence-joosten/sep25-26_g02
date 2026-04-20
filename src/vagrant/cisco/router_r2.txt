@@ -63,6 +63,14 @@ ip nat inside source list 1 interface g0/0/0 overload
 ! DEFAULT ROUTE
 ip route 0.0.0.0 0.0.0.0 172.22.255.254
 
+! DHCP voor VLAN 22
+
+ip dhcp excluded-address 192.168.102.129 192.168.102.140
+
+ip dhcp pool EMPLOYEES  
+ network 192.168.102.129 255.255.255.192
+ default-router 192.168.102.129
+ dns-server 192.168.102.196
 
 ! ACL CONFIGURATIE
 
@@ -87,7 +95,7 @@ permit tcp any host 172.22.200.102 eq 443
 ! block internal networks
 deny ip any 192.168.102.192 0.0.0.31
 deny ip any 192.168.102.128 0.0.0.63
-deny ip any 192.168.102.232 0.0.0.7
+deny ip any 192.168.102.232 0.0<.0.7
 deny ip any 192.168.102.224 0.0.0.7
 
 deny ip any any
