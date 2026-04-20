@@ -5,7 +5,7 @@
 $REVERSE = "102.168.192.in-addr.arpa"
 $RANGE = "192.168.102.128"
 $DOMAIN = "g02-nexus.internal"
-$MASTER_SERVER = "192.168.102.194"
+$MASTER_SERVER = "192.168.102.196"
 
 $pathOUs = "Z:\src\windows\server3\ous.csv"
 $pathUsers = "Z:\src\windows\server3\users.csv"
@@ -25,7 +25,7 @@ Write-Output "Creating A records"
 Add-DnsServerResourceRecordA -Name "server3" -ZoneName $DOMAIN -IPv4Address "192.168.102.210"
 
 Write-Output "Creating ptr records"
-Add-DnsServerResourceRecordPtr -Name "196" -ZoneName $REVERSE -PtrDomainName "server3.$DOMAIN"
+Add-DnsServerResourceRecordPtr -Name "198" -ZoneName $REVERSE -PtrDomainName "server3.$DOMAIN"
 
 # AD
 Write-Output "Creating OUs"

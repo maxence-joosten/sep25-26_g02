@@ -4,14 +4,14 @@
 # Variables
 $IFNAME = "Ethernet"
 $GW = "192.168.102.193"
-$IP = "192.168.102.194"
-$IP2 = "192.168.102.195"
+$IP = "192.168.102.196"
+$IP2 = "192.168.102.197"
 $DOMAIN = "g02-syndus.internal"
 $PASS = "Password@123"
 
 # Static IP
 Write-Host "Configuring IP"
-netsh interface ip set address name=$IFNAME static $IP 255.255.255.240 $GW
+netsh interface ip set address name=$IFNAME static $IP 255.255.255.224 $GW
 netsh interface ip set dns name=$IFNAME static $IP
 netsh interface ip add dns name=$IFNAME $IP2 index=2
 

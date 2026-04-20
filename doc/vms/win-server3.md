@@ -26,9 +26,9 @@ This simulates a multi-domain enterprise environment.
 | --------------------- | :--------------------------- | :------------------ |
 | Hostname              | `server3`                    | Secondary forest DC |
 | FQDN                  | `server3.g02-nexus.internal` | Internal DNS        |
-| IP Address            | 192.168.102.210              | Static              |
-| Primary DNS           | 192.168.102.210              | Local DNS           |
-| Conditional Forwarder | 192.168.102.194              | For syndus domain   |
+| IP Address            | 192.168.102.198              | Static              |
+| Primary DNS           | 192.168.102.198              | Local DNS           |
+| Conditional Forwarder | 192.168.102.196              | For syndus domain   |
 
 ---
 

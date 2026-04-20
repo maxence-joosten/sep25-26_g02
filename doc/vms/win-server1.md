@@ -32,13 +32,13 @@ This server is deployed using Windows Server 2022 and **does not include a graph
 
 ### Network Configuration
 
-| Property     | Value                           |
-| :----------- | :------------------------------ |
-| **Hostname** | `server1`                       |
-| **FQDN**     | `server1.g02-syndus.internal`   |
-| **IP**       | `192.168.102.194`               |
-| **DNS**      | `127.0.0.1` / `192.168.102.194` |
-| **Gateway**  | `192.168.102.129`               |
+| Property     | Value                                 |
+| :----------- | :------------------------------------ |
+| **Hostname** | `server1`                             |
+| **FQDN**     | `server1.g02-syndus.internal`         |
+| **IP**       | `192.168.102.196`                     |
+| **DNS**      | `192.168.102.196` , `192.168.102.197` |
+| **Gateway**  | `192.168.102.193`                     |
 
 The Domain controller always maintains a **static IP address**, as other domain machines rely on it for DNS authentication services.
 

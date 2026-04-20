@@ -35,8 +35,8 @@ Server2 is deployed as a **replica Domain Controller**, not as a separate indepe
 | ---------- | :---------------------------- | :-------------------------- |
 | Hostname   | `server2`                     | Secondary Domain Controller |
 | FQDN       | `server2.g02-syndus.internal` | Internal DNS                |
-| IP Address | 192.168.102.195               | Static                      |
-| Primary DC | 192.168.102.194               | Server1                     |
+| IP Address | 192.168.102.197               | Static                      |
+| Primary DC | 192.168.102.196               | Server1                     |
 | Gateway    | 192.168.102.193               | VLAN router                 |
 
 Server2 uses both Domain Controllers as DNS servers to ensure continuous name resolution.

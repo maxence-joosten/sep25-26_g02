@@ -27,11 +27,11 @@ The services managed through this client are documented in the **server document
 
 ### Network Configuration
 
-| Property        | Value                    | Note                                                                           |
-| :-------------- | :----------------------- | :----------------------------------------------------------------------------- |
-| **IP**          | 192.168.102.142          | Configured via DHCP, but the listed IP is preferred                            |
-| **DNS servers** | 192.168.102.196, 8.8.8.8 | server1 is set as DNS server, 8.8.8.8 will later be replaced with server2's IP |
-| **Gateway**     | 192.168.102.129          | Router for VLAN 22                                                             |
+| Property        | Value                            | Note                                                                           |
+| :-------------- | :------------------------------- | :----------------------------------------------------------------------------- |
+| **IP**          | 192.168.102.132                  | Configured via DHCP, but the listed IP is preferred                            |
+| **DNS servers** | 192.168.102.196, 192.168.102.197 | server1 is set as DNS server, 8.8.8.8 will later be replaced with server2's IP |
+| **Gateway**     | 192.168.102.129                  | Router for VLAN 22                                                             |
 
 The primary DNS server (`192.168.102.196) is the **Domain Controller**, which resolves all internal domain queries.
 

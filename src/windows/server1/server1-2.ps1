@@ -15,7 +15,7 @@ $NEXTCLOUD_BIND_PASSWORD = "NextcloudBind@123"
 Write-Output "Creating Forward lookup zone"
 Add-DnsServerPrimaryZone -Name $DOMAIN -ZoneFile "$DOMAIN.DNS" -DynamicUpdate None
 
-Add-DnsServerConditionalForwarderZone -Name "g02-nexus.internal" -MasterServers 192.168.102.199
+Add-DnsServerConditionalForwarderZone -Name "g02-nexus.internal" -MasterServers 192.168.102.198
 
 Write-Output "Creating Reverse lookup zone"
 Add-DnsServerPrimaryZone -NetworkId $RANGE/25 -ZoneFile "$REVERSE.DNS" -DynamicUpdate None
@@ -27,8 +27,8 @@ Add-DnsServerResourceRecordA -Name "web" -ZoneName $DOMAIN -IPv4Address "192.168
 
 Write-Output "Creating ptr records"
 Add-DnsServerResourceRecordPtr -Name "196" -ZoneName $REVERSE -PtrDomainName "server1.$DOMAIN"
-Add-DnsServerResourceRecordPtr -Name "195" -ZoneName $REVERSE -PtrDomainName "db.$DOMAIN"
-Add-DnsServerResourceRecordPtr -Name "194" -ZoneName $REVERSE -PtrDomainName "web.$DOMAIN"
+Add-DnsServerResourceRecordPtr -Name "199" -ZoneName $REVERSE -PtrDomainName "db.$DOMAIN"
+Add-DnsServerResourceRecordPtr -Name "203" -ZoneName $REVERSE -PtrDomainName "web.$DOMAIN"
 
 Write-Output "Creating CNAME records"
 Add-DnsServerResourceRecordCName -Name "www" -ZoneName $DOMAIN  -HostNameAlias "web.$DOMAIN" -ErrorAction SilentlyContinue
