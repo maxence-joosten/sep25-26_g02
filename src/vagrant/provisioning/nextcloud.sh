@@ -25,8 +25,8 @@ readonly PROVISIONING_FILES="${PROVISIONING_SCRIPTS}/files/${HOSTNAME}"
 export PROVISIONING_SCRIPTS PROVISIONING_FILES
 
 NEXTCLOUD_DOMAIN="nextcloud.g02-syndus.internal"
-NEXTCLOUD_IP="192.168.102.202"
-REVERSE_PROXY_IP="192.168.102.210"
+NEXTCLOUD_IP="192.168.102.204"
+REVERSE_PROXY_IP="192.168.102.236"
 INSTALL_DIR="/var/www/nextcloud"
 NEXTCLOUD_ARCHIVE_URL="https://download.nextcloud.com/server/releases/latest.tar.bz2"
 
@@ -45,12 +45,12 @@ LDAP_PORT="389"
 LDAP_LOGIN_FILTER="(&(objectClass=user)(sAMAccountName=%uid))"
 LDAP_USER_FILTER="(&(objectClass=user))"
 
-LDAP_SYNDUS_HOST="192.168.102.194"
+LDAP_SYNDUS_HOST="192.168.102.196"
 LDAP_SYNDUS_BASE_DN="DC=g02-syndus,DC=internal"
 LDAP_SYNDUS_BIND_DN="CN=nextcloud-bind,OU=Domain-Users,DC=g02-syndus,DC=internal"
 LDAP_SYNDUS_BIND_PASSWORD="NextcloudBind@123"
 
-LDAP_NEXUS_HOST="192.168.102.196"
+LDAP_NEXUS_HOST="192.168.102.198"
 LDAP_NEXUS_BASE_DN="DC=g02-nexus,DC=internal"
 LDAP_NEXUS_BIND_DN="CN=nextcloud-bind,OU=Domain-Users,DC=g02-nexus,DC=internal"
 LDAP_NEXUS_BIND_PASSWORD="NextcloudBind@123"

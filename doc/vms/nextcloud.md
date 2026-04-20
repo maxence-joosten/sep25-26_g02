@@ -6,7 +6,7 @@ The Nextcloud server acts as a backend application node. It does **not** handle 
 
 - **Application Stack:** Apache (httpd) + PHP 8.x + SQLite (Default/Testing).
 - **Authentication:** Integrated with Active Directory (LDAP) for centralized user management.
-- **Trust Logic:** Configured to recognize the Reverse Proxy (`192.168.102.210`) as a trusted source to prevent "Access through untrusted domain" errors.
+- **Trust Logic:** Configured to recognize the Reverse Proxy (`192.168.102.236`) as a trusted source to prevent "Access through untrusted domain" errors.
 
 ---
 
@@ -14,12 +14,12 @@ The Nextcloud server acts as a backend application node. It does **not** handle 
 
 ### Network Identity
 
-| Property          | Value                              |
-| ----------------- | ---------------------------------- |
-| **Internal FQDN** | `nextcloud.g02-syndus.internal`    |
-| **Internal IP**   | `192.168.102.202`                  |
-| **Primary Proxy** | `192.168.102.210`                  |
-| **LDAP/AD Hosts** | `192.168.102.194`, `192.168.102.196` |
+| Property          | Value                                |
+| ----------------- | ------------------------------------ |
+| **Internal FQDN** | `nextcloud.g02-syndus.internal`      |
+| **Internal IP**   | `192.168.102.204`                    |
+| **Primary Proxy** | `192.168.102.236`                    |
+| **LDAP/AD Hosts** | `192.168.102.196`, `192.168.102.198` |
 
 ### PHP Configuration (`99-nextcloud.ini`)
 
@@ -57,8 +57,8 @@ The script applies specific security contexts to allow Apache to write to the da
 ```yml
 - name: nextcloud
   box: bento/almalinux-10
-  ip: 192.168.102.202
-  netmask: 255.255.255.240
+  ip: 192.168.102.204
+  netmask: 255.255.255.224
   intnet: vlan33
 ```
 
@@ -66,8 +66,8 @@ The script applies specific security contexts to allow Apache to write to the da
 
 The server is configured with two LDAP backends via the `user_ldap` app:
 
-- `g02-syndus.internal` on `192.168.102.194`
-- `g02-nexus.internal` on `192.168.102.196`
+- `g02-syndus.internal` on `192.168.102.196`
+- `g02-nexus.internal` on `192.168.102.198`
 
 - **Base DN:** `DC=g02-syndus,DC=internal` and `DC=g02-nexus,DC=internal`
 - **Bind User:** dedicated `nextcloud-bind` accounts in each forest
@@ -101,5 +101,5 @@ sudo -u apache php /var/www/nextcloud/occ <command>
 ### Troubleshooting
 
 - **Permission Denied:** Check SELinux status with `ls -Z /var/www/nextcloud`.
-- **LDAP Login Failure:** Verify connectivity to both AD hosts on port `389` using `nc -vz 192.168.102.194 389` and `nc -vz 192.168.102.196 389`.
+- **LDAP Login Failure:** Verify connectivity to both AD hosts on port `389` using `nc -vz 192.168.102.196 389` and `nc -vz 192.168.102.198 389`.
 - **Proxy Errors:** If the UI shows "Untrusted Domain," ensure the `trusted_proxies` IP matches the current Reverse Proxy IP.

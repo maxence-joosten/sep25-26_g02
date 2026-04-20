@@ -15,21 +15,21 @@ The Reverse Proxy VM is the public entrypoint for web traffic and currently runs
 
 ### Network Mapping
 
-| Service Name     | External FQDN                   | Internal IP (VLAN 33) | Port |
-| :--------------- | :------------------------------ | :-------------------- | :--- |
-| **Windows Server 1** | `server1.g02-syndus.internal` | `192.168.102.194` | 80 |
-| **Windows Server 2** | `server2.g02-syndus.internal` | `192.168.102.195` | 80 |
-| **Windows Server 3** | `server3.g02-syndus.internal` | `192.168.102.196` | 80 |
-| **Main Web/CMS** | `g02-syndus.internal`           | `192.168.102.201`     | 80   |
-| **Web (WWW)**    | `www.g02-syndus.internal`       | `192.168.102.201`     | 80   |
-| **Nextcloud**    | `nextcloud.g02-syndus.internal` | `192.168.102.202`     | 80   |
+| Service Name         | External FQDN                   | Internal IP (VLAN 33) | Port |
+| :------------------- | :------------------------------ | :-------------------- | :--- |
+| **Windows Server 1** | `server1.g02-syndus.internal`   | `192.168.102.196`     | 80   |
+| **Windows Server 2** | `server2.g02-syndus.internal`   | `192.168.102.197`     | 80   |
+| **Windows Server 3** | `server3.g02-syndus.internal`   | `192.168.102.198`     | 80   |
+| **Main Web/CMS**     | `g02-syndus.internal`           | `192.168.102.203`     | 80   |
+| **Web (WWW)**        | `www.g02-syndus.internal`       | `192.168.102.203`     | 80   |
+| **Nextcloud**        | `nextcloud.g02-syndus.internal` | `192.168.102.204`     | 80   |
 
 ### Reverse Proxy VM
 
 ```yml
 - name: reverse-proxy
   box: bento/almalinux-10
-  ip: 192.168.102.210
+  ip: 192.168.102.236
   netmask: 255.255.255.248
   intnet: vlan11
 ```
@@ -106,8 +106,8 @@ Current expected behavior:
 2. Port `443` terminates TLS
 3. Requests are routed by Host header:
 
-- `g02-syndus.internal` and `www.g02-syndus.internal` -> `192.168.102.201:80`
-- `nextcloud.g02-syndus.internal` -> `192.168.102.202:80`
+- `g02-syndus.internal` and `www.g02-syndus.internal` -> `192.168.102.203:80`
+- `nextcloud.g02-syndus.internal` -> `192.168.204.202:80`
 
 Config source:
 
@@ -119,12 +119,12 @@ Config source:
 
 ### Common Commands
 
-| Task                    | Command                                     |
-| ----------------------- | ------------------------------------------- |
-| **Check Config Syntax** | `sudo nginx -t`                             |
-| **Reload Nginx**        | `sudo systemctl reload nginx`               |
-| **View Access Logs**    | `tail -f /var/log/nginx/access.log`         |
-| **View Error Logs**     | `tail -f /var/log/nginx/error.log`          |
+| Task                    | Command                             |
+| ----------------------- | ----------------------------------- |
+| **Check Config Syntax** | `sudo nginx -t`                     |
+| **Reload Nginx**        | `sudo systemctl reload nginx`       |
+| **View Access Logs**    | `tail -f /var/log/nginx/access.log` |
+| **View Error Logs**     | `tail -f /var/log/nginx/error.log`  |
 
 ### Important "Gotchas"
 
