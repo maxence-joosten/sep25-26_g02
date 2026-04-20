@@ -64,5 +64,12 @@ interface gigabitEthernet0/1
  spanning-tree portfast trunk
  no shutdown
 
+
+interface gigabitEthernet0/2
+ switchport mode trunk
+ switchport trunk allowed vlan 1,11,22,33
+ spanning-tree portfast trunk
+ no shutdown
+
 end
 write memory
