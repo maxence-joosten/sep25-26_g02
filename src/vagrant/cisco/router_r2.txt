@@ -81,8 +81,8 @@ deny ip any any
 ! ---------- INTERNET IN ----------
 ip access-list extended INTERNET_IN
 ! NAT public → webserver
-permit tcp any host 172.22.200.2 eq 80
-permit tcp any host 172.22.200.2 eq 443
+permit tcp any host 172.22.200.102 eq 80
+permit tcp any host 172.22.200.102 eq 443
 
 ! block internal networks
 deny ip any 192.168.102.192 0.0.0.31
