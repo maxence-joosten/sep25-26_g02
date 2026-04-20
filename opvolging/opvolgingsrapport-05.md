@@ -82,8 +82,6 @@ All
 
 ### What are you still having trouble with?
 
-Tuur
-
 ### Feedback
 
 #### Group
