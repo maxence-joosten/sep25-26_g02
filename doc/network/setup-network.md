@@ -50,7 +50,7 @@ The switch must be active first to allow the Router to communicate with the TFTP
 enable
 conf t
 interface vlan 1
- ip address 192.168.102.219 255.255.255.248
+ ip address 192.168.102.228 255.255.255.248
  no shutdown
 exit
 # Ensure the physical ports are active
@@ -71,7 +71,7 @@ Now that the switch is passing traffic, set up the router's management IP.
 enable
 conf t
 interface g0/0/1
- ip address 192.168.102.217 255.255.255.248
+ ip address 192.168.102.226 255.255.255.248
  no shutdown
 exit
 # Match the source-interface to the active g0/0/1 link
@@ -97,7 +97,7 @@ Once the ping is successful, pull the specific configuration files from the TFTP
 
 ```bash
 copy tftp: running-config
-Address or name of remote host []? 192.168.102.220
+Address or name of remote host []? 192.168.102.229
 Source filename []? router_config.txt
 Destination filename []? running-config
 
@@ -107,7 +107,7 @@ Destination filename []? running-config
 
 ```bash
 copy tftp: running-config
-Address or name of remote host []? 192.168.102.220
+Address or name of remote host []? 192.168.102.229
 Source filename []? switch_config.txt
 Destination filename []? running-config
 
