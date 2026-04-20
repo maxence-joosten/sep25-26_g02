@@ -14,3 +14,6 @@
 
 # Hidden Vagrant-directory
 .vagrant
+
+# Unnecessary VDI files
+src/vagrant/provisioning/files/es/*.vdi
