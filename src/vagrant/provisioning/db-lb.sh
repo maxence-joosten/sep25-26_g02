@@ -27,7 +27,7 @@ export PROVISIONING_SCRIPTS PROVISIONING_FILES
 DB_ROOT_PASSWORD="root_secure_password"
 DB_WP_PASSWORD="password"
 
-WEBSERVER_IP="192.168.102.201"
+WEBSERVER_IP="192.168.102.203"
 
 #------------------------------------------------------------------------------
 # "Imports"
@@ -79,9 +79,9 @@ frontend mysql_frontend
 backend galera_cluster
     mode tcp
     balance leastconn
-    server db1 192.168.102.198:3306 check
-    server db2 192.168.102.199:3306 check
-    server db3 192.168.102.200:3306 check
+    server db1 192.168.102.200:3306 check
+    server db2 192.168.102.201:3306 check
+    server db3 192.168.102.202:3306 check
 EOF
 
 log "Starting HAProxy..."

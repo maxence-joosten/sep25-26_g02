@@ -28,7 +28,7 @@ export PROVISIONING_SCRIPTS PROVISIONING_FILES
 DB_ROOT_PASSWORD="root_secure_password"
 DB_WP_PASSWORD="password"
 
-LB_IP="192.168.102.197"
+LB_IP="192.168.102.199"
 
 #------------------------------------------------------------------------------
 # "Imports"
@@ -65,7 +65,7 @@ cat <<EOF | sudo tee /etc/my.cnf.d/galera.cnf
 wsrep_on=ON
 wsrep_provider=/usr/lib64/galera/libgalera_smm.so
 wsrep_cluster_name="wordpress_cluster"
-wsrep_cluster_address="gcomm://192.168.102.198,192.168.102.199,192.168.102.200"
+wsrep_cluster_address="gcomm://192.168.102.200,192.168.102.201,192.168.102.202"
 wsrep_node_address="${NODE_IP}"
 wsrep_node_name="db${NODE_ID}"
 wsrep_sst_method=rsync
