@@ -34,5 +34,5 @@ Install-ADDSDomainController `
     -InstallDns `
     -Credential (Get-Credential) `
     -ReplicationSourceDC "server1.$DOMAIN" `
-    -SafeModeAdministratorPassword (ConvertTo-SecureString "Password@123" -AsPlainText -Force) `
+    # -SafeModeAdministratorPassword (ConvertTo-SecureString "Password@123" -AsPlainText -Force) `
     -Force

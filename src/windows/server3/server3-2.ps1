@@ -22,7 +22,7 @@ Write-Output "Creating Reverse lookup zone"
 Add-DnsServerPrimaryZone -NetworkId $RANGE/25 -ZoneFile "$REVERSE.DNS" -DynamicUpdate None
 
 Write-Output "Creating A records"
-Add-DnsServerResourceRecordA -Name "server3" -ZoneName $DOMAIN -IPv4Address "192.168.102.210"
+Add-DnsServerResourceRecordA -Name "server3" -ZoneName $DOMAIN -IPv4Address "192.168.102.236"
 
 Write-Output "Creating ptr records"
 Add-DnsServerResourceRecordPtr -Name "198" -ZoneName $REVERSE -PtrDomainName "server3.$DOMAIN"
