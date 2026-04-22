@@ -61,7 +61,7 @@ exit
 
 ```
 
-### 3. Configure the Router
+### 3. Configure router 1
 
 Now that the switch is passing traffic, set up the router's management IP.
 
@@ -80,7 +80,25 @@ exit
 
 ```
 
-### 4. Verify Connectivity
+### 4. Configure router 2
+
+> **Note:** Ensure the `source-interface` matches the physical port connected to the switch.
+
+```bash
+enable
+conf t
+interface g0/0/1
+ ip address 192.168.102.227 255.255.255.248
+ no shutdown
+exit
+# Match the source-interface to the active g0/0/1 link
+ip tftp source-interface GigabitEthernet0/0/1
+exit
+
+```
+
+
+### 5. Verify Connectivity
 
 Before pulling the config, ensure the path is clear.
 
@@ -89,16 +107,16 @@ ping 192.168.102.220
 
 ```
 
-### 5. Deploy Configurations
+### 6. Deploy Configurations
 
-Once the ping is successful, pull the specific configuration files from the TFTP server (`192.168.102.220`).
+Once the ping is successful, pull the specific configuration files from the TFTP server (`192.168.102.229`).
 
-**For the Router:**
+**For the Routers:**
 
 ```bash
 copy tftp: running-config
 Address or name of remote host []? 192.168.102.229
-Source filename []? router_config.txt
+Source filename []? router_r(1/2).txt
 Destination filename []? running-config
 
 ```
