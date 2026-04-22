@@ -22,9 +22,7 @@ interface g0/0/1
 ! VLAN 33 - Servers
 interface g0/0/1.33
  encapsulation dot1Q 33
-
  ip address 192.168.102.194 255.255.255.224
-
  ip nat inside
  standby 33 ip 192.168.102.193
  standby 33 priority 110
@@ -33,9 +31,7 @@ interface g0/0/1.33
 ! VLAN 1 - Management
 interface g0/0/1.1
  encapsulation dot1Q 1 native
-
  ip address 192.168.102.226 255.255.255.248
-
  ip nat inside
  standby 1 ip 192.168.102.225
  standby 1 priority 110
@@ -44,21 +40,16 @@ interface g0/0/1.1
 ! VLAN 11 - DMZ
 interface g0/0/1.11
  encapsulation dot1Q 11
-
  ip address 192.168.102.234 255.255.255.248
-
  ip nat inside
  standby 11 ip 192.168.102.233
  standby 11 priority 110
  standby 11 preempt
 
-
 ! VLAN 22 - Employees
 interface g0/0/1.22
  encapsulation dot1Q 22
-
  ip address 192.168.102.130 255.255.255.192
- 
  ip nat inside
  standby 22 ip 192.168.102.129
  standby 22 priority 110
@@ -74,7 +65,6 @@ ip dhcp pool EMPLOYEES
  dns-server 192.168.102.196
 
 ! NAT
-
 access-list 1 permit 192.168.102.128 0.0.0.127
 ip nat inside source list 1 interface g0/0/0 overload
 
@@ -83,7 +73,6 @@ ip nat inside source list 1 interface g0/0/0 overload
  ip nat inside source static tcp 192.168.102.236 443 interface g0/0/0 443
 
 ! Default route
-
 ip route 0.0.0.0 0.0.0.0 172.22.255.254
 
 ! Tracking (failover)
@@ -156,6 +145,5 @@ interface g0/0/1.33
 no ip access-group EMPLOYEES_OUT in
 
  
-
 end
 write memory

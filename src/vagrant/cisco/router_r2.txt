@@ -5,18 +5,21 @@ hostname R2
 no ip domain-lookup
 
 ! WAN
+
 interface g0/0/0
  description Backup uplink
  ip address 172.22.200.102 255.255.0.0
  ip nat outside
  no shutdown
 
-! TRUNK
+! Router-on-a-stick
+
 interface g0/0/1
+ description Trunk naar Switch
  no ip address
  no shutdown
 
-! VLAN 33
+! VLAN 33 - Servers
 interface g0/0/1.33
  encapsulation dot1Q 33
  ip address 192.168.102.195 255.255.255.224
@@ -25,16 +28,7 @@ interface g0/0/1.33
  standby 33 priority 100
  standby 33 preempt
 
-! VLAN 11
-interface g0/0/1.11
- encapsulation dot1Q 11
- ip address 192.168.102.235 255.255.255.248
- ip nat inside
- standby 11 ip 192.168.102.233
- standby 11 priority 100
- standby 11 preempt
-
-! VLAN 1
+! VLAN 1 - Management
 interface g0/0/1.1
  encapsulation dot1Q 1 native
  ip address 192.168.102.227 255.255.255.248
@@ -43,7 +37,16 @@ interface g0/0/1.1
  standby 1 priority 100
  standby 1 preempt
 
-! VLAN 22
+! VLAN 11 - DMZ
+interface g0/0/1.11
+ encapsulation dot1Q 11
+ ip address 192.168.102.235 255.255.255.248
+ ip nat inside
+ standby 11 ip 192.168.102.233
+ standby 11 priority 100
+ standby 11 preempt
+
+! VLAN 22 - Employees
 interface g0/0/1.22
  encapsulation dot1Q 22
  ip address 192.168.102.131 255.255.255.192
@@ -51,6 +54,15 @@ interface g0/0/1.22
  standby 22 ip 192.168.102.129
  standby 22 priority 100
  standby 22 preempt
+
+! DHCP voor VLAN 22
+
+ip dhcp excluded-address 192.168.102.129 192.168.102.140
+
+ip dhcp pool EMPLOYEES  
+ network 192.168.102.128 255.255.255.192
+ default-router 192.168.102.129
+ dns-server 192.168.102.196
 
 ! NAT (backup ook actief bij failover)
 access-list 1 permit 192.168.102.128 0.0.0.127
@@ -62,15 +74,6 @@ ip nat inside source list 1 interface g0/0/0 overload
 
 ! DEFAULT ROUTE
 ip route 0.0.0.0 0.0.0.0 172.22.255.254
-
-! DHCP voor VLAN 22
-
-ip dhcp excluded-address 192.168.102.129 192.168.102.140
-
-ip dhcp pool EMPLOYEES  
- network 192.168.102.129 255.255.255.192
- default-router 192.168.102.129
- dns-server 192.168.102.196
 
 ! ACL CONFIGURATIE
 
@@ -116,18 +119,17 @@ deny ip any any
 ! INTERFACE TOEPASSING
 
 interface g0/0/1.1
-ip access-group MGMT_ONLY in
+no ip access-group MGMT_ONLY in
 
 interface g0/0/0
-ip access-group INTERNET_IN in
+no ip access-group INTERNET_IN in
 
 interface g0/0/1.11
-ip access-group DMZ_TO_SERVERS in
+no ip access-group DMZ_TO_SERVERS in
 
 interface g0/0/1.33
-ip access-group EMPLOYEES_OUT in
+no ip access-group EMPLOYEES_OUT in
 
- 
 
 end
 write memory
