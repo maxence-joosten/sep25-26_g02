@@ -117,8 +117,35 @@ Vagrant.configure(VAGRANTFILE_API_VERSION) do |config|
         # WARNING: if the name of the current directory is the same as the
         # host name, this will fail.
         vb.customize ['modifyvm', :id, '--groups', "/sep"]
+
+        # Add extra storage (only when 'disks' are defined in the vagrant-hosts.yml)
+        if host.key?('disks')
+          vb.customize ['storagectl', :id,
+            '--name', 'SATA Controller',
+            '--add', 'sata',
+            '--controller', 'IntelAhci',
+            '--portcount', '8']
+
+          host['disks'].each do |disk|
+            full_path = File.join(File.dirname(__FILE__), 'provisioning', 'files', 'es', disk['file'])
+
+            unless File.exist?(full_path)
+              vb.customize ['createhd',
+                '--filename', full_path,
+                '--size', disk['size_mb'],
+                '--variant', 'Standard']
+            end
+
+            vb.customize ['storageattach', :id,
+              '--storagectl', 'SATA Controller',
+              '--port', disk['port'],
+              '--device', 0,
+              '--type', 'hdd',
+              '--medium', full_path]
+          end
+        end
       end
-            
+
       # Run host-specific provisioning script for the VM, if it exists.
       provisioning_script = PROVISIONING_SCRIPT_DIR + host['name'] + '.sh'
       if File.exist?(provisioning_script)

@@ -1,0 +1,122 @@
+#! /bin/bash
+#
+# Template provisioning script
+# Copy this when configuring a new host
+#
+# Author: Mauro Maratta
+
+#------------------------------------------------------------------------------
+# Bash settings
+#------------------------------------------------------------------------------
+
+# Enable "Bash strict mode"
+set -o errexit   # abort on nonzero exitstatus
+set -o nounset   # abort on unbound variable
+set -o pipefail  # don't mask errors in piped commands
+
+#------------------------------------------------------------------------------
+# Variables
+#------------------------------------------------------------------------------
+
+# Location of provisioning scripts and files
+readonly PROVISIONING_SCRIPTS="/vagrant/provisioning/"
+# Location of files to be copied to this server
+readonly PROVISIONING_FILES="${PROVISIONING_SCRIPTS}/files/${HOSTNAME}"
+
+export PROVISIONING_SCRIPTS PROVISIONING_FILES
+
+#------------------------------------------------------------------------------
+# "Imports"
+#------------------------------------------------------------------------------
+
+# Utility functions
+source ${PROVISIONING_SCRIPTS}/util.sh
+source ${PROVISIONING_SCRIPTS}/common.sh
+
+#------------------------------------------------------------------------------
+# Provision server
+#------------------------------------------------------------------------------
+
+log "Starting server specific provisioning tasks on ${HOSTNAME}"
+
+# ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== =====
+# == ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ==
+
+echo '>>> Step 0: Installs'
+# Install packages. Add more if you want!
+sudo dnf install -y epel-release 
+sudo dnf update -y
+
+echo '>>> Step 1.0: Install mdadm'
+sudo dnf install -y mdadm
+
+
+echo '>>> Step 1.1: All available discs'
+fdisk -l
+
+
+echo '>>> Step 2.0: Create RAID-partitions'
+for DISK in /dev/sdb /dev/sdc /dev/sdd /dev/sde /dev/sdf /dev/sdg; do
+  echo "Partitioneren van $DISK..."
+  parted "$DISK" --script mklabel gpt
+  parted "$DISK" --script --align optimal mkpart primary 0% 100%
+  parted "$DISK" set 1 raid on
+done
+sleep 2
+partprobe
+ 
+echo 'Result:'
+lsblk
+
+echo '>>> Step 2.1: RAID 1'
+mdadm --zero-superblock --force /dev/sdb1 /dev/sdc1 2>/dev/null || true
+ 
+mdadm --create /dev/md0 \
+      --level=1 \
+      --raid-devices=2 \
+      /dev/sdb1 /dev/sdc1 \
+      --run \
+      --assume-clean
+
+echo '>>> Step 2.2: RAID 5'
+mdadm --zero-superblock --force /dev/sdd1 /dev/sde1 /dev/sdf1 /dev/sdg1 2>/dev/null || true
+ 
+mdadm --create /dev/md1 \
+      --level=5 \
+      --raid-devices=3 \
+      /dev/sdd1 /dev/sde1 /dev/sdf1 \
+      --spare-devices=1 \
+      /dev/sdg1 \
+      --run \
+      --assume-clean
+
+echo '>>> Step 2.3: Result'
+lsblk
+
+echo '>>>  Step 3.0: Create filesystem'
+mkfs.ext4 -F -L "raid1-os"   /dev/md0
+mkfs.ext4 -F -L "raid5-data" /dev/md1
+
+echo '>>>  Step 4.0: /dev/md1 mounten op /data'
+mkdir -p /data
+mount /dev/md1 /data
+ 
+UUID_MD1=$(blkid -s UUID -o value /dev/md1)
+grep -q '/data' /etc/fstab || \
+  echo "UUID=${UUID_MD1}  /data  ext4  defaults  0  2" >> /etc/fstab
+
+echo '>>>  Step 5.0: safe configuration'
+mdadm --detail --scan >> /etc/mdadm.conf
+dracut --force
+
+echo '===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ====='
+echo '===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ====='
+echo 'Done'
+echo '== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== =='
+echo '== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== =='
+
+echo 'Good to know:'
+echo '- Raid status: cat /proc/mdstat'
+echo '- Details RAID 1: sudo mdadm --detail /dev/md0'
+echo '- Details RAID 5: sudo mdadm --detail /dev/md1'
+echo '- Disk free: df -h /data'
