@@ -41,6 +41,12 @@ source ${PROVISIONING_SCRIPTS}/common.sh
 
 log "Starting server specific provisioning tasks on ${HOSTNAME}"
 
+if load_network_config_for_host "${HOSTNAME}"; then
+    configure_static_network
+else
+    log "No global static network configuration found for ${HOSTNAME}, skipping"
+fi
+
 # Installing packages
 
 log "Installing required packages..."

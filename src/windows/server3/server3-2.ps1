@@ -6,6 +6,7 @@ $REVERSE = "102.168.192.in-addr.arpa"
 $RANGE = "192.168.102.128"
 $DOMAIN = "g02-nexus.internal"
 $MASTER_SERVER = "192.168.102.196"
+$MASTER_SERVER_IPV6 = "2001:470:5269:0221::196"
 
 $pathOUs = "Z:\src\windows\server3\ous.csv"
 $pathUsers = "Z:\src\windows\server3\users.csv"
@@ -16,13 +17,16 @@ $NEXTCLOUD_BIND_PASSWORD = "NextcloudBind@123"
 Write-Output "Creating Forward lookup zone"
 Add-DnsServerPrimaryZone -Name $DOMAIN -ZoneFile "$DOMAIN.DNS" -DynamicUpdate None
 
-Add-DnsServerConditionalForwarderZone -Name "g02-syndus.internal" -MasterServers "$MASTER_SERVER"
+Add-DnsServerConditionalForwarderZone -Name "g02-syndus.internal" -MasterServers @($MASTER_SERVER, $MASTER_SERVER_IPV6)
 
 Write-Output "Creating Reverse lookup zone"
 Add-DnsServerPrimaryZone -NetworkId $RANGE/25 -ZoneFile "$REVERSE.DNS" -DynamicUpdate None
 
 Write-Output "Creating A records"
-Add-DnsServerResourceRecordA -Name "server3" -ZoneName $DOMAIN -IPv4Address "192.168.102.236"
+Add-DnsServerResourceRecordA -Name "server3" -ZoneName $DOMAIN -IPv4Address "192.168.102.198"
+
+Write-Output "Creating AAAA records"
+Add-DnsServerResourceRecordAAAA -Name "server3" -ZoneName $DOMAIN -IPv6Address "2001:470:5269:0221::198"
 
 Write-Output "Creating ptr records"
 Add-DnsServerResourceRecordPtr -Name "198" -ZoneName $REVERSE -PtrDomainName "server3.$DOMAIN"

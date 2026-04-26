@@ -204,6 +204,12 @@ EOF
 main() {
     log "Starting NGINX provisioning for ${HOSTNAME}"
 
+    if load_network_config_for_host "${HOSTNAME}"; then
+        configure_static_network
+    else
+        log "No global static network configuration found for ${HOSTNAME}, skipping"
+    fi
+
     install_required_packages
 
     if ! is_nginx_installed; then

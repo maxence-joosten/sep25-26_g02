@@ -12,6 +12,7 @@ This is the documentation of our group assignment. Welcome to the visitors. Have
 ### Technical information
 
 - [Network addresses](./network/adresses.md)
+- [IPv6 rollout status](./network/ipv6-rollout.md)
 
 - [VM Inforamtion](./vms/)
   - In-depth inforamation each VM

@@ -130,3 +130,54 @@ Source filename []? switch_config.txt
 Destination filename []? running-config
 
 ```
+
+## IPv6 Additions
+
+After loading the base configs, verify that the following IPv6-related features are active:
+
+1. Router dual-stack
+
+- `ipv6 unicast-routing` is enabled on both routers.
+- WAN IPv6 addresses are configured on `g0/0/0`.
+- VLAN subinterfaces (`g0/0/1.{1,11,22,33}`) have IPv6 addresses.
+- Default IPv6 route points to ISP gateway:
+
+```bash
+ipv6 route ::/0 2001:470:5269:02ff::1
+```
+
+2. First-hop redundancy for IPv6 (HSRP)
+
+- VLAN virtual gateways are configured as:
+  - VLAN 1: `2001:470:5269:0201::1`
+  - VLAN 11: `2001:470:5269:020b::1`
+  - VLAN 22: `2001:470:5269:0216::1`
+  - VLAN 33: `2001:470:5269:0221::1`
+
+3. VLAN 22
+
+- IPv4: split DHCP scope across R1 and R2.
+- IPv6: SLAAC + stateless DHCPv6 (`other-config-flag`) for DNS/domain options.
+
+4. Switch security extras
+
+- `interface vlan 1` has an IPv6 management address.
+- RA Guard and DHCPv6 Guard policies are configured on access/trunk ports.
+
+5. Validation commands
+
+On routers:
+
+```bash
+show ipv6 interface brief
+show standby brief
+show ipv6 route
+```
+
+On clients/servers:
+
+```bash
+ipconfig /all
+nslookup google.com
+ping 2001:470:5269:0221::1
+```

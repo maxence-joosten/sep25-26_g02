@@ -4,6 +4,10 @@ configure terminal
 hostname main_switch
 no ip domain-lookup
 
+! Management gateway
+ip default-gateway 192.168.102.225
+ipv6 default-gateway 2001:470:5269:0201::1
+
 ! VLANs
 
 vlan 1
@@ -17,6 +21,24 @@ vlan 22
 
 vlan 33
  name SERVERS
+
+! IPv6 management on VLAN 1
+interface vlan 1
+ ipv6 address 2001:470:5269:0201::228/64
+ no shutdown
+
+! IPv6 first-hop security policies
+ipv6 nd raguard policy HOST_PORTS_RA_GUARD
+ device-role host
+
+ipv6 nd raguard policy TRUSTED_ROUTER_RA
+ device-role router
+
+ipv6 dhcp guard policy HOST_PORTS_DHCPV6_GUARD
+ device-role client
+
+ipv6 dhcp guard policy TRUSTED_DHCPV6_SERVER
+ device-role server
 
 ! ACCESS PORTS
 
@@ -44,6 +66,11 @@ interface range fa0/19-24
  spanning-tree portfast
  no shutdown
 
+! Block rogue RAs and DHCPv6 servers on host-facing ports
+interface range fa0/1-24
+ ipv6 nd raguard attach-policy HOST_PORTS_RA_GUARD
+ ipv6 dhcp guard attach-policy HOST_PORTS_DHCPV6_GUARD
+
 interface range fa0/2-6
 shutdown
 
@@ -62,6 +89,8 @@ interface gigabitEthernet0/1
  switchport mode trunk
  switchport trunk allowed vlan 1,11,22,33
  spanning-tree portfast trunk
+ ipv6 nd raguard attach-policy TRUSTED_ROUTER_RA
+ ipv6 dhcp guard attach-policy TRUSTED_DHCPV6_SERVER
  no shutdown
 
 
@@ -69,6 +98,8 @@ interface gigabitEthernet0/2
  switchport mode trunk
  switchport trunk allowed vlan 1,11,22,33
  spanning-tree portfast trunk
+ ipv6 nd raguard attach-policy TRUSTED_ROUTER_RA
+ ipv6 dhcp guard attach-policy TRUSTED_DHCPV6_SERVER
  no shutdown
 
 end
