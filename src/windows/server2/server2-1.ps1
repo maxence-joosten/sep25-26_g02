@@ -7,11 +7,15 @@ $IFNAME = "Ethernet"
 $GW = "192.168.102.193"
 $IP = "192.168.102.197"
 $IP2 = "192.168.102.196"
+$DNSForwarders = @("1.1.1.1", "1.0.0.1")
 
 # Static IP
 Write-Host "Configuring IP"
 netsh interface ip set address name=$IFNAME static $IP 255.255.255.224 $GW
+
+# DNS
 Set-DnsClientServerAddress -InterfaceAlias $IFNAME -ServerAddresses ($IP2, "127.0.0.1")
+Set-DnsServerForwarder -IPAddress $DNSForwarders
 
 # Install required packages
 Write-Host "Installing required features"

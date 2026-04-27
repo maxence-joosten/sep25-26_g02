@@ -5,6 +5,7 @@
 $REVERSE = "102.168.192.in-addr.arpa"
 $RANGE = "192.168.102.128"
 $DOMAIN = "g02-syndus.internal"
+$DNSForwarders = @("1.1.1.1", "1.0.0.1")
 
 $pathOUs = "Z:\src\windows\server1\ous.csv"
 $pathUsers = "Z:\src\windows\server1\users.csv"
@@ -15,6 +16,7 @@ $NEXTCLOUD_BIND_PASSWORD = "NextcloudBind@123"
 Write-Output "Creating Forward lookup zone"
 Add-DnsServerPrimaryZone -Name $DOMAIN -ZoneFile "$DOMAIN.DNS" -DynamicUpdate None
 
+Set-DnsServerForwarder -IPAddress $DNSForwarders
 Add-DnsServerConditionalForwarderZone -Name "g02-nexus.internal" -MasterServers 192.168.102.198
 
 Write-Output "Creating Reverse lookup zone"
