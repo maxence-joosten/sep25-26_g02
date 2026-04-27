@@ -85,6 +85,12 @@ Communication in the group still going strong.
 
 #### Group
 
+- Goede vooruitgang, de taken lijken goed verdeeld te zijn.
+- eventueel thuis secundaire DC uittesten met een fysiek device als primaire DC. 
+- IPv6-uitbreiding  op hostniveau in orde. Zeker geen must om achterwege te laten mocht het op service niveau niet werken . 
+- Redundante router: hoe ga je dit demonstreren? Denk eens na over hoe je dit wil tonen. 
+- Werk de uitbreiding/aanpassing van de IoT-uitbreiding ergens schriftelijk uit 
+    
 #### Student 1 - Matthias Schoubben
 
 #### Student 2 - Mauro Maratta
