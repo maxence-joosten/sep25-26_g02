@@ -31,7 +31,7 @@ define( 'DB_USER', 'wp_user' );
 define( 'DB_PASSWORD', 'password' );
 
 /** Database hostname */
-define( 'DB_HOST', '192.168.102.197' );
+define( 'DB_HOST', '192.168.102.199' );
 
 /** Database charset to use in creating database tables. */
 define( 'DB_CHARSET', 'utf8mb4' );
