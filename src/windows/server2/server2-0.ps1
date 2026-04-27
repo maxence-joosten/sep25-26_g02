@@ -4,8 +4,8 @@
 # Variables ( in order of use )
 $NAME = "server2"
 $OS = "Windows2022_64"
-$MEMORY = 2048
-$CPUS = 2
+$MEMORY = 16048
+$CPUS = 4
 $SF_PATH = Read-Host "Enter path to shared folder (e.g. C:\Users\<User>\Documents\SEP\shared_folder): "
 $ISO = Read-Host "Enter path to Windows Server 2022 ISO (e.g. C:\Users\<User>\Downloads\Win2022.iso): "
 $DOMAIN = "g02-syndus.internal"
