@@ -103,7 +103,7 @@ exit
 Before pulling the config, ensure the path is clear.
 
 ```bash
-ping 192.168.102.220
+ping 192.168.102.229
 
 ```
 
