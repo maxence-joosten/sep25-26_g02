@@ -58,7 +58,8 @@
 
 ### Student 3 - Maxence Joosten
 
-- Pixyboot implementation
+- Testing Galera Cluster
+- PXEBoot documentation and research
 
 ### Student 4 - Kobe Tollenaere
 
