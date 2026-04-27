@@ -11,7 +11,7 @@ $IP2 = "192.168.102.196"
 # Static IP
 Write-Host "Configuring IP"
 netsh interface ip set address name=$IFNAME static $IP 255.255.255.224 $GW
-netsh interface ip set dns name=$IFNAME static $IP2
+Set-DnsClientServerAddress -InterfaceAlias $IFNAME -ServerAddresses ($IP2, "127.0.0.1")
 
 # Install required packages
 Write-Host "Installing required features"
