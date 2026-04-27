@@ -33,6 +33,8 @@ for iface in $LAN_IFACES; do
     sudo iptables -A FORWARD -i $iface -j ACCEPT
 done
 
+# TODO: fix inbound NAT
+
 # configure dnsmasq
 sudo tee /etc/dnsmasq.conf > /dev/null <<EOF
 # Basic settings
