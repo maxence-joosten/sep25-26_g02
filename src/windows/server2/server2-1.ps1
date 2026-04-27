@@ -3,7 +3,7 @@
 
 # Variables
 $IFNAME = "Ethernet"
-$DOMAIN = g02-syndus.internal
+# $DOMAIN = "g02-syndus.internal"
 $GW = "192.168.102.193"
 $IP = "192.168.102.197"
 $IP2 = "192.168.102.196"
@@ -23,10 +23,3 @@ Set-NetFirewallProfile -Profile Domain, Public, Private -Enabled False
 # Join domain
 Import-Module ADDSDeployment
 
-Install-ADDSDomainController `
-    -DomainName "$DOMAIN" `
-    -InstallDns `
-    -Credential (Get-Credential) `
-    -ReplicationSourceDC "server1.$DOMAIN" `
-    -SafeModeAdministratorPassword (ConvertTo-SecureString "Password@123" -AsPlainText -Force) `
-    -Force
