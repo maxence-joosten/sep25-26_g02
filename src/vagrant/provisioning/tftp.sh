@@ -78,7 +78,8 @@ chmod 777 "${TFTP_DIR}" || error "Failed to set permissions for TFTP directory"
 if command -v getenforce &>/dev/null && [[ "$(getenforce)" != "Disabled" ]]; then
     log "Applying SELinux permissions for TFTP"
     setsebool -P tftp_home_dir 1
-    restorecon -R "${TFTP_DIR}"
+    setsebool -P tftp_anon_write 1
+    restorecon -Rv "${TFTP_DIR}"
 fi
 
 log "Copying switch and router config files from shared folder"
