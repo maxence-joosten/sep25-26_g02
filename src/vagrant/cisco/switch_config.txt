@@ -53,7 +53,7 @@ shutdown
 interface range fa0/16-18
 shutdown
 
-interface range fa0/20-24
+interface range fa0/21-24
 shutdown
 
 ! TRUNK NAAR ROUTER
