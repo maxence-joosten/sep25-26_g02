@@ -3,6 +3,7 @@
 
 # Variables
 $REVERSE = "102.168.192.in-addr.arpa"
+$RP_IP = "192.168.102.236"
 $RANGE = "192.168.102.128"
 $DOMAIN = "g02-syndus.internal"
 $DNSForwarders = @("1.1.1.1", "1.0.0.1")
@@ -14,23 +15,36 @@ $NEXTCLOUD_BIND_PASSWORD = "NextcloudBind@123"
 
 # DNS
 Write-Output "Creating Forward lookup zone"
-Add-DnsServerPrimaryZone -Name $DOMAIN -ZoneFile "$DOMAIN.DNS" -DynamicUpdate None
+Add-DnsServerPrimaryZone -Name $DOMAIN -ZoneFile "$DOMAIN.DNS" -DynamicUpdate None -ErrorAction SilentlyContinue
+Add-DnsServerConditionalForwarderZone -Name "g02-nexus.internal" -MasterServers 192.168.102.198 -ErrorAction SilentlyContinue
 
 Set-DnsServerForwarder -IPAddress $DNSForwarders
-Add-DnsServerConditionalForwarderZone -Name "g02-nexus.internal" -MasterServers 192.168.102.198
+Add-DnsServerConditionalForwarderZone -Name "g02-nexus.internal" -MasterServers 192.168.102.198 -ErrorAction SilentlyContinue
 
 Write-Output "Creating Reverse lookup zone"
-Add-DnsServerPrimaryZone -NetworkId $RANGE/25 -ZoneFile "$REVERSE.DNS" -DynamicUpdate None
+Add-DnsServerPrimaryZone -Name $REVERSE -ZoneFile "$REVERSE.dns" -DynamicUpdate None -ErrorAction SilentlyContinue
 
-Write-Output "Creating A records"
-Add-DnsServerResourceRecordA -Name "server1" -ZoneName $DOMAIN -IPv4Address "192.168.102.236"
-Add-DnsServerResourceRecordA -Name "db" -ZoneName $DOMAIN -IPv4Address "192.168.102.236"
-Add-DnsServerResourceRecordA -Name "web" -ZoneName $DOMAIN -IPv4Address "192.168.102.236"
+Write-Output "Creating A records pointing to Reverse Proxy ($RP_IP)"
+$Hosts = @("server1", "server2", "server3", "db", "www", "nextcloud")
 
-Write-Output "Creating ptr records"
+foreach ($HostName in $Hosts) {
+    if (-not (Get-DnsServerResourceRecord -Name $HostName -ZoneName $DOMAIN -RRType A -ErrorAction SilentlyContinue)) {
+        Add-DnsServerResourceRecordA -Name $HostName -ZoneName $DOMAIN -IPv4Address $RP_IP -AllowUpdateAny
+    }
+}
+
+# root domain (http(s)://g02-syndus.internal) point to rp
+Add-DnsServerResourceRecordA -Name "@" -ZoneName $DOMAIN -IPv4Address $RP_IP
+
+Write-Output "Creating PTR record for the Reverse Proxy"
+# In a reverse proxy setup, multiple names point to one IP. 
+# NOTE: I don't know for sure if this still needs to point to server1 though
 Add-DnsServerResourceRecordPtr -Name "196" -ZoneName $REVERSE -PtrDomainName "server1.$DOMAIN"
-Add-DnsServerResourceRecordPtr -Name "199" -ZoneName $REVERSE -PtrDomainName "db.$DOMAIN"
-Add-DnsServerResourceRecordPtr -Name "203" -ZoneName $REVERSE -PtrDomainName "web.$DOMAIN"
+
+# Write-Output "Creating ptr records"
+# Add-DnsServerResourceRecordPtr -Name "196" -ZoneName $REVERSE -PtrDomainName "server1.$DOMAIN"
+# Add-DnsServerResourceRecordPtr -Name "199" -ZoneName $REVERSE -PtrDomainName "db.$DOMAIN"
+# Add-DnsServerResourceRecordPtr -Name "203" -ZoneName $REVERSE -PtrDomainName "web.$DOMAIN"
 
 Write-Output "Creating CNAME records"
 Add-DnsServerResourceRecordCName -Name "www" -ZoneName $DOMAIN  -HostNameAlias "web.$DOMAIN" -ErrorAction SilentlyContinue
