@@ -43,17 +43,12 @@ NEXTCLOUD_PHP_CONFIG_DESTINATION="/etc/php.d/99-nextcloud.ini"
 CONFIGURE_LDAP="${CONFIGURE_LDAP:-true}"
 LDAP_PORT="389"
 LDAP_LOGIN_FILTER="(&(objectClass=user)(sAMAccountName=%uid))"
-LDAP_USER_FILTER="(&(objectClass=user))"
+LDAP_USER_FILTER="(&(objectCategory=person)(objectClass=user))"
 
 LDAP_SYNDUS_HOST="192.168.102.196"
 LDAP_SYNDUS_BASE_DN="DC=g02-syndus,DC=internal"
-LDAP_SYNDUS_BIND_DN="CN=nextcloud-bind,OU=Domain-Users,DC=g02-syndus,DC=internal"
+LDAP_SYNDUS_BIND_DN="CN=Nextcloud Bind,OU=Domain-Users,DC=g02-syndus,DC=internal"
 LDAP_SYNDUS_BIND_PASSWORD="NextcloudBind@123"
-
-LDAP_NEXUS_HOST="192.168.102.198"
-LDAP_NEXUS_BASE_DN="DC=g02-nexus,DC=internal"
-LDAP_NEXUS_BIND_DN="CN=nextcloud-bind,OU=Domain-Users,DC=g02-nexus,DC=internal"
-LDAP_NEXUS_BIND_PASSWORD="NextcloudBind@123"
 
 #------------------------------------------------------------------------------
 # "Imports"
@@ -72,25 +67,26 @@ occ() {
 }
 
 configure_ldap() {
-        if [ "$(occ config:app:get user_ldap provisioning_ldap_done_syndus 2>/dev/null || true)" = "1" ] && \
-           [ "$(occ config:app:get user_ldap provisioning_ldap_done_nexus 2>/dev/null || true)" = "1" ]; then
+        if [ "$(occ config:app:get user_ldap provisioning_ldap_done_syndus 2>/dev/null || true)" = "1" ]; then
                 log "LDAP already configured, skipping"
                 return 0
         fi
 
         log "Configuring Active Directory login (LDAP)"
 
+        occ app:enable user_ldap
+
+        # Remove existing LDAP configurations to ensure a clean state
+        for config_id in $(occ ldap:show-config | grep -Eo 's[0-9]+' | sort -u || true); do
+            log "Removing existing LDAP configuration $config_id"
+            occ ldap:delete "$config_id" || true
+        done
+
         configure_ldap_backend "syndus" \
                 "$LDAP_SYNDUS_HOST" \
                 "$LDAP_SYNDUS_BASE_DN" \
                 "$LDAP_SYNDUS_BIND_DN" \
                 "$LDAP_SYNDUS_BIND_PASSWORD"
-
-        configure_ldap_backend "nexus" \
-                "$LDAP_NEXUS_HOST" \
-                "$LDAP_NEXUS_BASE_DN" \
-                "$LDAP_NEXUS_BIND_DN" \
-                "$LDAP_NEXUS_BIND_PASSWORD"
 }
 
 configure_ldap_backend() {
@@ -121,12 +117,15 @@ configure_ldap_backend() {
         occ ldap:set-config "$config_id" ldapAgentName "$ldap_bind_dn"
         occ ldap:set-config "$config_id" ldapAgentPassword "$ldap_bind_password"
         occ ldap:set-config "$config_id" ldapLoginFilter "$LDAP_LOGIN_FILTER"
+        occ ldap:set-config "$config_id" ldapLoginFilterMode 1
         occ ldap:set-config "$config_id" ldapUserFilter "$LDAP_USER_FILTER"
-        occ ldap:set-config "$config_id" ldapUserFilterMode 0
+        occ ldap:set-config "$config_id" ldapUserFilterMode 1
+        occ ldap:set-config "$config_id" ldapGroupFilterMode 1
         occ ldap:set-config "$config_id" ldapConfigurationActive 1
         occ ldap:set-config "$config_id" ldapExpertUsernameAttr sAMAccountName
         occ ldap:set-config "$config_id" ldapExpertUUIDUserAttr objectGUID
         occ ldap:set-config "$config_id" ldapExpertUUIDGroupAttr objectGUID
+        occ ldap:set-config "$config_id" ldapCacheTTL 600
         occ config:app:set user_ldap "provisioning_ldap_done_${backend_name}" --value="1"
 }
 
