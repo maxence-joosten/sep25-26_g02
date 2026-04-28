@@ -46,8 +46,8 @@ Add-DnsServerResourceRecordPtr -Name "196" -ZoneName $REVERSE -PtrDomainName "se
 # Add-DnsServerResourceRecordPtr -Name "199" -ZoneName $REVERSE -PtrDomainName "db.$DOMAIN"
 # Add-DnsServerResourceRecordPtr -Name "203" -ZoneName $REVERSE -PtrDomainName "web.$DOMAIN"
 
-Write-Output "Creating CNAME records"
-Add-DnsServerResourceRecordCName -Name "www" -ZoneName $DOMAIN  -HostNameAlias "web.$DOMAIN" -ErrorAction SilentlyContinue
+# Write-Output "Creating CNAME records"
+# Add-DnsServerResourceRecordCName -Name "www" -ZoneName $DOMAIN  -HostNameAlias "web.$DOMAIN" -ErrorAction SilentlyContinue
 
 # AD
 Write-Output "Creating OUs"
