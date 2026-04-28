@@ -13,16 +13,16 @@ This forest also provides the LDAP entry point that Nextcloud uses for the `g02-
 The server provides the following core services:
 
 - **Active Directory Domain Services (AD DS)**:
-Centralized identity management for users, groups, and computers.
+  Centralized identity management for users, groups, and computers.
 
 - **DNS Server**:
-Handles internal domain name resolution for all machines within the g02-syndus.internal domain.
+  Handles internal domain name resolution for all machines within the g02-syndus.internal domain.
 
 - **User Home Directories**:
-Provides a centralized storage location for user files through network shares.
+  Provides a centralized storage location for user files through network shares.
 
 - **Group Policy Management**:
-Enforces login restrictions and system configuration across domain devices.
+  Enforces login restrictions and system configuration across domain devices.
 
 This server is deployed using Windows Server 2022 and **does not include a graphical interface**. All configuration and maintenance tasks are performed via PowerShell or remote management tools (RSAT).
 
@@ -156,6 +156,16 @@ The matching account is also created in `g02-nexus.internal` so Nextcloud can au
 - Run Z:\src\windows\server1\server1-2.ps1
   - This script configures the various services running on the server, namely: AD users, AD OUs, shares per user, and DNS.
 - server1 should now be succesfully configured.
+
+### Notes for linux
+
+- Only a provisioning script for server1
+- Run script `src/windows/server1/server1-0.sh`
+  - Enter the prompts
+    - Examples:
+      - Path to shared folder: `/home/trgr/Public/school-repos/sep`
+      - Path to Windows ISO: `/home/trgr/Downloads/en-us_windows_server_2022_x64_dvd_620d7eac.iso`
+      - Path to Guest Additions: `/home/trgr/.config/VirtualBox/VBoxGuestAdditions_7.2.6.iso`
 
 ---
 
