@@ -24,6 +24,15 @@ Set-DnsServerForwarder -IPAddress $DNSForwarders
 # Disable Firewall
 Set-NetFirewallProfile -Profile Domain, Public, Private -Enabled False
 
-# Join domain
+# Promote to DC and Replicate from server1
+Write-Output "Promoting and Replicating"
 Import-Module ADDSDeployment
+
+Install-ADDSDomainController `
+    -DomainName "g02-syndus.internal" `
+    -InstallDns `
+    -Credential (Get-Credential) `
+    -ReplicationSourceDC "server1.g02-syndus.internal" `
+    -SafeModeAdministratorPassword (ConvertTo-SecureString "Password@123" -AsPlainText -Force) `
+    -Force
 
