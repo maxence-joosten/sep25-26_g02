@@ -6,8 +6,9 @@ $NAME = "server2"
 $OS = "Windows2022_64"
 $MEMORY = 16048
 $CPUS = 4
-$SF_PATH = Read-Host "Enter path to shared folder (e.g. C:\Users\<User>\Documents\SEP\shared_folder): "
-$ISO = Read-Host "Enter path to Windows Server 2022 ISO (e.g. C:\Users\<User>\Downloads\Win2022.iso): "
+$SF_PATH = Read-Host "Enter path to shared folder (e.g. C:\Users\<User>\Documents\SEP\shared_folder)"
+$ISO = Read-Host "Enter path to Windows Server 2022 ISO (e.g. C:\Users\<User>\Downloads\Win2022.iso)"
+$BRIDGE_ADAPTER = Read-Host "Enter name of bridge adapter (e.g. Realtek USB GbE Family Controller)"
 $DOMAIN = "g02-syndus.internal"
 $KEY = "VDYBN-27WPP-V4HQT-9VMD4-VMK7H"
 
@@ -27,9 +28,9 @@ VBoxManage modifyvm $NAME --memory $MEMORY --cpus $CPUS --ioapic on --clipboard-
 
 # Network Interfaces
 # NAT for local testing
-VBoxManage modifyvm $NAME --nic1 nat
+# VBoxManage modifyvm $NAME --nic1 nat
 # Bridged for testing on servers
-#VBoxManage modifyvm $NAME --nic1 bridged --bridgeadapter1 "<name_of_adapter>"
+VBoxManage modifyvm $NAME --nic1 bridged --bridgeadapter1 $BRIDGE_ADAPTER
 
 # Shared folder ( with scripts )
 Write-Output "Adding shared folder"
