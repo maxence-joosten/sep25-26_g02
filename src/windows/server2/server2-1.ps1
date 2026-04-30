@@ -13,13 +13,13 @@ $DNSForwarders = @("1.1.1.1", "1.0.0.1")
 Write-Host "Configuring IP"
 netsh interface ip set address name=$IFNAME static $IP 255.255.255.224 $GW
 
-# DNS
-Set-DnsClientServerAddress -InterfaceAlias $IFNAME -ServerAddresses ($IP2, "127.0.0.1")
-Set-DnsServerForwarder -IPAddress $DNSForwarders
-
 # Install required packages
 Write-Host "Installing required features"
 Install-WindowsFeature -Name AD-Domain-Services, DNS -IncludeManagementTools
+
+# DNS
+Set-DnsClientServerAddress -InterfaceAlias $IFNAME -ServerAddresses ($IP2, "127.0.0.1")
+Set-DnsServerForwarder -IPAddress $DNSForwarders
 
 # Disable Firewall
 Set-NetFirewallProfile -Profile Domain, Public, Private -Enabled False

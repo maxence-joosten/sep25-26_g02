@@ -4,7 +4,7 @@
 # Variables
 $REVERSE = "102.168.192.in-addr.arpa"
 $RP_IP = "192.168.102.236"
-$RANGE = "192.168.102.128"
+# $RANGE = "192.168.102.128"
 $DOMAIN = "g02-syndus.internal"
 $DNSForwarders = @("1.1.1.1", "1.0.0.1")
 

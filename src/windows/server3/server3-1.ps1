@@ -11,11 +11,13 @@ $PASS = "Password@123"
 # Static IP
 Write-Host "Configuring IP"
 netsh interface ip set address name=$IFNAME static $IP 255.255.255.224 $GW
-netsh interface ip set dns name=$IFNAME static $IP
 
 # Install required packages
 Write-Host "Installing required features"
 Install-WindowsFeature -Name AD-Domain-Services, DNS -IncludeManagementTools
+
+# DNS
+Set-DnsClientServerAddress -InterfaceAlias $IFNAME -ServerAddresses $IP
 
 # Disable Firewall
 Set-NetFirewallProfile -Profile Domain, Public, Private -Enabled False
