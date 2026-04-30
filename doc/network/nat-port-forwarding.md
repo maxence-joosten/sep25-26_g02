@@ -10,14 +10,14 @@ Expose the reverse proxy in the DMZ to the campus network through the uplink rou
   - R1: 172.22.200.2/16
   - R2: 172.22.200.102/16
 - Incoming traffic on ports 80 and 443 is forwarded to the reverse proxy in VLAN 11:
-  - DMZ reverse proxy: 192.168.102.210
+  - DMZ reverse proxy: 192.168.102.236
 
 ## NAT rules
 
 - Source NAT is enabled for internal client traffic.
 - Static port forwarding is configured for:
-  - TCP 80 to 192.168.102.210:80
-  - TCP 443 to 192.168.102.210:443
+  - TCP 80 to 192.168.102.236:80
+  - TCP 443 to 192.168.102.236:443
 
 ## DNS
 

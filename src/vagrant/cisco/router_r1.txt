@@ -65,8 +65,11 @@ ip dhcp pool EMPLOYEES
  dns-server 192.168.102.196
 
 ! NAT
-access-list 1 permit 192.168.102.128 0.0.0.127
-ip nat inside source list 1 interface g0/0/0 overload
+ access-list 1 permit 192.168.102.128 0.0.0.127
+ ip nat inside source list 1 interface g0/0/0 overload
+ no ip http server
+ no ip http secure-server
+ ip http secure-port 8443
 
 ! Port forwarding to RP
  ip nat inside source static tcp 192.168.102.236 80 interface g0/0/0 80

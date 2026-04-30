@@ -88,7 +88,7 @@ tcp  192.168.102.253:5780  192.168.102.199:35842 20.190.160.27:443     20.190.16
 
 ### Procedure:
 
-1. From the end device, run `ping 192.168.102.210` in PowerShell.
+1. From the end device, run `ping 192.168.102.236` in PowerShell.
 
 ### Expected Result:
 

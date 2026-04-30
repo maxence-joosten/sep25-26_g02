@@ -70,12 +70,12 @@ ip access-list extended MGMT_ONLY
  deny ip any any
 
 ip access-list extended DMZ_TO_SERVERS
- permit tcp host 192.168.102.210 host 192.168.102.197 eq 80
- permit tcp host 192.168.102.210 host 192.168.102.201 eq 3306
+ permit tcp host 192.168.102.236 host 192.168.102.197 eq 80
+ permit tcp host 192.168.102.236 host 192.168.102.201 eq 3306
  deny ip any any
 
  ip access-list extended INTERNET_IN
- permit tcp any host 192.168.102.210 eq 443
+ permit tcp any host 192.168.102.236 eq 443
  deny ip any 192.168.102.192 0.0.0.15
  deny ip any 192.168.102.128 0.0.0.63
  deny ip any 192.168.102.217 0.0.0.7
