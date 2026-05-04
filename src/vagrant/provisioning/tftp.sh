@@ -1,4 +1,4 @@
-#!/bin/bash
+d#!/bin/bash
 
 #------------------------------------------------------------------------------
 # Bash settings
@@ -43,10 +43,11 @@ source ${PROVISIONING_SCRIPTS}/common.sh
 
 sudo setenforce 1
 
-log "Starting TFTP server setup on ${HOSTNAME}"
+log "Starting TFTP and PXE server setup on ${HOSTNAME}"
 
-log "Installing TFTP server and client packages"
-dnf install -y tftp-server tftp || error "Failed to install TFTP packages"
+log "Installing TFTP, HTTP and Syslinux packages"
+dnf install -y epel-release || error "Failed to install epel-release"
+dnf install -y tftp-server tftp syslinux httpd wget || error "Failed to install packages"
 
 log "Configuring TFTP server"
 
@@ -55,7 +56,7 @@ cp /usr/lib/systemd/system/tftp.service "${TFTP_SERVICE_FILE}" || error "Failed 
 cp /usr/lib/systemd/system/tftp.socket "${TFTP_SOCKET_FILE}" || error "Failed to copy tftp.socket"
 
 log "Configuring TFTP service file"
-cat <<EOF > "${TFTP_SERVICE_FILE}"
+cat <<EOF >"${TFTP_SERVICE_FILE}"
 [Unit]
 Description=Tftp Server
 Requires=tftp.socket
@@ -72,27 +73,50 @@ EOF
 
 log "Creating TFTP directory and setting permissions"
 mkdir -p "${TFTP_DIR}" || error "Failed to create TFTP directory"
+mkdir -p "${TFTP_DIR}/pxelinux.cfg" || error "Failed to create pxelinux.cfg directory"
+mkdir -p "${TFTP_DIR}/images" || error "Failed to create images directory"
 chmod 777 "${TFTP_DIR}" || error "Failed to set permissions for TFTP directory"
 
 # Fix SELinux issues so it is enforcing and allowing TFTP
 if command -v getenforce &>/dev/null && [[ "$(getenforce)" != "Disabled" ]]; then
-    log "Applying SELinux permissions for TFTP"
-    setsebool -P tftp_home_dir 1
-    setsebool -P tftp_anon_write 1
-    restorecon -Rv "${TFTP_DIR}"
+        log "Applying SELinux permissions for TFTP"
+        setsebool -P tftp_home_dir 1
+        setsebool -P tftp_anon_write 1
+        restorecon -Rv "${TFTP_DIR}"
 fi
+
+log "Setting up PXE Bootloader files"
+cp -r /usr/share/syslinux/* "${TFTP_DIR}/" || error "Failed to copy syslinux files"
+
+cat <<EOF >"${TFTP_DIR}/pxelinux.cfg/default"
+default menu.c32
+prompt 0
+timeout 300
+ONTIMEOUT local
+
+menu title Syndus PXE Boot Menu
+
+label local
+    menu label Boot from local hard drive
+    localboot 0
+
+label thin_client
+    menu label Start Syndus Thin Client
+    kernel images/vmlinuz
+    append initrd=images/initrd.img root=nfs:192.168.102.206:/data/thin_root ro
+EOF
 
 log "Copying switch and router config files from shared folder"
 if [[ -d "${SHARED_FOLDER}" ]]; then
-    cp "${SHARED_FOLDER}"/*.txt "${TFTP_DIR}/" || error "Failed to copy config files"
-    log "Config files copied successfully"
+        cp "${SHARED_FOLDER}"/*.txt "${TFTP_DIR}/" || error "Failed to copy config files"
+        log "Config files copied successfully"
 else
-    error "Shared folder ${SHARED_FOLDER} does not exist"
+        error "Shared folder ${SHARED_FOLDER} does not exist"
 fi
 
-log "Reloading systemd and starting TFTP service"
+log "Reloading systemd and starting TFTP & HTTP service"
 systemctl daemon-reload
-systemctl enable --now tftp.socket tftp.service || error "Failed to enable and start TFTP service"
+systemctl enable --now tftp.socket tftp.service httpd || error "Failed to enable and start services"
 systemctl enable tftp.service
 
 sudo systemctl stop firewalld
@@ -101,4 +125,4 @@ log "Verifying TFTP service status"
 sudo systemctl start tftp
 systemctl status tftp.socket || error "TFTP service is not running"
 
-log "TFTP server setup completed successfully"
+log "TFTP and PXE server setup completed successfully"
