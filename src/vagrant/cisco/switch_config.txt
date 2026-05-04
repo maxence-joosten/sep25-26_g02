@@ -38,6 +38,13 @@ interface range fa0/13-18
  spanning-tree portfast
  no shutdown
 
+interface fa0/13
+ description Merged Web and TFTP Server
+ switchport mode trunk
+ switchport tringk native vlan 33
+ switchport trunk allowed vlan 1,33
+ spanning-tree portfast trunk
+
 interface range fa0/19-24
  switchport mode access
  switchport access vlan 22

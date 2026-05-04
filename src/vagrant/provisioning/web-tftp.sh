@@ -24,8 +24,20 @@ readonly PROVISIONING_FILES="${PROVISIONING_SCRIPTS}/files/${HOSTNAME}"
 
 export PROVISIONING_SCRIPTS PROVISIONING_FILES
 
-WORDPRESS_CONFIG_ORIGIN="/vagrant/provisioning/files/web/wp-config.php"
+# WEB VARS
+WORDPRESS_CONFIG_ORIGIN="${PROVISIONING_FILES}/wp-config.php"
 WORDPRESS_CONFIG_DESTINATION="/var/www/html/wp-config.php"
+
+# TFTP VARS
+# TFTP directory
+readonly TFTP_DIR="/var/lib/tftpboot"
+
+# Shared folder containing switch and router config files
+readonly SHARED_FOLDER="/vagrant/cisco"
+
+# TFTP service and socket files
+readonly TFTP_SERVICE_FILE="/etc/systemd/system/tftp.service"
+readonly TFTP_SOCKET_FILE="/etc/systemd/system/tftp.socket"
 
 #------------------------------------------------------------------------------
 # "Imports"
@@ -39,7 +51,7 @@ source ${PROVISIONING_SCRIPTS}/common.sh
 # Provision server
 #------------------------------------------------------------------------------
 install_web() {
-    log "Starting server specific provisioning tasks on ${HOSTNAME}"
+    log "Starting server specific provisioning tasks on ${HOSTNAME} for web"
 
     # Installing packages
 
@@ -61,13 +73,6 @@ install_web() {
 
     log "Enabling Apache (httpd) service..."
     sudo systemctl enable --now httpd
-
-    # Firewall configuration
-
-    log "Configuring firewall..."
-    sudo firewall-cmd --add-service=http --permanent
-    sudo firewall-cmd --add-service=https --permanent
-    sudo firewall-cmd --reload
 
     # SELinux configuration
 
@@ -119,7 +124,7 @@ install_web() {
 install_tftp() {
     sudo setenforce 1
 
-    log "Starting TFTP server setup on ${HOSTNAME}"
+    log "Starting TFTP server setup on ${HOSTNAME} for tftp"
 
     log "Installing TFTP server and client packages"
     dnf install -y tftp-server tftp || error "Failed to install TFTP packages"
@@ -138,12 +143,25 @@ Requires=tftp.socket
 Documentation=man:in.tftpd
 
 [Service]
-ExecStart=/usr/sbin/in.tftpd -c -p -s ${TFTP_DIR}
+ExecStart=/usr/sbin/in.tftpd -c -p -a 192.168.102.229 -s ${TFTP_DIR}
 StandardInput=socket
 
 [Install]
 WantedBy=multi-user.target
 Also=tftp.socket
+EOF
+
+    log "Configuring TFTP socket file"
+    cat <<EOF > "${TFTP_SOCKET_FILE}"
+[Unit]
+Description=Tftp Server Activation Socket
+
+[Socket]
+# This ensures the port ONLY opens on your VLAN 1 IP
+ListenDatagram=192.168.102.229:69
+
+[Install]
+WantedBy=sockets.target
 EOF
 
     log "Creating TFTP directory and setting permissions"
@@ -171,8 +189,6 @@ EOF
     systemctl enable --now tftp.socket tftp.service || error "Failed to enable and start TFTP service"
     systemctl enable tftp.service
 
-    sudo systemctl stop firewalld
-
     log "Verifying TFTP service status"
     sudo systemctl start tftp
     systemctl status tftp.socket || error "TFTP service is not running"
@@ -180,3 +196,50 @@ EOF
     log "TFTP server setup completed successfully"
 }
 
+config_interfaces() {
+    log "Configuring interfaces"
+    # remove existing profiles
+    nmcli con delete enp0s8 >/dev/null 2>&1 || true
+    nmcli con delete enp0s8.1 >/dev/null 2>&1 || true
+
+    # Add physical interface (VLAN 33)
+    nmcli con add type ethernet con-name enp0s8 ifname enp0s8 \
+        ip4 192.168.102.203/27 gw4 192.168.102.193
+
+    # Add VLAN 1
+    nmcli con add type vlan con-name enp0s8.1 dev enp0s8 id 1 \
+        ip4 192.168.102.229/29
+
+
+    nmcli con up enp0s8
+    nmcli con up enp0s8.1
+}
+
+firewall_config() {
+    log "Configuring firewall zones and services..."
+
+    # Assign interfaces to zones
+    sudo firewall-cmd --permanent --zone=public --add-interface=enp0s8
+    sudo firewall-cmd --permanent --zone=internal --add-interface=enp0s8.1
+
+    # Web traffic:
+    # Only allowed on the native/public interface
+    sudo firewall-cmd --permanent --zone=public --add-service=http
+    sudo firewall-cmd --permanent --zone=public --add-service=https
+
+    # TFTP Traffic:
+    # Only allowed on the VLAN 1/internal interface
+    sudo firewall-cmd --permanent --zone=internal --add-service=tftp
+
+    sudo firewall-cmd --reload
+    log "Firewall configuration complete."
+}
+
+main() {
+    config_interfaces
+    install_web
+    install_tftp
+    firewall_config
+}
+
+main
