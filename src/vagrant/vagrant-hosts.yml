@@ -60,11 +60,12 @@
   netmask: 255.255.255.224
   intnet: vlan33
 
-- name: web
+- name: web-tftp
   box: bento/almalinux-10
   ip: 192.168.102.203
   netmask: 255.255.255.224
   intnet: vlan33
+  auto_config: false
 
 - name: nextcloud
   box: bento/almalinux-10
@@ -98,11 +99,11 @@
       port: 6
 
 # VLAN 1
-- name: tftp
-  box: bento/almalinux-10
-  ip: 192.168.102.229
-  netmask: 255.255.255.248
-  intnet: vlan1
+# - name: tftp
+#   box: bento/almalinux-10
+#   ip: 192.168.102.229
+#   netmask: 255.255.255.248
+#   intnet: vlan1
 
 # VLAN 11
 - name: reverse-proxy
