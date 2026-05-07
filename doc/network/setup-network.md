@@ -26,7 +26,8 @@
 
 1. connect _ethernet cable_ for console lines
 
-- **R1** -> `t/7`
+- **R1** -> `t/6`
+- **R2** -> `t/7`
 - **main_switch** -> `t/8`
 
 ## Configuration setup
@@ -96,7 +97,6 @@ ip tftp source-interface GigabitEthernet0/0/1
 exit
 
 ```
-
 
 ### 5. Verify Connectivity
 
