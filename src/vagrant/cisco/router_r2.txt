@@ -2,7 +2,7 @@ enable
 configure terminal
 
 hostname R2
-no ip domain-lookup
+no ip domain lookup
 
 ! WAN
 
