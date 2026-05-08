@@ -124,6 +124,13 @@ sudo firewall-cmd --add-service=mountd --permanent
 sudo firewall-cmd --add-service=rpc-bind --permanent
 sudo firewall-cmd --reload
 
+echo '>>> Step 7.0: Generate Minimal Thin Client OS'
+
+if [ ! -f "/data/thin_root/etc/os-release" ]; then
+        sudo dnf --installroot=/data/thin_root install -y almalinux-release systemd dnf NetworkManager iputils xorg-x11-server-Xorg xinit openbox firefox gedit
+        sudo chroot /data/thin_root passwd -d root
+fi
+
 echo '===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ====='
 echo '===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ====='
 echo 'Done'
@@ -135,4 +142,3 @@ echo '- Raid status: cat /proc/mdstat'
 echo '- Details RAID 1: sudo mdadm --detail /dev/md0'
 echo '- Details RAID 5: sudo mdadm --detail /dev/md1'
 echo '- Disk free: df -h /data'
-

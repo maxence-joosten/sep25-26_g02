@@ -77,6 +77,11 @@ mkdir -p "${TFTP_DIR}/pxelinux.cfg" || error "Failed to create pxelinux.cfg dire
 mkdir -p "${TFTP_DIR}/images" || error "Failed to create images directory"
 chmod 777 "${TFTP_DIR}" || error "Failed to set permissions for TFTP directory"
 
+log "Copying over necessary files"
+cp /boot/vmlinuz-$(uname -r) "${TFTP_DIR}/images/vmlinuz" || error "Failed to copy vmlinuz"
+cp /boot/initramfs-$(uname -r).img "${TFTP_DIR}/images/initrd.img" || error "Failed to copy initrd.img"
+chmod 755 "${TFTP_DIR}/images/"* || error "Failed to set permissions on images"
+
 # Fix SELinux issues so it is enforcing and allowing TFTP
 if command -v getenforce &>/dev/null && [[ "$(getenforce)" != "Disabled" ]]; then
         log "Applying SELinux permissions for TFTP"
