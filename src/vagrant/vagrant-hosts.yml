@@ -75,7 +75,7 @@
 - name: enterprise-storage
   box: bento/almalinux-10
   ip: 192.168.102.206
-  netmask: 255.255.255.193
+  netmask: 255.255.255.224
   intnet: vlan33
   disks:
     - file: os_disk_1.vdi
