@@ -28,5 +28,5 @@ This documument gives an overview of the expansions of the assignment.
 - [ ] IoT smart
 - [x] db high-availability
 - [x] enterprise storage
-- [~] pxe boot
+- [/] pxe boot
 - [x] english
