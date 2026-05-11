@@ -23,11 +23,12 @@ Start VMs:
 > **VLAN 1**
 
 Start VMs:
-- `web-tftp` (**do first!**)
+- `reverse-proxy`
 
 Setup network:
 - Wait for tftp to be up
 - Follow [Setup guide](../network/setup-network.md)
+    - router configs
 
 ### Matthias
 
@@ -41,7 +42,10 @@ Start VMs:
 > **VLAN 11**
 
 Start VMs:
-- `reverse-proxy`
+- `web-tftp` (**do first!**)
+
+- Follow [Setup guide](../network/setup-network.md)
+    - switch configs
 
 ## Testing
 
