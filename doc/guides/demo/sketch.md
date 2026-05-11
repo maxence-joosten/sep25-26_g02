@@ -7,7 +7,6 @@
 > **VLAN 33**
 
 Start VMs:
-- `web-tftp` (**do first!**)
 - `db=lb`, `db1`, `db2`, `db3`
 - `nextcloud`
 
@@ -23,8 +22,10 @@ Start VMs:
 
 > **VLAN 1**
 
-Setup network:
+Start VMs:
+- `web-tftp` (**do first!**)
 
+Setup network:
 - Wait for tftp to be up
 - Follow [Setup guide](../network/setup-network.md)
 
