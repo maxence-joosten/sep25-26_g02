@@ -82,28 +82,28 @@ ip route 0.0.0.0 0.0.0.0 172.22.255.254
 
 ! ---------- MGMT ----------
 ip access-list extended MGMT_ONLY
-permit ip host 192.168.102.229 host 192.168.102.228
-permit ip host 192.168.102.228 host 192.168.102.229
+permit udp any any eq 1985
+permit ip any 224.0.0.0 15.255.255.255
+permit ip 192.168.102.224 0.0.0.7 192.168.102.224 0.0.0.7
 deny ip any any
 
 ! ---------- DMZ → SERVERS ----------
 ip access-list extended DMZ_TO_SERVERS
-permit tcp host 192.168.102.236 host 192.168.102.197 eq 80
-permit tcp host 192.168.102.236 host 192.168.102.200 eq 3306
+permit udp any any eq 1985
+permit ip any 224.0.0.0 15.255.255.255
+permit icmp host 192.168.102.236 any
+permit tcp host 192.168.102.236 192.168.102.192 0.0.0.31 eq 80
 deny ip any any
+
 
 ! ---------- INTERNET IN ----------
 ip access-list extended INTERNET_IN
 ! NAT public → webserver
 permit tcp any host 172.22.200.102 eq 80
 permit tcp any host 172.22.200.102 eq 443
-
-! block internal networks
-deny ip any 192.168.102.192 0.0.0.31
-deny ip any 192.168.102.128 0.0.0.63
-deny ip any 192.168.102.232 0.0.0.7
-deny ip any 192.168.102.224 0.0.0.7
-
+permit icmp any any echo-reply
+permit icmp any any time-exceeded
+permit icmp any any unreachable
 deny ip any any
 
 ! ---------- EMPLOYEES ----------
