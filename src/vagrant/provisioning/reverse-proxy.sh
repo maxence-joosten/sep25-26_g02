@@ -39,7 +39,8 @@ source ${PROVISIONING_SCRIPTS}/common.sh
 
 install_required_packages() {
     sudo dnf install -y \
-        openssl
+        openssl \
+        nvim
 }
 
 is_nginx_installed() {
