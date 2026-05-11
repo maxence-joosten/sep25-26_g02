@@ -256,6 +256,7 @@ firewall_config() {
     done
     sudo firewall-cmd --permanent --zone=public --add-service=http
     sudo firewall-cmd --permanent --zone=public --add-service=https
+    sudo firewall-cmd --permanent --zone=public --add-service=ssh
 
     # Internal zone: remove all default services, then add only tftp
     local int_defaults
@@ -269,11 +270,6 @@ firewall_config() {
     sudo firewall-cmd --permanent --zone=public --add-interface=enp0s8
     sudo firewall-cmd --permanent --zone=internal --add-interface=enp0s8.1
 
-    # --- Explicitly block all inter-zone forwarding ---
-    sudo firewall-cmd --permanent --new-policy=deny-all-forward || true   # may already exist
-    sudo firewall-cmd --permanent --policy=deny-all-forward --add-ingress-zone=HOST   || true
-    sudo firewall-cmd --permanent --policy=deny-all-forward --add-egress-zone=ANY     || true
-    sudo firewall-cmd --permanent --policy=deny-all-forward --set-target=REJECT
 
     # --- Disable IP forwarding so the kernel cannot route between VLANs ---
     sudo sysctl -w net.ipv4.ip_forward=0
@@ -301,10 +297,6 @@ verify() {
     log "--- Firewall: internal (enp0s8.1) ---"
     echo "  Services:   $(sudo firewall-cmd --zone=internal --list-services)"
     echo "  Interfaces: $(sudo firewall-cmd --zone=internal --list-interfaces)"
-
-    log ""
-    log "--- Inter-zone policy ---"
-    echo "  deny-all-forward: $(sudo firewall-cmd --policy=deny-all-forward --get-target 2>/dev/null || echo missing)"
 
     log ""
     log "--- IP forwarding ---"
