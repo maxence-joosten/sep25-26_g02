@@ -98,26 +98,41 @@ interface g0/0/1.1
 
 ! ---------- MGMT ----------
 ip access-list extended MGMT_ONLY
-permit udp any any eq 1985
-permit ip any 224.0.0.0 15.255.255.255
+permit udp 192.168.102.224 0.0.0.7 any eq 1985
+permit ip 192.168.102.224 0.0.0.7 224.0.0.0 15.255.255.255
 permit ip 192.168.102.224 0.0.0.7 192.168.102.224 0.0.0.7
-deny ip any any
+
+permit udp host 192.168.102.229 192.168.102.128 0.0.0.63
+permit tcp host 192.168.102.229 eq 80 192.168.102.128 0.0.0.63
+
+deny ip any any log
 
 ! ---------- DMZ → SERVERS ----------
 ip access-list extended DMZ_TO_SERVERS
-permit udp any any eq 1985
-permit ip any 224.0.0.0 15.255.255.255
-permit icmp host 192.168.102.236 any
-permit tcp host 192.168.102.236 192.168.102.192 0.0.0.31 eq 80
-deny ip any any
+
+ permit icmp host 192.168.102.236 any echo
+ permit icmp any host 192.168.102.236 echo-reply
+
+ permit tcp host 192.168.102.236 host 192.168.102.203 eq 80
+ permit tcp host 192.168.102.236 host 192.168.102.203 eq 443
+
+ ! Reverse proxy -> nextcloud
+ permit tcp host 192.168.102.236 host 192.168.102.204 eq 80
+ permit tcp host 192.168.102.236 host 192.168.102.204 eq 443
+ 
+deny ip any any log 
 
 ! ---------- INTERNET IN ----------
 ip access-list extended INTERNET_IN
  permit tcp any host 172.22.200.2 eq 80
  permit tcp any host 172.22.200.2 eq 443
+
+ permit udp any host 172.22.200.2 eq 53
+
  permit icmp any any echo-reply
- permit icmp any any time-exceeded
  permit icmp any any unreachable
+ permit icmp any any time-exceeded
+
  deny ip any any
 
 ! ---------- EMPLOYEES ----------
@@ -135,7 +150,7 @@ permit tcp 192.168.102.128 0.0.0.63 any eq 53
 permit udp 192.168.102.128 0.0.0.63 host 192.168.102.229 eq 69
 permit tcp 192.168.102.128 0.0.0.63 host 192.168.102.229 eq 80
 
-deny ip any any
+deny ip any any log
 
 ! INTERFACE TOEPASSING
 
@@ -148,8 +163,9 @@ ip access-group INTERNET_IN in
 interface g0/0/1.11
 ip access-group DMZ_TO_SERVERS in
 
-interface g0/0/1.33
+interface g0/0/1.22
 ip access-group EMPLOYEES_OUT in
+
 
  
 end
