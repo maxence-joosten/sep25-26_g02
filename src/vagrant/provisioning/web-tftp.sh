@@ -270,8 +270,7 @@ firewall_config() {
     sudo firewall-cmd --permanent --zone=internal --add-interface=enp0s8.1
 
     # --- Explicitly block all inter-zone forwarding ---
-    sudo firewall-cmd --permanent --new-policy=deny-all-forward \
-        --reject-icmp=no-route || true   # may already exist
+    sudo firewall-cmd --permanent --new-policy=deny-all-forward || true   # may already exist
     sudo firewall-cmd --permanent --policy=deny-all-forward --add-ingress-zone=HOST   || true
     sudo firewall-cmd --permanent --policy=deny-all-forward --add-egress-zone=ANY     || true
     sudo firewall-cmd --permanent --policy=deny-all-forward --set-target=REJECT

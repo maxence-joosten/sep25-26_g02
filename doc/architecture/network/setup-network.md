@@ -37,7 +37,7 @@
 Start the TFTP server environment.
 
 ```bash
-vagrant up TFTP
+vagrant up web-tftp
 
 ```
 
@@ -56,6 +56,7 @@ interface vlan 1
 exit
 interface fa0/13
   switchport mode trunk
+  switchport trunk native vlan 33
   switchport trunk allowed vlan 1,33
   spanning-tree portfast trunk
 exit
