@@ -1,53 +1,44 @@
-# System Engineering Project - documentatie
+# SEP — Documentation
 
-This is the documentation of our group assignment. Welcome to the visitors. Have fun and keep clean for the maintainers.
+Documentation for the System Engineering Project group assignment.
 
-<!-- Zie [ook de info ivm verwachte resultaten](../info/README.md#verwacht-resultaat) voor een meer gedetailleerde oplijsting van wat hier thuishoort. -->
+---
 
-## TOC
+## Project
 
-- [Rules](./rules.md)
-- [QnA](./qna.md)
+| Document | Description |
+|---|---|
+| [Rules](./project/rules.md) | Project rules and agreements |
+| [Q&A](./project/qna.md) | Questions & answers |
+| [Expansions](./project/expansions.md) | Planned extensions and future work |
+| [Templates](./project/templates/) | Reusable templates (test plan, test report, lastenboek, VM skeleton) |
+| [Meeting notes](./project/meetings/) | Preparation notes and session recaps |
 
-### Technical information
+## Architecture
 
-- [Network addresses](./network/adresses.md)
+| Document | Description |
+|---|---|
+| [Network addresses](./architecture/network/adresses.md) | IP addressing tables per iteration |
+| [Network setup guide](./architecture/network/setup-network.md) | Step-by-step network setup |
+| [NAT port forwarding](./architecture/network/nat-port-forwarding.md) | NAT/port-forwarding config |
+| [VM docs](./architecture/vms/) | Per-VM design, config, and deployment instructions |
 
-- [VM Inforamtion](./vms/)
-  - In-depth inforamation each VM
+## Testing
 
-### Testing
+| Document | Description |
+|---|---|
+| [Testing overview](./testing/README.md) | How to run and record test plans |
+| [Test plans](./testing/) | Templates for each component (web, DB, network, …) |
+| [Results](./testing/results/) | Completed test runs |
+| [Examples](./testing/examples/) | Sample test plan & test report |
 
-- [Testing](./testing/)
-  - Testing instructions and results
-  - [Past results](./testing/results/)
+## Guides
 
-### Guides
-
-- [Vagrant guides](./vagrant/)
-  - Guides for vagrant itself
-  - [Adding hosts](./vagrant/add-host.md)
-  - [Copying local files to vm](./vagrant/copying-files.md)
-  - [Nextcloud - no DNS](./vagrant/nextcloud-no-dns.md)
-  - [def-route script](./vagrant/def-route-script.md)
-
-- Setup guides
-  - [Setup the network](./setup-guides/setup-network.md)
-  - Each vm also has a `3. Deployment & Provisioning` section where the setup is explained. This can be found under [VM Information](./vms/)
-
-### Helper files
-
-- [Meeting notes](./meetings/)
-  - Notes to use during meetings
-  - Can be used to add bulletpoints to help during meetings if we feel that this is needed
-  - Notes/comments can also be added to reflect on later
-
-- [Demo](./demo/)
-  - Collection of files for the demos
-  - It hold the guides (The steps we need to take for the demo) and the issues we come across (both during testing phases and the demo itself)
-
-- [Examples](./examples/)
-  - Collection of examples of some files.
-
-- [Templates](./templates/)
-  - Collection of templates
+| Document | Description |
+|---|---|
+| [Adding hosts](./guides/vagrant/add-host.md) | Add a host entry via Vagrant |
+| [Copying files to a VM](./guides/vagrant/copying-files.md) | Transfer local files into a VM |
+| [Nextcloud without DNS](./guides/vagrant/nextcloud-no-dns.md) | Nextcloud setup on IP only |
+| [Def-route script](./guides/vagrant/def-route-script.md) | Custom default-route script |
+| [Provisioning order](./guides/vagrant/provisioning-order.md) | Controlling VM boot/provision order |
+| [Demo guides](./guides/demo/) | Demo walk-throughs and issue logs |

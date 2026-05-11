@@ -30,7 +30,7 @@ REVERSE_PROXY_IP="192.168.102.236"
 INSTALL_DIR="/var/www/nextcloud"
 NEXTCLOUD_ARCHIVE_URL="https://download.nextcloud.com/server/releases/latest.tar.bz2"
 
-NEXTCLOUD_ADMIN_USER="ncadmin"
+NEXTCLOUD_ADMIN_USER="admin"
 NEXTCLOUD_ADMIN_PASSWORD="admin"
 NEXTCLOUD_LOCAL_USER="student1"
 NEXTCLOUD_LOCAL_USER_PASSWORD="25Student26"

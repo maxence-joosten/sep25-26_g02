@@ -2,7 +2,7 @@ enable
 configure terminal
 
 hostname R2
-no ip domain-lookup
+no ip domain lookup
 
 ! WAN
 
@@ -63,6 +63,8 @@ ip dhcp pool EMPLOYEES
  network 192.168.102.128 255.255.255.192
  default-router 192.168.102.129
  dns-server 192.168.102.196
+ next-server 192.168.102.229
+ bootfile pxelinux.0
 
 ! NAT (backup ook actief bij failover)
  access-list 1 permit 192.168.102.128 0.0.0.127
@@ -116,6 +118,10 @@ permit tcp 192.168.102.128 0.0.0.63 any eq 443
 
 permit udp 192.168.102.128 0.0.0.63 any eq 53
 permit tcp 192.168.102.128 0.0.0.63 any eq 53
+
+! PXE Boot toegang (TFTP & HTTP)
+permit udp 192.168.102.128 0.0.0.63 host 192.168.102.229 eq 69
+permit tcp 192.168.102.128 0.0.0.63 host 192.168.102.229 eq 80
 
 deny ip any any
 

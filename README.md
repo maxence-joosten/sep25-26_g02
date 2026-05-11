@@ -19,7 +19,7 @@ This is the repository for System Engineering Project.
   <!-- Markdown comments. -->
 <!-- Open deze met een teksteditor en vervang deze door wat er gevraagd wordt. Previews tonen deze comments default niet, vandaar dat het belangrijk is om een teksteditor te gebruiken. -->
 
-## Inhoud GitHub repo
+## Contents GitHub repo
 
 - [doc/](./doc/README.md): Documentation written by the team.
 - [info/](./info/README.md): Information about the assignment and practical orginization of the subject (studiewijzer).
