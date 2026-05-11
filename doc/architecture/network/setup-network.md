@@ -51,13 +51,17 @@ The switch must be active first to allow the Router to communicate with the TFTP
 enable
 conf t
 interface vlan 1
- ip address 192.168.102.228 255.255.255.248
- no shutdown
+  ip address 192.168.102.228 255.255.255.248
+  no shutdown
 exit
-# Ensure the physical ports are active
+interface fa0/13
+  switchport mode trunk
+  switchport trunk allowed vlan 1,33
+  spanning-tree portfast trunk
+exit
 interface g0/1
- no shutdown
- spanning-tree portfast
+  no shutdown
+  spanning-tree portfast
 exit
 
 ```
