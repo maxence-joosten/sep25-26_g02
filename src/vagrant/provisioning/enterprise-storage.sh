@@ -43,7 +43,6 @@ log "Starting server specific provisioning tasks on ${HOSTNAME}"
 # == ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ==
 
 echo '>>> Step 0: Installs'
-# Install packages. Add more if you want!
 sudo dnf install -y epel-release
 sudo dnf update -y
 
@@ -114,8 +113,8 @@ sudo dnf install -y nfs-utils
 sudo mkdir -p /data/thin_root
 sudo chmod 777 /data/thin_root
 
-# Export this folder exclusively to VLAN 22 (Employees)
-echo "/data/thin_root 192.168.102.128/26(ro,sync,no_root_squash)" | sudo tee -a /etc/exports
+# Export this folder exclusively to VLAN 22 (Employees) met READ-WRITE (rw) rechten
+echo "/data/thin_root 192.168.102.128/26(rw,sync,no_root_squash)" | sudo tee -a /etc/exports
 
 # Enable and start NFS services
 sudo systemctl enable --now nfs-server
@@ -124,18 +123,35 @@ sudo firewall-cmd --add-service=mountd --permanent
 sudo firewall-cmd --add-service=rpc-bind --permanent
 sudo firewall-cmd --reload
 
-echo '>>> Step 7.0: Generate Minimal Thin Client OS'
+echo '>>> Step 7.0: Generate Minimal Thin Client OS (Wayland/Weston)'
 
 if [ ! -f "/data/thin_root/etc/os-release" ]; then
-        log "Building AlmaLinux OS in /data/thin_root... (This will take a few minutes!)"
+        log "Building AlmaLinux 10 OS in /data/thin_root... (This will take a few minutes!)"
 
-        sudo dnf --installroot=/data/thin_root --releasever=9 --nogpgcheck install -y almalinux-release epel-release systemd dnf NetworkManager iputils xorg-x11-server-Xorg xinit openbox firefox gedit passwd
+        sudo dnf --installroot=/data/thin_root --releasever=10 --nogpgcheck install -y \
+                almalinux-release \
+                epel-release \
+                systemd \
+                dnf \
+                NetworkManager \
+                iputils \
+                weston \
+                wayland-utils \
+                firefox \
+                gedit \
+                passwd
 
         sudo setenforce 0
-
         sudo chroot /data/thin_root passwd -d root
-
         sudo setenforce 1
+
+        echo "tmpfs /tmp tmpfs defaults,mode=1777 0 0" | sudo tee -a /data/thin_root/etc/fstab
+        echo "tmpfs /root tmpfs defaults,mode=0700 0 0" | sudo tee -a /data/thin_root/etc/fstab
+        echo "tmpfs /var/log tmpfs defaults 0 0" | sudo tee -a /data/thin_root/etc/fstab
+        echo "tmpfs /var/tmp tmpfs defaults 0 0" | sudo tee -a /data/thin_root/etc/fstab
+
+        echo 'export XDG_RUNTIME_DIR=/tmp' | sudo tee -a /data/thin_root/root/.bash_profile
+        echo 'weston' | sudo tee -a /data/thin_root/root/.bash_profile
 
         log "Thin Client OS built successfully."
 else
