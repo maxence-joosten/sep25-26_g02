@@ -127,8 +127,19 @@ sudo firewall-cmd --reload
 echo '>>> Step 7.0: Generate Minimal Thin Client OS'
 
 if [ ! -f "/data/thin_root/etc/os-release" ]; then
-        sudo dnf --installroot=/data/thin_root install -y almalinux-release systemd dnf NetworkManager iputils xorg-x11-server-Xorg xinit openbox firefox gedit
+        log "Building AlmaLinux OS in /data/thin_root... (This will take a few minutes!)"
+
+        sudo dnf --installroot=/data/thin_root --releasever=9 --nogpgcheck install -y almalinux-release epel-release systemd dnf NetworkManager iputils xorg-x11-server-Xorg xinit openbox firefox gedit passwd
+
+        sudo setenforce 0
+
         sudo chroot /data/thin_root passwd -d root
+
+        sudo setenforce 1
+
+        log "Thin Client OS built successfully."
+else
+        log "Thin Client OS already exists in /data/thin_root. Skipping build."
 fi
 
 echo '===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ====='
