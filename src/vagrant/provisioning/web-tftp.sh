@@ -127,7 +127,7 @@ install_tftp() {
     log "Starting TFTP server setup on ${HOSTNAME} for tftp"
 
     log "Installing TFTP server and client packages"
-    dnf install -y tftp-server tftp || error "Failed to install TFTP packages"
+    dnf install -y tftp-server tftp syslinux || error "Failed to install TFTP packages"
 
     log "Configuring TFTP server"
 
@@ -166,6 +166,8 @@ EOF
 
     log "Creating TFTP directory and setting permissions"
     mkdir -p "${TFTP_DIR}" || error "Failed to create TFTP directory"
+    mkdir -p "${TFTP_DIR}/pxelinux.cfg" || error "Failed to create pxelinux.cfg directory"
+    mkdir -p "${TFTP_DIR}/images" || error "Failed to create images directory"
     chmod 777 "${TFTP_DIR}" || error "Failed to set permissions for TFTP directory"
 
     # Fix SELinux issues so it is enforcing and allowing TFTP
@@ -196,6 +198,34 @@ EOF
     log "TFTP server setup completed successfully"
 }
 
+install_pxe() (
+    log "Copying kernel and initramfs for PXE boot"
+    cp /boot/vmlinuz-$(uname -r) "${TFTP_DIR}/images/vmlinuz" || error "Failed to copy vmlinuz"
+    cp /boot/initramfs-$(uname -r).img "${TFTP_DIR}/images/initrd.img" || error "Failed to copy initrd.img"
+    chmod 755 "${TFTP_DIR}/images/"* || error "Failed to set permissions on images"
+
+    log "Setting up PXE Bootloader files"
+    cp -r /usr/share/syslinux/* "${TFTP_DIR}/" || error "Failed to copy syslinux files"
+
+    cat <<EOF >"${TFTP_DIR}/pxelinux.cfg/default"
+default menu.c32
+prompt 0
+timeout 300
+ONTIMEOUT local
+
+menu title Syndus PXE Boot Menu
+
+label local
+    menu label Boot from local hard drive
+    localboot 0
+
+label thin_client
+    menu label Start Syndus Thin Client
+    kernel images/vmlinuz
+    append initrd=images/initrd.img root=nfs:192.168.102.206:/data/thin_root ro
+EOF
+)
+
 config_interfaces() {
     log "Configuring interfaces"
     # remove existing profiles
@@ -218,28 +248,80 @@ config_interfaces() {
 firewall_config() {
     log "Configuring firewall zones and services..."
 
-    # Assign interfaces to zones
-    sudo firewall-cmd --permanent --zone=public --add-interface=enp0s8
-    sudo firewall-cmd --permanent --zone=internal --add-interface=enp0s8.1
-
-    # Web traffic:
-    # Only allowed on the native/public interface
+    # Public zone: remove all default services, then add only http/https
+    local pub_defaults
+    pub_defaults=$(sudo firewall-cmd --zone=public --list-services)
+    for svc in ${pub_defaults}; do
+        sudo firewall-cmd --permanent --zone=public --remove-service="${svc}"
+    done
     sudo firewall-cmd --permanent --zone=public --add-service=http
     sudo firewall-cmd --permanent --zone=public --add-service=https
 
-    # TFTP Traffic:
-    # Only allowed on the VLAN 1/internal interface
+    # Internal zone: remove all default services, then add only tftp
+    local int_defaults
+    int_defaults=$(sudo firewall-cmd --zone=internal --list-services)
+    for svc in ${int_defaults}; do
+        sudo firewall-cmd --permanent --zone=internal --remove-service="${svc}"
+    done
     sudo firewall-cmd --permanent --zone=internal --add-service=tftp
+
+    # --- Assign interfaces to zones ---
+    sudo firewall-cmd --permanent --zone=public --add-interface=enp0s8
+    sudo firewall-cmd --permanent --zone=internal --add-interface=enp0s8.1
+
+    # --- Explicitly block all inter-zone forwarding ---
+    sudo firewall-cmd --permanent --new-policy=deny-all-forward \
+        --reject-icmp=no-route || true   # may already exist
+    sudo firewall-cmd --permanent --policy=deny-all-forward --add-ingress-zone=HOST   || true
+    sudo firewall-cmd --permanent --policy=deny-all-forward --add-egress-zone=ANY     || true
+    sudo firewall-cmd --permanent --policy=deny-all-forward --set-target=REJECT
+
+    # --- Disable IP forwarding so the kernel cannot route between VLANs ---
+    sudo sysctl -w net.ipv4.ip_forward=0
+    echo "net.ipv4.ip_forward = 0" | sudo tee /etc/sysctl.d/99-no-ipforward.conf
 
     sudo firewall-cmd --reload
     log "Firewall configuration complete."
+}
+
+verify() {
+    log "========== OVERVIEW =========="
+    log ""
+
+    log "--- Service Status ---"
+    for svc in httpd tftp.socket tftp.service; do
+        printf "  %-20s %s\n" "${svc}:" "$(systemctl is-active "${svc}" 2>/dev/null || echo unknown)"
+    done
+
+    log ""
+    log "--- Firewall: public (enp0s8) ---"
+    echo "  Services:   $(sudo firewall-cmd --zone=public --list-services)"
+    echo "  Interfaces: $(sudo firewall-cmd --zone=public --list-interfaces)"
+
+    log ""
+    log "--- Firewall: internal (enp0s8.1) ---"
+    echo "  Services:   $(sudo firewall-cmd --zone=internal --list-services)"
+    echo "  Interfaces: $(sudo firewall-cmd --zone=internal --list-interfaces)"
+
+    log ""
+    log "--- Inter-zone policy ---"
+    echo "  deny-all-forward: $(sudo firewall-cmd --policy=deny-all-forward --get-target 2>/dev/null || echo missing)"
+
+    log ""
+    log "--- IP forwarding ---"
+    echo "  net.ipv4.ip_forward: $(sysctl -n net.ipv4.ip_forward 2>/dev/null || echo unknown)"
+
+    log ""
+    log "==============================="
 }
 
 main() {
     config_interfaces
     install_web
     install_tftp
+    install_pxe
     firewall_config
+    verify
 }
 
 main
