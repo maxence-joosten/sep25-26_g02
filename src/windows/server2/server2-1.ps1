@@ -10,14 +10,15 @@ $IP2 = "192.168.102.196"
 $DNSForwarders = @("1.1.1.1", "1.0.0.1")
 
 # Static IP
-Write-Host "Configuring IP"
+Write-Output "Configuring IP"
 netsh interface ip set address name=$IFNAME static $IP 255.255.255.224 $GW
 
 # Install required packages
-Write-Host "Installing required features"
+Write-Output "Installing required features"
 Install-WindowsFeature -Name AD-Domain-Services, DNS -IncludeManagementTools
 
 # DNS
+Write-Output "Configuring DNS"
 Set-DnsClientServerAddress -InterfaceAlias $IFNAME -ServerAddresses ($IP2, "127.0.0.1")
 Set-DnsServerForwarder -IPAddress $DNSForwarders
 

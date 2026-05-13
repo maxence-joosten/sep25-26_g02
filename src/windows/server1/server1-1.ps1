@@ -10,17 +10,19 @@ $DOMAIN = "g02-syndus.internal"
 $PASS = "Password@123"
 
 # Static IP
-Write-Host "Configuring IP"
+Write-Output "Configuring IP"
 netsh interface ip set address name=$IFNAME static $IP 255.255.255.224 $GW
 
 # Install required packages
-Write-Host "Installing required features"
+Write-Output "Installing required features"
 Install-WindowsFeature -Name AD-Domain-Services, DNS -IncludeManagementTools
 
 # DNS
+Write-Output "Configuring DNS"
 Set-DnsClientServerAddress -InterfaceAlias $IFNAME -ServerAddresses ($IP, $IP2)
 
 # Disable Firewall
+Write-Output "Disabling Firewall"
 Set-NetFirewallProfile -Profile Domain, Public, Private -Enabled False
 
 # Promote to DC

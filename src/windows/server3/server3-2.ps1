@@ -13,9 +13,8 @@ $NEXTCLOUD_BIND_USERNAME = "nextcloud-bind"
 $NEXTCLOUD_BIND_PASSWORD = "NextcloudBind@123"
 
 # DNS
-Write-Output "Creating Forward lookup zone"
+Write-Output "Creating Forwarders"
 Add-DnsServerPrimaryZone -Name $DOMAIN -ZoneFile "$DOMAIN.DNS" -DynamicUpdate None
-
 Add-DnsServerConditionalForwarderZone -Name "g02-syndus.internal" -MasterServers "$MASTER_SERVER"
 
 Write-Output "Creating Reverse lookup zone"
