@@ -9,6 +9,10 @@
 Start VMs:
 - `reverse-proxy`
 
+- Plug in port `t/11`
+- Plug console R1 in port `t/6`
+- Plug console in port `t/7`
+
 Setup network:
 - Wait for tftp to be up
 - Follow [Setup guide](../network/setup-network.md)
@@ -21,6 +25,10 @@ Setup network:
 Start VMs:
 - `web-tftp` (**do first!**)
 
+- Plug in port `t/12`
+- Plug console in port `t/8`
+- Macbook in port `t/1-5` (for _NAT port forward_)
+
 - Follow [Setup guide](../network/setup-network.md)
     - switch configs
 
@@ -32,6 +40,8 @@ Start VMs:
 - `db-lb`, `db1`, `db2`, `db3`
 - `nextcloud`
 
+- Plug in port `t/13`
+
 - do `cd src/vagrant && vagrant up db-lb db1 db2 db3 nextcloud`
 
 ### Mauro
@@ -41,6 +51,8 @@ Start VMs:
 Start VMs:
 - `WinServ1`, `WinServ2`, `WinServ3`
 - `enterprise-storage`?
+
+- Plug in port `t/14`
 
 - Follow [win-server1 setup](../../architecture/vms/win-server1.md#3-deployment--setup)
 - Follow [win-server2 setup](../../architecture/vms/win-server2.md#3-deployment--setup)

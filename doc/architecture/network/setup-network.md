@@ -14,13 +14,15 @@
 ### Setup cables
 
 1. connect _ethernet cable_ **isp_switch** (`port 2`) to **R1** (`ge0/0/0`)
-2. connect _ethernet cable_ **R1** (`ge0/0/1`) to **main_switch** (`ge0/1`)
-3. connect _ethernet cable_ **main_switch** to **table** connections
+2. connect _ethernet cable_ **isp_switch** (`port 12`) to **R2** (`ge0/0/0`)
+3. connect _ethernet cable_ **R1** (`ge0/0/1`) to **main_switch** (`ge0/1`)
+4. connect _ethernet cable_ **R2** (`ge0/0/1`) to **main_switch** (`ge0/2`)
+5. connect _ethernet cable_ **main_switch** to **table** connections
 
 - `fe0/1` -> `t/9` (VLAN 1)
 - `fe0/7` -> `t/10` (VLAN 11)
 - `fe0/19` -> `t/11` (VLAN 22)
-- `fe0/13` -> `t/12` (VLAN 33)
+- `fe0/13` -> `t/12` (VLAN 33 & 1)
 - `fe0/14` -> `t/13` (VLAN 33)
 - `fe0/15` -> `t/14` (VLAN 33)
 
