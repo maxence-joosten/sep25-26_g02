@@ -102,8 +102,11 @@ permit udp 192.168.102.224 0.0.0.7 any eq 1985
 permit ip 192.168.102.224 0.0.0.7 224.0.0.0 15.255.255.255
 permit ip 192.168.102.224 0.0.0.7 192.168.102.224 0.0.0.7
 
+permit udp host 192.168.102.229 any eq 69
+
 permit udp host 192.168.102.229 192.168.102.128 0.0.0.63
 permit tcp host 192.168.102.229 eq 80 192.168.102.128 0.0.0.63
+permit tcp host 192.168.102.230 192.168.102.128 0.0.0.63 eq 80
 
 deny ip any any log
 
@@ -119,6 +122,11 @@ ip access-list extended DMZ_TO_SERVERS
  ! Reverse proxy -> nextcloud
  permit tcp host 192.168.102.236 host 192.168.102.204 eq 80
  permit tcp host 192.168.102.236 host 192.168.102.204 eq 443
+
+ remark Internet access
+ permit tcp 192.168.102.232 0.0.0.7 any eq 80
+ permit tcp 192.168.102.232 0.0.0.7 any eq 443
+ permit udp 192.168.102.232 0.0.0.7 any eq 53
  
 deny ip any any log 
 
@@ -137,9 +145,16 @@ ip access-list extended INTERNET_IN
 
 ! ---------- EMPLOYEES ----------
 ip access-list extended EMPLOYEES_OUT
+
+permit ip 192.168.102.192 0.0.0.31 192.168.102.192 0.0.0.31
+
+remark Employees -> Windows servers
+permit ip 192.168.102.128 0.0.0.63 host 192.168.102.196
+permit ip 192.168.102.128 0.0.0.63 host 192.168.102.197
+permit ip 192.168.102.128 0.0.0.63 host 192.168.102.198
+
 permit icmp 192.168.102.128 0.0.0.63 any echo
 permit icmp any 192.168.102.128 0.0.0.63 echo-reply
-
 permit tcp 192.168.102.128 0.0.0.63 any eq 80
 permit tcp 192.168.102.128 0.0.0.63 any eq 443
 
