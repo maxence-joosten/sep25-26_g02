@@ -1,7 +1,3 @@
-Here is a test plan for the def-route script, following the style of your existing test plans and including checks for the install location as set in vagrant-fix.sh:
-
----
-
 # Testplan
 
 - Test plan author(s): Tuur Lammens
