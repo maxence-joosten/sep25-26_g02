@@ -15,7 +15,7 @@ This documument gives an overview of the expansions of the assignment.
 
 - [x] nat port forward
 - [x] redundant router
-- [~] trunk naar bridged (tftp) vm
+- [x] trunk naar bridged (tftp) vm
 - [/] ipv6
 - [/] CA installeren en certificaten uitrollen op Windows
 - [x] redundant windows server
