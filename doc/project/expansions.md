@@ -17,7 +17,7 @@ This documument gives an overview of the expansions of the assignment.
 - [x] redundant router
 - [x] trunk naar bridged (tftp) vm
 - [/] ipv6
-- [/] CA installeren en certificaten uitrollen op Windows
+- [ ] CA installeren en certificaten uitrollen op Windows
 - [x] redundant windows server
 - [x] werken met trust
 - [ ] uigebreide GPO's

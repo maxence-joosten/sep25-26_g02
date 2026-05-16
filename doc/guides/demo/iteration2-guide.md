@@ -4,7 +4,7 @@
 
 ### Tuur
 
-> **VLAN 11**
+> **VLAN 33/1**
 
 Start VMs:
 - `cd src/vagrant && vagrant up  web-tftp` (**do first!**)
@@ -13,23 +13,23 @@ Start VMs:
 - Plug console in port `t/8`
 - Macbook in port `t/1-5` (for _NAT port forward_)
 
-- Follow [Setup guide](../network/setup-network.md)
+- Follow [Setup guide](../../architecture/network/setup-network.md)
     - switch configs
 
 ### Kobe
 
-> **VLAN 1**
+> **VLAN 1/11**
 
 Start VMs:
 - `cd src/vagrant && vagrant up reverse-proxy`
 
-- Plug in port `t/11`
+- Plug in port `t/10`
 - Plug console R1 in port `t/6`
 - Plug console in port `t/7`
 
 Setup network:
 - Wait for tftp to be up
-- Follow [Setup guide](../network/setup-network.md)
+- Follow [Setup guide](../../architecture/network/setup-network.md)
     - router configs
 
 ### Maxence
@@ -68,6 +68,9 @@ Start VMs:
 
 Start VMs:
 - `winClient`
+- `thin-client`
+
+- Plug in port `t/10`
 
 - Follow [win-client setup](../../architecture/vms/win-client.md#3-deployment--setup)
 
@@ -86,9 +89,9 @@ Start VMs:
 
 ### Reverse Proxy
 
-- [ ] Show hardening via nmap scan
-    - `nmap -sV -p 80,443 192.168.102.210`
-    - `nmap -p 80,443 --script http-banner 192.168.102.210`
+- [ ] Show hardening via nmap scan (TODO: who)
+    - `nmap -sV -p 80,443 192.168.102.236`
+    - `nmap -p 80,443 --script http-banner 192.168.102.236`
 
 ### Windows server
 
@@ -96,9 +99,12 @@ Start VMs:
 
 - [ ] Show the winserver setting
     - DNS
-    - ...
+    - AD-structure
 - [ ] display redundacy
+    - disconnect winServ1
+    - new record on winServ1 -> should also be on 1
 - [ ] display trust (?)
+    - **On winServ3:** show trust
 
 ### Wordpress
 
@@ -113,7 +119,10 @@ Start VMs:
 
 ### Enterprise storage
 
-- [ ] show (?)
+- [ ] show redundancy
+    - disconnect disk
+    - not `raid1`
+    - `mdstat` to show raid
 
 ### Nextcloud
 
@@ -132,3 +141,12 @@ Start VMs:
     - Gateway: `172.22.255.254`
     - DNS: `172.22.128.1`
 - Go to `https://sepgroup02.hogent.be`
+
+## Others
+
+### PXE Boot
+
+### IPv6
+
+### Netbox
+
