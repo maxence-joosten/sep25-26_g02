@@ -2,12 +2,26 @@
 
 ## Setup
 
+### Tuur
+
+> **VLAN 11**
+
+Start VMs:
+- `cd src/vagrant && vagrant up  web-tftp` (**do first!**)
+
+- Plug in port `t/12`
+- Plug console in port `t/8`
+- Macbook in port `t/1-5` (for _NAT port forward_)
+
+- Follow [Setup guide](../network/setup-network.md)
+    - switch configs
+
 ### Kobe
 
 > **VLAN 1**
 
 Start VMs:
-- `reverse-proxy`
+- `cd src/vagrant && vagrant up reverse-proxy`
 
 - Plug in port `t/11`
 - Plug console R1 in port `t/6`
@@ -17,20 +31,6 @@ Setup network:
 - Wait for tftp to be up
 - Follow [Setup guide](../network/setup-network.md)
     - router configs
-
-### Tuur
-
-> **VLAN 11**
-
-Start VMs:
-- `web-tftp` (**do first!**)
-
-- Plug in port `t/12`
-- Plug console in port `t/8`
-- Macbook in port `t/1-5` (for _NAT port forward_)
-
-- Follow [Setup guide](../network/setup-network.md)
-    - switch configs
 
 ### Maxence
 
