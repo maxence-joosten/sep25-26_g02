@@ -19,12 +19,12 @@ This documument gives an overview of the expansions of the assignment.
 - [/] ipv6
 - [/] CA installeren en certificaten uitrollen op Windows
 - [x] redundant windows server
-- [~] werken met trust
+- [x] werken met trust
 - [ ] uigebreide GPO's
 - [x] nextcloud server
-- [~] netbox
+- [/] netbox
 - [x] rp hardening
-- [-] IoT
+- [~] IoT
 - [ ] IoT smart
 - [x] db high-availability
 - [x] enterprise storage
