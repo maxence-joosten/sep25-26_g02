@@ -2,22 +2,6 @@
 
 ## Setup
 
-### Maxence
-
-> **VLAN 33**
-
-Start VMs:
-- `db=lb`, `db1`, `db2`, `db3`
-- `nextcloud`
-
-### Mauro
-
-> **VLAN 33**
-
-Start VMs:
-- `WinServ1`, `WinServ2`
-- `enterprise-storage`?
-
 ### Kobe
 
 > **VLAN 1**
@@ -30,13 +14,6 @@ Setup network:
 - Follow [Setup guide](../network/setup-network.md)
     - router configs
 
-### Matthias
-
-> **VLAN 22**
-
-Start VMs:
-- `winClient`
-
 ### Tuur
 
 > **VLAN 11**
@@ -47,7 +24,59 @@ Start VMs:
 - Follow [Setup guide](../network/setup-network.md)
     - switch configs
 
+### Maxence
+
+> **VLAN 33**
+
+Start VMs:
+- `db-lb`, `db1`, `db2`, `db3`
+- `nextcloud`
+
+- do `cd src/vagrant && vagrant up db-lb db1 db2 db3 nextcloud`
+
+### Mauro
+
+> **VLAN 33**
+
+Start VMs:
+- `WinServ1`, `WinServ2`, `WinServ3`
+- `enterprise-storage`?
+
+- Follow [win-server1 setup](../../architecture/vms/win-server1.md#3-deployment--setup)
+- Follow [win-server2 setup](../../architecture/vms/win-server2.md#3-deployment--setup)
+- Follow [win-server3 setup](../../architecture/vms/win-server3.md#3-deployment--setup)
+
+- do `cd src/vagrant && vagrant up enterprise-storage`
+
+- setup `iot` (TODO: setup guide?)
+
+### Matthias
+
+> **VLAN 22**
+
+Start VMs:
+- `winClient`
+
+- Follow [win-client setup](../../architecture/vms/win-client.md#3-deployment--setup)
+
 ## Testing
+
+### Network
+
+- [ ] show ACLs
+- [ ] show vlan setup
+- [ ] ping a server from a different vlan server (rp => web)
+    - unplug R1 to show redundancy
+
+### Trunk to bridged tftp
+
+- [ ] show interfaces on `web-tftp` to show isolation
+
+### Reverse Proxy
+
+- [ ] Show hardening via nmap scan
+    - `nmap -sV -p 80,443 192.168.102.210`
+    - `nmap -p 80,443 --script http-banner 192.168.102.210`
 
 ### Windows server
 
@@ -56,6 +85,8 @@ Start VMs:
 - [ ] Show the winserver setting
     - DNS
     - ...
+- [ ] display redundacy
+- [ ] display trust (?)
 
 ### Wordpress
 
@@ -68,6 +99,10 @@ Start VMs:
 - [ ] run db testing script
 - show that posts are still available
 
+### Enterprise storage
+
+- [ ] show (?)
+
 ### Nextcloud
 
 - [ ] Log in with admin account
@@ -77,3 +112,11 @@ Start VMs:
     - username: `Kobe`
     - password: `Pass@123`
 
+### NAT port forward
+
+- Plug in device in port 1-5
+- Give static ip
+    - IP: `192.168.102.2/16`
+    - Gateway: `172.22.255.254`
+    - DNS: `172.22.128.1`
+- Go to `https://sepgroup02.hogent.be`
