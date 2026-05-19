@@ -98,11 +98,29 @@ interface g0/0/1.1
 
 ! ---------- MGMT ----------
 ip access-list extended MGMT_ONLY
-permit udp 192.168.102.224 0.0.0.7 any eq 1985
-permit ip 192.168.102.224 0.0.0.7 224.0.0.0 15.255.255.255
-permit ip 192.168.102.224 0.0.0.7 192.168.102.224 0.0.0.7
-
-permit udp host 192.168.102.229 any eq 69
+ remark HSRP tussen de twee routers
+ permit udp 192.168.102.224 0.0.0.7 any eq 1985
+ permit ip 192.168.102.224 0.0.0.7 224.0.0.0 15.255.255.255
+ permit ip 192.168.102.224 0.0.0.7 192.168.102.224 0.0.0.7
+ remark SSH vanuit management VLAN naar netwerkapparatuur
+ permit tcp 192.168.102.224 0.0.0.7 host 192.168.102.226 eq 22
+ permit tcp 192.168.102.224 0.0.0.7 host 192.168.102.227 eq 22
+ permit tcp 192.168.102.224 0.0.0.7 host 192.168.102.228 eq 22
+ remark TFTP-server kan configs pushen/pullen
+ permit udp host 192.168.102.229 any eq 69
+ permit udp any host 192.168.102.229 eq 69
+ remark SSH vanuit TFTP-server voor automatisatie
+ permit tcp host 192.168.102.229 any eq 22
+ remark Internettoegang voor updates en NTP
+ permit tcp 192.168.102.224 0.0.0.7 any eq 80
+ permit tcp 192.168.102.224 0.0.0.7 any eq 443
+ permit udp 192.168.102.224 0.0.0.7 any eq 53
+ permit tcp 192.168.102.224 0.0.0.7 any eq 53
+ permit udp 192.168.102.224 0.0.0.7 any eq 123
+ remark Return TCP-verkeer voor uitgaande sessies
+ permit tcp any 192.168.102.224 0.0.0.7 established
+ remark ICMP (ping)
+ permit icmp 192.168.102.224 0.0.0.7 any echo
 
 permit udp host 192.168.102.229 192.168.102.128 0.0.0.63
 permit tcp host 192.168.102.229 eq 80 192.168.102.128 0.0.0.63
@@ -112,6 +130,9 @@ deny ip any any log
 
 ! ---------- DMZ → SERVERS ----------
 ip access-list extended DMZ_TO_SERVERS
+
+ permit udp host 192.168.102.234 224.0.0.0 0.255.255.255 eq 1985
+ permit udp host 192.168.102.235 224.0.0.0 0.255.255.255 eq 1985
 
  permit icmp host 192.168.102.236 any echo
  permit icmp any host 192.168.102.236 echo-reply
@@ -123,17 +144,30 @@ ip access-list extended DMZ_TO_SERVERS
  permit tcp host 192.168.102.236 host 192.168.102.204 eq 80
  permit tcp host 192.168.102.236 host 192.168.102.204 eq 443
 
+ permit udp 192.168.102.232 0.0.0.7 host 192.168.102.196 eq 53
+ permit tcp 192.168.102.232 0.0.0.7 host 192.168.102.196 eq 53
+
  remark Internet access
  permit tcp 192.168.102.232 0.0.0.7 any eq 80
  permit tcp 192.168.102.232 0.0.0.7 any eq 443
  permit udp 192.168.102.232 0.0.0.7 any eq 53
+
+ remark NTP
+ permit udp 192.168.102.232 0.0.0.7 any eq 123
+ remark ICMP (ping)
+ permit icmp 192.168.102.232 0.0.0.7 any echo
+ remark Return TCP: antwoorden van DMZ terug naar clients (o.a. internetgebruikers via NAT)
+ permit tcp any 192.168.102.232 0.0.0.7 established
  
-deny ip any any log 
+deny ip any any
 
 ! ---------- INTERNET IN ----------
 ip access-list extended INTERNET_IN
- permit tcp any host 172.22.200.2 eq 80
- permit tcp any host 172.22.200.2 eq 443
+ remark Return TCP voor alle uitgaande verbindingen (employees, servers, DMZ)
+ permit tcp any any established
+ remark Port forwarding: HTTP en HTTPS naar reverse proxy via NAT
+ permit tcp any any eq 80
+ permit tcp any any eq 443
 
  permit udp any host 172.22.200.2 eq 53
 
@@ -145,41 +179,76 @@ ip access-list extended INTERNET_IN
 
 ! ---------- EMPLOYEES ----------
 ip access-list extended EMPLOYEES_OUT
+ remark HSRP-hellos van router 1 en 2 (VLAN22-IPs)
+ permit udp host 192.168.102.130 224.0.0.0 0.255.255.255 eq 1985
+ permit udp host 192.168.102.131 224.0.0.0 0.255.255.255 eq 1985
+ remark DHCP-requests van employees
+ permit udp 192.168.102.128 0.0.0.63 host 255.255.255.255 eq 67
+ remark DNS naar Windows DC (ook AD-authenticatie)
+ permit udp 192.168.102.128 0.0.0.63 any eq 53
+ permit tcp 192.168.102.128 0.0.0.63 any eq 53
+ remark Volledige toegang tot Windows servers (AD, SMB, RDP, Kerberos, ...)
+ permit ip 192.168.102.128 0.0.0.63 host 192.168.102.196
+ permit ip 192.168.102.128 0.0.0.63 host 192.168.102.197
+ permit ip 192.168.102.128 0.0.0.63 host 192.168.102.198
+ remark Toegang tot DMZ reverse proxy (website, nextcloud, ...)
+ permit tcp 192.168.102.128 0.0.0.63 host 192.168.102.236 eq 80
+ permit tcp 192.168.102.128 0.0.0.63 host 192.168.102.236 eq 443
+ remark Internettoegang (HTTP, HTTPS, DNS)
+ permit tcp 192.168.102.128 0.0.0.63 any eq 80
+ permit tcp 192.168.102.128 0.0.0.63 any eq 443
+ permit udp 192.168.102.128 0.0.0.63 any eq 53
+ permit tcp 192.168.102.128 0.0.0.63 any eq 53
+ remark NTP
+ permit udp 192.168.102.128 0.0.0.63 any eq 123
+ remark ICMP (ping naar buiten)
+ permit icmp 192.168.102.128 0.0.0.63 any echo
+ remark PXE Boot (TFTP + HTTP naar web-tftp server)
+ permit udp 192.168.102.128 0.0.0.63 host 192.168.102.229 eq 69
+ permit tcp 192.168.102.128 0.0.0.63 host 192.168.102.229 eq 80
+ remark Return TCP-verkeer voor alle uitgaande sessies
+ permit tcp any 192.168.102.128 0.0.0.63 established
+ deny ip any any log
 
-permit ip 192.168.102.192 0.0.0.31 192.168.102.192 0.0.0.31
-
-remark Employees -> Windows servers
-permit ip 192.168.102.128 0.0.0.63 host 192.168.102.196
-permit ip 192.168.102.128 0.0.0.63 host 192.168.102.197
-permit ip 192.168.102.128 0.0.0.63 host 192.168.102.198
-
-permit icmp 192.168.102.128 0.0.0.63 any echo
-permit icmp any 192.168.102.128 0.0.0.63 echo-reply
-permit tcp 192.168.102.128 0.0.0.63 any eq 80
-permit tcp 192.168.102.128 0.0.0.63 any eq 443
-
-permit udp 192.168.102.128 0.0.0.63 any eq 53
-permit tcp 192.168.102.128 0.0.0.63 any eq 53
-
-! PXE Boot toegang (TFTP & HTTP)
-permit udp 192.168.102.128 0.0.0.63 host 192.168.102.229 eq 69
-permit tcp 192.168.102.128 0.0.0.63 host 192.168.102.229 eq 80
-
-deny ip any any log
+!---------------Servers-----------------
+ip access-list extended SERVERS_OUT
+ remark HSRP-hellos van router 1 en 2 (VLAN33-IPs)
+ permit udp host 192.168.102.194 224.0.0.0 0.255.255.255 eq 1985
+ permit udp host 192.168.102.195 224.0.0.0 0.255.255.255 eq 1985
+ remark Server-to-server communicatie binnen VLAN33 (DB cluster, load balancer, ...)
+ permit ip 192.168.102.192 0.0.0.31 192.168.102.192 0.0.0.31
+ remark Enterprise storage: NFS en iSCSI
+ permit tcp 192.168.102.192 0.0.0.31 host 192.168.102.207 eq 2049
+ permit udp 192.168.102.192 0.0.0.31 host 192.168.102.207 eq 2049
+ permit tcp 192.168.102.192 0.0.0.31 host 192.168.102.207 eq 3260
+ remark Internettoegang voor servers (updates, packages)
+ permit tcp 192.168.102.192 0.0.0.31 any eq 80
+ permit tcp 192.168.102.192 0.0.0.31 any eq 443
+ permit udp 192.168.102.192 0.0.0.31 any eq 53
+ permit tcp 192.168.102.192 0.0.0.31 any eq 53
+ remark NTP
+ permit udp 192.168.102.192 0.0.0.31 any eq 123
+ remark SMTP (optioneel: mailnotificaties vanuit servers)
+ permit tcp 192.168.102.192 0.0.0.31 any eq 25
+ permit tcp 192.168.102.192 0.0.0.31 any eq 587
+ remark ICMP (ping)
+ permit icmp 192.168.102.192 0.0.0.31 any echo
+ remark Return TCP voor alle uitgaande sessies
+ permit tcp any 192.168.102.192 0.0.0.31 established
+ deny ip any any log
 
 ! INTERFACE TOEPASSING
 
-interface g0/0/1.1
-ip access-group MGMT_ONLY in
-
 interface g0/0/0
-ip access-group INTERNET_IN in
-
+ ip access-group INTERNET_IN in
+interface g0/0/1.1
+ ip access-group MGMT_ONLY in
 interface g0/0/1.11
-ip access-group DMZ_TO_SERVERS in
-
+ ip access-group DMZ_TO_SERVERS in
 interface g0/0/1.22
-ip access-group EMPLOYEES_OUT in
+ ip access-group EMPLOYEES_OUT in
+interface g0/0/1.33
+ ip access-group SERVERS_OUT in
 
 
  
