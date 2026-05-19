@@ -17,17 +17,4 @@ foreach ($Feature in $RSATFeatures) {
 }
 
 # Install Nmap
-Write-Host "Installing Nmap"
-
-$NmapInstaller = "$env:TEMP\nmap-setup.exe"
-
-Invoke-WebRequest `
-    -Uri "https://nmap.org/dist/nmap-7.98-setup.exe" `
-    -OutFile $NmapInstaller
-
-Start-Process `
-    -FilePath $NmapInstaller `
-    -ArgumentList "/S /winpcap_mode=yes" `
-    -Wait
-
-Write-Host "Nmap installation completed"
+winget install -e --id Insecure.Nmap
