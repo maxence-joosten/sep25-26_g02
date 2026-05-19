@@ -144,9 +144,25 @@ Start VMs:
 
 ## Others
 
+### Common 
+- Show [main script](../../..//src/vagrant/provisioning/common.sh)
+- Show [bashrc](../../../src/vagrant/provisioning/files/common/bashrc)
+- Show [bash_aliases](../../../src/vagrant/provisioning/files/common/bash_aliases)
+
 ### PXE Boot
+
+- Show thin-client and [script](../../../src/vagrant/provisioning/files/pxeboot/thin-client.sh)
+- Show selection screen
 
 ### IPv6
 
+- Show extended table
+- Show test-branch `ipv6-test`
+    - [enviornement file](https://github.com/HoGentTIN/system-engineering-project-25-26-sep2526-g02/blob/ipv6-test/src/vagrant/provisioning/files/common/network.env)
+    - [common script](https://github.com/HoGentTIN/system-engineering-project-25-26-sep2526-g02/blob/ipv6-test/src/vagrant/provisioning/common.sh)
+
+
 ### Netbox
+
+- Show [provisioning script](../../../src/vagrant/provisioning/netbox.sh)
 
