@@ -1,0 +1,107 @@
+title: Demo Dashboard
+views:
+  - title: Netwerk Bewaking
+    path: default_view
+    icon: mdi:monitor-dashboard
+    cards:
+      # -----------------------------------------------
+      # HEADER
+      # -----------------------------------------------
+      - type: markdown
+        content: >
+          # 🖥️ Netwerk Bewaking
+          Live status van alle apparaten. Lamp wordt **rood** bij een storing,
+          **groen** als alles bereikbaar is.
+
+      # -----------------------------------------------
+      # PING SENSOREN - Overzichtskaart
+      # -----------------------------------------------
+      - type: entities
+        title: 📡 Ping Status
+        show_header_toggle: false
+        entities:
+          - entity: sensor.ping_status_1
+            name: Apparaat 1
+            secondary_info: last-changed
+          - entity: sensor.ping_status_2
+            name: Apparaat 2
+            secondary_info: last-changed
+          - entity: sensor.ping_status_3
+            name: Apparaat 3
+            secondary_info: last-changed
+          - entity: sensor.ping_status_4
+            name: Apparaat 4
+            secondary_info: last-changed
+
+      # -----------------------------------------------
+      # PING SENSOREN - Visuele status tegels
+      # -----------------------------------------------
+      - type: grid
+        columns: 2
+        square: false
+        cards:
+          - type: button
+            name: Apparaat 1
+            entity: binary_sensor.ping_apparaat_1
+            show_state: true
+            tap_action:
+              action: more-info
+            card_mod:
+              style: |
+                ha-card {
+                  background: {% if is_state('binary_sensor.ping_apparaat_1', 'on') %}
+                    #1a3a1a
+                  {% else %}
+                    #3a1a1a
+                  {% endif %};
+                  border: 2px solid {% if is_state('binary_sensor.ping_apparaat_1', 'on') %}
+                    #00ff00
+                  {% else %}
+                    #ff0000
+                  {% endif %};
+                }
+
+          - type: button
+            name: Apparaat 2
+            entity: binary_sensor.ping_apparaat_2
+            show_state: true
+            tap_action:
+              action: more-info
+
+          - type: button
+            name: Apparaat 3
+            entity: binary_sensor.ping_apparaat_3
+            show_state: true
+            tap_action:
+              action: more-info
+
+          - type: button
+            name: Apparaat 4
+            entity: binary_sensor.ping_apparaat_4
+            show_state: true
+            tap_action:
+              action: more-info
+
+      # -----------------------------------------------
+      # ZIGBEE LAMP STATUS
+      # -----------------------------------------------
+      - type: light
+        entity: light.zigbee_lamp
+        name: 💡 Zigbee Statuslamp
+
+      # -----------------------------------------------
+      # HISTORIEK GRAFIEK
+      # -----------------------------------------------
+      - type: history-graph
+        title: Ping Historiek (laatste 24u)
+        hours_to_show: 24
+        refresh_interval: 30
+        entities:
+          - entity: binary_sensor.ping_apparaat_1
+            name: Apparaat 1
+          - entity: binary_sensor.ping_apparaat_2
+            name: Apparaat 2
+          - entity: binary_sensor.ping_apparaat_3
+            name: Apparaat 3
+          - entity: binary_sensor.ping_apparaat_4
+            name: Apparaat 4

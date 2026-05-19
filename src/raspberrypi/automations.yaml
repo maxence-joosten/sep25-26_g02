@@ -1,0 +1,54 @@
+- id: "lamp_rood_bij_ping_error"
+  alias: "Lamp ROOD bij Ping ERROR"
+  description: "Zet de Zigbee lamp op rood als één of meerdere ping sensoren ERROR zijn"
+  trigger:
+    - platform: state
+      entity_id:
+        - binary_sensor.ping_apparaat_1
+        - binary_sensor.ping_apparaat_2
+        - binary_sensor.ping_apparaat_3
+        - binary_sensor.ping_apparaat_4
+      to: "off"
+      for:
+        seconds: 10
+  action:
+    - service: light.turn_on
+      target:
+        entity_id: light.zigbee_lamp
+      data:
+        rgb_color: [255, 0, 0]
+        brightness: 255
+  mode: single
+
+- id: "lamp_groen_alle_ping_ok"
+  alias: "Lamp GROEN als alle Ping sensoren OK"
+  description: "Zet de Zigbee lamp op groen als alle ping sensoren weer bereikbaar zijn"
+  trigger:
+    - platform: state
+      entity_id:
+        - binary_sensor.ping_apparaat_1
+        - binary_sensor.ping_apparaat_2
+        - binary_sensor.ping_apparaat_3
+        - binary_sensor.ping_apparaat_4
+      to: "on"
+  condition:
+    - condition: state
+      entity_id: binary_sensor.ping_apparaat_1
+      state: "on"
+    - condition: state
+      entity_id: binary_sensor.ping_apparaat_2
+      state: "on"
+    - condition: state
+      entity_id: binary_sensor.ping_apparaat_3
+      state: "on"
+    - condition: state
+      entity_id: binary_sensor.ping_apparaat_4
+      state: "on"
+  action:
+    - service: light.turn_on
+      target:
+        entity_id: light.zigbee_lamp
+      data:
+        rgb_color: [0, 255, 0]
+        brightness: 255
+  mode: single

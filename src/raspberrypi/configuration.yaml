@@ -1,0 +1,121 @@
+# ============================================================
+# Home Assistant - Hoofdconfiguratie
+# ============================================================
+
+homeassistant:
+  name: Demo Installatie
+  latitude: 51.0500
+  longitude: 3.7167
+  elevation: 10
+  unit_system: metric
+  time_zone: Europe/Brussels
+  currency: EUR
+  country: BE
+
+default_config:
+
+# HTTP (voor gebruik achter proxy of directe toegang)
+http:
+  ip_ban_enabled: false
+  login_attempts_threshold: -1
+
+# MQTT integratie (Zigbee2MQTT)
+mqtt:
+  broker: localhost
+  port: 1883
+  discovery: true
+  discovery_prefix: homeassistant
+
+# ============================================================
+# PING SENSOREN - 4 apparaten bewaken
+# ============================================================
+binary_sensor:
+  - platform: ping
+    name: "Ping Windows Server 1"
+    host: 192.168.102.196
+    count: 3
+    scan_interval: 10
+
+  - platform: ping
+    name: "Ping Webserver"
+    host: 192.168.102.203
+    count: 3
+    scan_interval: 10
+
+  - platform: ping
+    name: "Ping nextcloud"
+    host: 192.168.102.204
+    count: 3
+    scan_interval: 10
+
+  - platform: ping
+    name: "Ping db-loadbalancer"
+    host: 192.168.102.199
+    count: 3
+    scan_interval: 10
+
+# ============================================================
+# TEMPLATE SENSOREN - Ping ERROR status (>10 seconden geen reactie)
+# ============================================================
+template:
+  - sensor:
+      - name: "Ping Status 1"
+        state: >
+          {% if is_state('binary_sensor.ping_apparaat_1', 'off') %}
+            ERROR
+          {% else %}
+            OK
+          {% endif %}
+        icon: >
+          {% if is_state('binary_sensor.ping_apparaat_1', 'off') %}
+            mdi:lan-disconnect
+          {% else %}
+            mdi:lan-connect
+          {% endif %}
+
+      - name: "Ping Status 2"
+        state: >
+          {% if is_state('binary_sensor.ping_apparaat_2', 'off') %}
+            ERROR
+          {% else %}
+            OK
+          {% endif %}
+        icon: >
+          {% if is_state('binary_sensor.ping_apparaat_2', 'off') %}
+            mdi:lan-disconnect
+          {% else %}
+            mdi:lan-connect
+          {% endif %}
+
+      - name: "Ping Status 3"
+        state: >
+          {% if is_state('binary_sensor.ping_apparaat_3', 'off') %}
+            ERROR
+          {% else %}
+            OK
+          {% endif %}
+        icon: >
+          {% if is_state('binary_sensor.ping_apparaat_3', 'off') %}
+            mdi:lan-disconnect
+          {% else %}
+            mdi:lan-connect
+          {% endif %}
+
+      - name: "Ping Status 4"
+        state: >
+          {% if is_state('binary_sensor.ping_apparaat_4', 'off') %}
+            ERROR
+          {% else %}
+            OK
+          {% endif %}
+        icon: >
+          {% if is_state('binary_sensor.ping_apparaat_4', 'off') %}
+            mdi:lan-disconnect
+          {% else %}
+            mdi:lan-connect
+          {% endif %}
+
+# Lovelace UI (dashboard) in YAML modus
+lovelace:
+  mode: yaml
+  resources: []
