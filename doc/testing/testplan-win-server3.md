@@ -55,11 +55,11 @@ Get-DnsServerConditionalForwarderZone
 **Test procedure:**
 1. On `server3`, log in to the Nexus domain account: `g02-nexus\Confucius`
 2. From `server3`, access the share:
-net use Z: \\server1.g02-syndus.internal\nexusshare 
+net use Y: \\server1.g02-syndus.internal\nexusshare 
 
 3. Create a file:
 ```ps1
-echo TRUST WORKS > Z:\test.txt
+echo TRUST WORKS > Y:\test.txt
 ```
 
 **Expected result:**

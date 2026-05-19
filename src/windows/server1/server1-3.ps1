@@ -33,7 +33,7 @@ $rule = New-Object System.Security.AccessControl.FileSystemAccessRule(
 $acl.AddAccessRule($rule)
 Set-Acl "C:\NexusShare" $acl
 Grant-SmbShareAccess `
-    -Name "crossshare" `
+    -Name "nexusshare" `
     -AccountName "g02-nexus\Confucius" `
     -AccessRight Change `
     -Force
