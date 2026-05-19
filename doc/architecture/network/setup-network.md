@@ -25,6 +25,7 @@
 - `fe0/13` -> `t/12` (VLAN 33 & 1)
 - `fe0/14` -> `t/13` (VLAN 33)
 - `fe0/15` -> `t/14` (VLAN 33)
+- `fe0/16` -> `t/16` (VLAN 33)
 
 1. connect _ethernet cable_ for console lines
 

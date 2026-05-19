@@ -24,7 +24,7 @@ This documument gives an overview of the expansions of the assignment.
 - [x] nextcloud server
 - [/] netbox
 - [x] rp hardening
-- [~] IoT
+- [x] IoT
 - [ ] IoT smart
 - [x] db high-availability
 - [x] enterprise storage

@@ -137,7 +137,7 @@ Start VMs:
 
 - Plug in device in port 1-5
 - Give static ip
-    - IP: `192.168.102.2/16`
+    - IP: `172.22.200.2/16`
     - Gateway: `172.22.255.254`
     - DNS: `172.22.128.1`
 - Go to `https://sepgroup02.hogent.be`
