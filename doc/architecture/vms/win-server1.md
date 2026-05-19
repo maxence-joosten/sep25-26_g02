@@ -155,6 +155,8 @@ The matching account is also created in `g02-nexus.internal` so Nextcloud can au
   - This script sets the static IP of the server, installs the required packages, and promotes the server to Domain Controller.
 - Run Z:\src\windows\server1\server1-2.ps1
   - This script configures the various services running on the server, namely: AD users, AD OUs, shares per user, and DNS.
+- Wait for server3 to be configured, the last script establishes the trust between the two forests, so it needs to be run after server3 is configured.
+  - Run Z:\src\windows\server1\server1-3.ps1
 - server1 should now be succesfully configured.
 
 ### Notes for linux
