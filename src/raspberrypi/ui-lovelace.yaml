@@ -98,10 +98,10 @@ views:
         refresh_interval: 30
         entities:
           - entity: binary_sensor.ping_apparaat_1
-            name: Apparaat 1
+            name: "Ping Windows Server 1"
           - entity: binary_sensor.ping_apparaat_2
-            name: Apparaat 2
+            name: "Ping Webserver"
           - entity: binary_sensor.ping_apparaat_3
-            name: Apparaat 3
+            name: "Ping nextcloud"
           - entity: binary_sensor.ping_apparaat_4
-            name: Apparaat 4
+            name: "Ping db-loadbalancer"
