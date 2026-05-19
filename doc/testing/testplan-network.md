@@ -154,8 +154,145 @@ Gi0/1       1,11,22,33
 
 ---
 
+## Test 10: ACL Enforcement (Default Deny Verification)
+
+### Procedure:
+1. From an employee PC, attempt to ping a blocked DMZ or server IP outside allowed rules.
+2. Try accessing a blocked port (e.g. SSH to unauthorized device).
+3. Run packet capture if available.
+
+### Expected Result:
+- Traffic not explicitly permitted is dropped.
+- Logs appear due to `deny ip any any log` on:
+  - EMPLOYEES_OUT
+  - MGMT_ONLY
+  - DMZ_TO_SERVERS
+  - SERVERS_OUT
+
+---
+
+## Test 11: Management ACL (MGMT_ONLY)
+
+### Procedure:
+1. Connect from a management VLAN host (192.168.102.224/29).
+2. Test SSH access to:
+   - Router R1
+   - Router R2
+   - Switches (if applicable)
+3. Test DNS + HTTP/HTTPS outbound access.
+
+### Expected Result:
+- SSH to network devices succeeds only from MGMT subnet.
+- TFTP server (192.168.102.229) can push/pull configs.
+- Internet access allowed only for defined ports (80, 443, DNS, NTP).
+
+---
+
+## Test 12: DMZ Isolation (DMZ_TO_SERVERS)
+
+### Procedure:
+1. From DMZ host (192.168.102.232/29), attempt:
+   - Access to internal employee VLAN
+   - Access to unauthorized server ports
+2. Validate reverse proxy access.
+
+### Expected Result:
+- DMZ cannot directly access internal VLANs outside permitted rules.
+- Only allowed services (HTTP/HTTPS, DNS, NTP) work.
+- Reverse proxy traffic to backend servers succeeds.
+
+---
+
+## Test 13: HSRP Redundancy Failover
+
+### Procedure:
+1. Verify active router:
+   ```
+   show standby brief
+   ```
+2. Shut down WAN interface on active router (R1 or R2):
+   ```
+   interface g0/0/0
+   shutdown
+   ```
+3. Test connectivity from an end device:
+   - Ping default gateway (192.168.102.129)
+   - Ping internet (8.8.8.8)
+
+### Expected Result:
+- Standby router becomes active within seconds.
+- No major packet loss after convergence.
+- Default gateway remains reachable.
+
+---
+
+## Test 14: HSRP Priority Behavior
+
+### Procedure:
+1. Restore both routers.
+2. Ensure R1 has higher priority (110 vs 100).
+3. Observe failback behavior after preempt.
+
+### Expected Result:
+- R1 becomes active router again automatically.
+- Preempt works correctly.
+
+---
+
+## Test 15: Tracking (Interface Failure Impact)
+
+### Procedure:
+1. Shut down WAN interface on R1.
+2. Observe HSRP status on both routers:
+   ```
+   show standby
+   ```
+
+### Expected Result:
+- Priority decreases due to tracking.
+- Failover triggered to R2.
+
+---
+
+## Test 16: NAT Redundancy Validation
+
+### Procedure:
+1. Generate outbound traffic (browse internet / ping 8.8.8.8).
+2. Check NAT translations:
+   ```
+   show ip nat translations
+   ```
+3. Repeat after failover event.
+
+### Expected Result:
+- NAT continues working on active router.
+- Translations update to new inside global IP.
+- No session break for basic traffic.
+
+---
+
+## Test 17: ACL + HSRP Combined Scenario
+
+### Procedure:
+1. Trigger failover (R1 shutdown).
+2. Attempt:
+   - DNS lookup
+   - Web access
+   - SSH to management devices
+
+### Expected Result:
+- ACL policies remain consistent after failover.
+- No bypass of security rules during convergence.
+
+---
+
 ## Conclusion
 
 - [ ] Network fully operational
 - [ ] Partially operational
 - [ ] Not operational
+- [ ] ACL enforcement validated
+- [ ] Redundancy (HSRP) stable
+- [ ] NAT failover functional
+- [ ] Network fully resilient
+
